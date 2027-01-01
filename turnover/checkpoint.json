@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Show the first extraction runs and document visual playtesting",
-  "snapshot_sha256": "0d75b83e7ceeec75f3e5c451006faaca505a1bed63b3f28a6e3b2a6cd57f924b",
-  "turnover_sha256": "fe4835fcefefe945f1b1d677a444415d061b4cb696c557036504b63fadebd392"
+  "reason": "Add E02 firing range and local model preview. Test real Avigora asset and movement feel next.",
+  "snapshot_sha256": "79aafd553318eac6f336f00257dfca21e575708745becdf329cf7f78ebf5d246",
+  "turnover_sha256": "dc953d27b428e1ae0136eb8e1c8d9d1b01d6e020319c6654639bd39cfc807605"
 }

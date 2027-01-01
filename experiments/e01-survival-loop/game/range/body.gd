@@ -1,0 +1,223 @@
+extends Node3D
+# +Z faces the firing line. Positive local X is the subject's left.
+var parts := {}
+var joints := {}
+var actor_id := Crypto.new().generate_random_bytes(16).hex_encode()
+var kind := "trainer"
+var hp := 100.0
+var legs := {"left":0.0, "right":0.0}
+var state := "quiet"
+var memory := Vector3.ZERO
+var age := 0.0
+var evidence := 0.0
+var cue := "none"
+var phase := 0.0
+var blink := 0.0
+var last_part: MeshInstance3D
+var badge: Label3D
+var stride := 0.0
+var detour := Vector3.ZERO
+
+func joint(key: String, pos: Vector3):
+    var pivot := Node3D.new()
+    add_child(pivot)
+    pivot.position = pos
+    joints[key] = pivot
+
+func part(key: String, parent: String, pos: Vector3, size: Vector3, factor: float, tint: Color):
+    var zone := StaticBody3D.new()
+    joints[parent].add_child(zone)
+    zone.position = pos
+    zone.collision_layer = 16 if kind == "player" else 8
+    zone.collision_mask = 0
+    zone.set_meta("part", key)
+    zone.set_meta("subject", self)
+    zone.set_meta("factor", factor)
+    var collision := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = size
+    collision.shape = shape
+    zone.add_child(collision)
+    var visual := MeshInstance3D.new()
+    var mesh := BoxMesh.new()
+    mesh.size = size
+    visual.mesh = mesh
+    visual.position = Vector3.ZERO
+    var material := StandardMaterial3D.new()
+    material.albedo_color = tint
+    material.emission = Color("#fff58d")
+    visual.material_override = material
+    zone.add_child(visual)
+    parts[key] = zone
+
+func build(role: String):
+    kind = role
+    var suit := Color("#38ada8") if role == "trainer" else Color("#e36c47") if role == "infected" else Color("#518ac2")
+    var trim := suit.darkened(0.34)
+    joint("core",Vector3.ZERO)
+    part("head","core",Vector3(0,1.735,0),Vector3(.28,.30,.29),4,Color("#ffe3a1"))
+    part("neck","core",Vector3(0,1.545,0),Vector3(.16,.074,.17),2,trim)
+    part("chest","core",Vector3(0,1.38,0),Vector3(.43,.25,.33),1,suit)
+    part("abdomen","core",Vector3(0,1.15,0),Vector3(.39,.20,.295),1,trim)
+    part("pelvis","core",Vector3(0,.965,0),Vector3(.41,.16,.30),.9,suit)
+    for side in ["left","right"]:
+        var sign_x := 1 if side == "left" else -1
+        var arm: String = side+" arm"
+        var leg: String = side+" leg"
+        joint(arm,Vector3(sign_x*.31,1.44,0))
+        joint(leg,Vector3(sign_x*.11,.88,0))
+        part(side+" shoulder",arm,Vector3.ZERO,Vector3(.17,.15,.19),.65,trim)
+        part(side+" upper arm",arm,Vector3(0,-.18,0),Vector3(.15,.20,.17),.65,suit)
+        part(side+" forearm",arm,Vector3(0,-.40,.035),Vector3(.14,.23,.15),.65,trim)
+        part(side+" hand",arm,Vector3(0,-.60,.09),Vector3(.13,.16,.14),.65,suit)
+        part(side+" thigh",leg,Vector3(0,-.19,0),Vector3(.19,.37,.23),.65,trim)
+        part(side+" shin",leg,Vector3(0,-.565,0),Vector3(.16,.37,.2),.65,suit)
+        part(side+" foot",leg,Vector3(0,-.815,.055),Vector3(.175,.12,.30),.65,trim)
+    if role != "player":
+        badge = Label3D.new()
+        add_child(badge)
+        badge.position.y = 2.18
+        badge.font_size = 34
+        badge.pixel_size = .006
+        badge.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+        badge.outline_size = 8
+
+func speed() -> float:
+    return 1.755 if maxf(legs.left,legs.right) >= 25 else 2.7
+
+func animate(distance: float, dt: float):
+    stride += distance * 4
+    var wave := sin(stride)*.42 if distance > .0001 else 0.0
+    joints["left leg"].rotation.x = wave
+    joints["right leg"].rotation.x = -wave
+    joints["left arm"].rotation.x = -wave
+    joints["right arm"].rotation.x = -2.45 if state == "windup" else -1.32 if state == "swing" else wave
+    if last_part:
+        blink -= dt
+        if blink <= 0:
+            last_part.material_override.emission_enabled = false
+            last_part = null
+    if badge:
+        badge.text = ("DRILL" if kind == "trainer" else state.to_upper())+"  "+actor_id.left(4)+"  ·  "+str(snappedf(hp,.01))+" HP"
+        badge.modulate = Color("#ffac64") if state in ["alert","windup","swing"] else Color.WHITE
+
+func impact(zone: StaticBody3D) -> Dictionary:
+    var region: String = zone.get_meta("part")
+    var raw := 25.0 * float(zone.get_meta("factor"))
+    var applied := minf(hp,raw)
+    hp -= applied
+    if region.get_slice(" ",1) in ["shin","foot","thigh"]:
+        legs[region.get_slice(" ",0)] += applied
+    if last_part:
+        last_part.material_override.emission_enabled = false
+    last_part = zone.get_child(1)
+    last_part.material_override.emission_enabled = true
+    blink = .18
+    var lethal := hp == 0 and applied > 0 and kind == "infected"
+    if lethal:
+        state = "down"
+        visible = false
+        for p in parts.values():
+            p.collision_layer = 0
+    return {"region":region,"victim":actor_id,"scaled":raw,"damage":applied,"remaining":hp,"kill":lethal}
+
+func blocked(start: Vector3, end: Vector3) -> bool:
+    return not get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(start,end,1)).is_empty()
+
+func hear(at: Vector3, radius: float, reason: String) -> bool:
+    if kind != "infected" or hp <= 0:
+        return false
+    if blocked(position+Vector3.UP,at+Vector3.UP):
+        radius *= .68
+    if position.distance_to(at) > radius:
+        return false
+    remember(at,reason)
+    return true
+
+func remember(at: Vector3, reason: String):
+    memory = Vector3(at.x,0,at.z)
+    age = 0
+    cue = reason
+    if state not in ["windup","swing","recovery"]:
+        state = "alert"
+
+func step(player, dt: float):
+    if hp <= 0:
+        return
+    var start := position
+    var delta_pos: Vector3 = player.position-position
+    delta_pos.y = 0
+    var dist := delta_pos.length()
+    var sees := dist <= 18 and (dist < 1.25 or basis.z.dot(delta_pos.normalized()) >= .5)
+    if sees and not blocked(position+Vector3.UP*1.7,player.position+Vector3.UP*1.38):
+        evidence = minf(1,evidence+dt*2.3)
+        if evidence >= 1 or state not in ["quiet","suspicious"]:
+            remember(player.position,"sight")
+        else:
+            state = "suspicious"
+    else:
+        evidence = maxf(0,evidence-dt)
+        if state == "suspicious" and evidence == 0:
+            state = "quiet"
+    age += dt
+    phase -= dt
+    if state == "windup":
+        if phase <= 0:
+            state = "swing"
+            phase = .23
+    elif state == "swing":
+        # Sweep a short contact ray through the anatomical player rig once.
+        var hand := position+Vector3.UP*1.36
+        var reach := hand+basis.z.rotated(Vector3.UP,lerpf(-.72,.72,clampf(1-phase/.23,0,1)))*1.65
+        var strike := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(hand,reach,1|16))
+        if strike and strike.collider.has_meta("part"):
+            player.get_parent().wound(self,strike.collider.get_meta("part"))
+            state = "recovery"
+            phase = 1.5
+        elif phase <= 0:
+            state = "recovery"
+            phase = 1.5
+    elif state == "recovery":
+        if phase <= 0:
+            state = "alert"
+    elif state in ["alert","search"]:
+        if age > .45:
+            state = "search"
+        var gap := memory-position
+        if age >= 22 or (state == "search" and gap.length()<.3 and phase <= 0 and cue=="scan"):
+            state = "quiet"
+            cue = "none"
+            evidence = 0
+        elif state == "alert" and gap.length()<.3 and cue != "sight":
+            pass
+        elif state == "search" and gap.length()<.3:
+            if cue != "scan":
+                cue = "scan"
+                phase = 3.2
+            rotate_y(dt*1.8)
+        else:
+            rotation.y = atan2(gap.x,gap.z)
+            if state == "alert" and gap.length() < 1.22 and cue == "sight":
+                state = "windup"
+                phase = .65
+            else:
+                # Navigate around either of the two range dividers. Discard old
+                # waypoints as soon as the last known position has a clear ray.
+                if not blocked(position+Vector3.UP,memory+Vector3.UP):
+                    detour = Vector3.ZERO
+                elif detour == Vector3.ZERO or position.distance_to(detour)<.2:
+                    var best := INF
+                    for x in [-6.1,-1.9,1.9,6.1]:
+                        var corner := Vector3(x,0,-4.8 if position.z < -4.3 else -3.2)
+                        var cost := position.distance_to(corner)+corner.distance_to(memory)
+                        if position.distance_to(corner)>.25 and cost < best and not blocked(position+Vector3.UP,corner+Vector3.UP):
+                            best = cost
+                            detour = corner
+                var direction := gap.normalized() if detour==Vector3.ZERO else (detour-position).normalized()
+                rotation.y = atan2(direction.x,direction.z)
+                for offset in [0.0,.75,-.75,1.55,-1.55]:
+                    var travel := direction.rotated(Vector3.UP,offset)
+                    if not blocked(position+Vector3.UP,position+Vector3.UP+travel*.46):
+                        position += travel*dt*minf(speed(),1.5 if state == "search" else 3)
+                        break
+    animate(position.distance_to(start),dt)

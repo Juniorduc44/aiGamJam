@@ -4,7 +4,7 @@
 
 Dead Signal is a first- and third-person arcade survival prototype built in Godot. You have 150 seconds to pick up three cells and reach the extraction ring alive. A pursuer is closing on the next pickup. Do you spend two rounds to clear the way, dash past, or take the long way around?
 
-[Play on Linux](#play-on-linux) · [See the route](#one-route-two-finishes) · [Follow development](#follow-development) · [Explore the workspace](#explore-the-workspace)
+[Play on Linux](#play-on-linux) · [Try the range](#firing-range) · [See the route](#one-route-two-finishes) · [Follow development](#follow-development) · [Explore the workspace](#explore-the-workspace)
 
 ![Third-person view of a runner with one cell facing an orange pursuer between them and the glowing second cell.](experiments/e01-survival-loop/screenshots/intercept.png)
 
@@ -15,10 +15,11 @@ Dead Signal is a first- and third-person arcade survival prototype built in Godo
 From the root of a clone or extracted playtest ZIP, run the following on Linux x86_64 with **Godot 4.8**.
 
 ```bash
-bash play.sh
+bash play.sh          # E01 extraction
+bash play.sh --range  # E02 firing range
 ```
 
-Select **Begin run**. Follow the distance and direction under your health bar. Walk into a cell to recover it and replenish health and ammo. Once you have all three, head for **EXTRACTION**.
+For extraction, select **Begin run**. Follow the distance and direction under your health bar. Walk into a cell to recover it and replenish health and ammo. Once you have all three, head for **EXTRACTION**.
 
 | Action | Controls |
 | --- | --- |
@@ -27,6 +28,20 @@ Select **Begin run**. Follow the distance and direction under your health bar. W
 | Switch first / third person, pause | V · Esc |
 
 If Godot isn't on your PATH, the [launcher](play.sh) also checks `$HOME/Downloads/games/Godot_Engine` for the matching executable or ZIP. Run `bash play.sh --diagnose` to see what it finds. [More launch options](experiments/e01-survival-loop/game/README.md)
+
+## Firing range
+
+**E02 · What happens when you miss?** Press **3**, wait for both infected to settle, then fire into the wall. You spent a round, missed both targets and still changed what both enemies do. Break sight behind a divider and watch where they search.
+
+![Two orange infected approach the firing line after hearing the same shot. Each displays its own state.](experiments/e02-range/listeners.png)
+
+| Key | Try it | Watch for |
+| --- | --- | --- |
+| 1 | Hit the trainer's chest, then a shin | The exact region and the health lost |
+| 2 | Track a crossing target | The hit regions move with the limbs |
+| 3 | Fire once or sneak past the two listeners | Each enemy reacts to its own evidence |
+
+**F** swaps pistols, **E** refills reserve ammo, and **T** resets targets. The range uses a placeholder pistol. [See the chest-hit screenshot, controls and test results](experiments/e02-range/CONTEXT.md).
 
 ## One route, two finishes
 
@@ -54,7 +69,7 @@ These are scripted runs captured directly in Godot. Both prove you can extract. 
 
 **E01 · Can you win without fighting?** Yes. A clean getaway counts just as much as a fight. As the crowds grow, can you keep finding a gap, even when gunfire draws more infected?
 
-**Next experiment · Can you create an opening?** Today the chasers always know your position. We want to put two infected near one cell, each with its own sight and hearing. Could you draw one away, dodge a swing from the other, or slow a pursuer with a leg hit? These are proposals for the next playtest.
+**E02 · Can you slip away after a loud shot?** The range lets you try it. The original extraction chasers still know your position. Before bringing the new behavior into a larger arena, we want to find out whether you can predict a swing, dodge it and lose pursuit. Extraction is one way to test that idea. The final game mode is open.
 
 - [First build and screenshots](experiments/e01-survival-loop/CONTEXT.md) — what works today and what we still need players to try.
 - [Inside zombieSurvival](experiments/zombie-survival-study.md) — follow a shot from trigger pull to hit location, health change and kill credit in our earlier project.

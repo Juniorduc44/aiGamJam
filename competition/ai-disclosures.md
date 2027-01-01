@@ -9,3 +9,5 @@
 - 2027-01-02: ChatGPT — prior-project mechanics review, isolated automated testing, report reconciliation and original extraction playtest proposal. No gameplay implementation or earlier assets included in this study.
 
 - 2027-01-02 — ChatGPT scripted two Godot runs, captured six original game frames, drew the route diagram and wrote the player guide.
+
+- 2027-01-02 — ChatGPT analyzed the owner’s revision 0.1 mechanics draft, authored a separate range scene, proxy characters, scripted checks, capture tooling, local GLB preview, screenshots and documentation. Prior gameplay code and model bytes excluded.

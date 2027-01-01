@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Original generic Godot 4.8 launcher for the E01 experiment.
+# Portable Godot 4.8 launcher for extraction and range.
 # Uses a locally available engine; never downloads or installs software.
 set -euo pipefail
 project="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
@@ -8,16 +8,16 @@ engine_home="${GODOT_ENGINE_DIR:-${HOME}/Downloads/games/Godot_Engine}"
 cache="${XDG_CACHE_HOME:-${HOME}/.cache}/dead-signal/engine"
 mode="${1:-play}"
 if (( $# > 1 )); then
-    echo 'Usage: bash play.sh [--diagnose|--test|--import|--help]' >&2
+    echo 'Usage: bash play.sh [--range|--range-test|--diagnose|--test|--import|--help]' >&2
     exit 2
 fi
 case "$mode" in
     --help|-h)
-        echo 'Usage: bash play.sh [--diagnose|--test|--import|--help]'
+        echo 'Usage: bash play.sh [--range|--range-test|--diagnose|--test|--import|--help]'
         echo 'GODOT_BIN=/absolute/path overrides discovery; GODOT_ENGINE_DIR overrides the download folder.'
         echo 'If only a trusted existing Godot ZIP is present, it is extracted to the private user cache.'
         exit 0 ;;
-    play|--diagnose|--test|--import) ;;
+    play|--range|--range-test|--diagnose|--test|--import) ;;
     *) echo "Unknown option: $mode (see --help)" >&2; exit 2 ;;
 esac
 
@@ -97,6 +97,7 @@ engine="$(cd -- "$(dirname -- "$engine")" && pwd -P)/$(basename -- "$engine")"
 printf 'Godot: %s\nVersion: %s\nProject: %s\n' "$engine" "$("$engine" --version)" "$project"
 case "$mode" in
     --diagnose) exit 0 ;;
+    --range-test) exec "$engine" --headless --fixed-fps 60 --path "$project" --script res://range/check.gd ;;
     --test) exec "$engine" --headless --path "$project" --script res://tests/smoke.gd ;;
     --import) exec "$engine" --headless --path "$project" --editor --import --quit ;;
 esac
@@ -107,4 +108,5 @@ case "${DEAD_SIGNAL_GPU:-system}" in
     nvidia) export __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ;;
     *) echo 'DEAD_SIGNAL_GPU must be system or nvidia' >&2; exit 2 ;;
 esac
+if [[ "$mode" == --range ]]; then exec "$engine" --path "$project" res://range/bay.tscn; fi
 exec "$engine" --path "$project"

@@ -16,3 +16,11 @@ Diagnostics: `bash play.sh --diagnose`; headless gameplay tests: `bash play.sh -
 Controls: WASD move; mouse aim; LMB fire; R reload; Shift sprint; Space jump; Q dash; V switch perspective; Esc pause. Recover all three signal cells and extract before the 150-second timer or health runs out.
 
 This is an original source-project playtest, not a standalone Windows export or jam submission. No old game code/assets copied, no third-party assets, no music.
+
+## E02 · Firing range
+
+Run `bash play.sh --range` for the range or `bash play.sh --range-test` for its checks. Use 1 for a trainer, 2 for a crossing target, 3 for two infected. Try a miss in drill 3 and watch both listeners. Move behind the dividers to break sight. Dash during WINDUP. You can practice without killing anything.
+
+RMB zooms in first person. F swaps two separately tracked pistols. Each holds 12 rounds. R reloads from shared reserve. E refills the reserve, T replaces targets and resets health. Ammunition and session counters survive T. Progress resets when you quit. The range uses the same movement controls as extraction. The sensing and anatomy experiments are confined to this scene.
+
+The default pistol is a placeholder. For a private model preview with the original experimental history on disk, run `bash preview-avigora.sh /path/to/zombieSurvival`. The helper reads the pinned Git object to a temporary directory, checks it, runs the range tests, opens the scene and cleans up on exit. If you already have the trusted file, run `AVIGORA_GLB=/absolute/path/to/avigora.glb bash play.sh --range`. Check for LOCAL GLB and a mesh count. Confirm orientation, scale and slide in first person. The real art is excluded from this package.

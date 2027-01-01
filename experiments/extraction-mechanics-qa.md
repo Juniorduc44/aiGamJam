@@ -4,7 +4,7 @@ Working proposal, 2027-01-02. [Source study and measured trace](zombie-survival-
 
 **Play question** — Can a player read two approaching enemies, deliberately create a short opening and reach a signal cell before it closes? Keep the three-cell extraction win condition. Compare routes with the same initial layout. Record what the player predicted, what happened and whether they chose to retry.
 
-This sheet describes proposed tests for the new game. Every row starts **NOT TESTED** for the proposed behavior. Existing E01 evidence lives in its [playtest record](e01-survival-loop/playtest.md). A source-game pass never promotes a new-game result. These checks are scoped to this project and do not change the reusable QA register.
+This sheet describes proposed tests for the new game. Every row starts **NOT TESTED** for the proposed behavior. Existing E01 evidence lives in its [playtest record](e01-survival-loop/playtest.md). A source-game pass never promotes a new-game result. [Range results](e02-range/CONTEXT.md) cover selected component tests separately. These checks are scoped to this project and do not change the reusable QA register.
 
 ```mermaid
 flowchart TD

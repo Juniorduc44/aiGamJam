@@ -14,4 +14,4 @@ Owner validates the fun hypothesis after playing; decision can be pass, iterate,
 
 For this jam only, route prior mechanics inspiration through [prior mechanics reference](prior-mechanics-reference.md) before creating an experiment.
 
-Active experiment: [E01 Dead Signal](e01-survival-loop/CONTEXT.md).
+Playable experiments — [E01 extraction](e01-survival-loop/CONTEXT.md) · [E02 firing range](e02-range/CONTEXT.md).
