@@ -24,3 +24,5 @@ flowchart TD
 ```
 
 Parallel tracks: research and game work may run independently (separate sessions or worktrees when available). Identify one owner per writable scope, stable read-only references, base commit, inputs/outputs, dependencies, acceptance checks and merge reviewer. Re-read baseline before integration; do not overwrite concurrent work. Shared QA changes need owner approval; research intake does not preempt independent game work. No paid API batching required.
+
+At milestones or known interruption risk, persist state immediately and follow [turnover freshness](../turnover/CONTEXT.md); no assumption of available credit telemetry or guaranteed final turn. Continue from the last confirmed remote checkpoint if the previous session stopped abruptly.

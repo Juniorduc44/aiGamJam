@@ -4,4 +4,4 @@
 3. Read only the contract for your task. For a new workstation use [setup](setup/CONTEXT.md); for QA use [quality](quality/CONTEXT.md).
 4. For game development, read [current state](project/current-state.md). If the concept is undecided, run a small gameplay experiment with [the experiment contract](experiments/CONTEXT.md). Do not choose an engine before testing export feasibility.
 5. Before continuing existing work, read the current handoff via [turnover](turnover/CONTEXT.md).
-6. Record evidence and update the current state on exit. A failed check or unresolved prerequisite returns to the relevant earlier stage; never pretend it passed.
+6. Record evidence and state at meaningful milestones, before handoff or anticipated resource exhaustion; follow [turnover freshness gate](turnover/CONTEXT.md) before publishing checkpoints. Do not leave all checkpoint publication until session exit. A failed check or unresolved prerequisite returns to the relevant earlier stage; never pretend it passed.

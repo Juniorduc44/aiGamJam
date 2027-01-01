@@ -5,3 +5,5 @@ Do not load all QA categories or upstream reference files indiscriminately. Sele
 Do not invent approvals, evidence, tool access or game requirements.
 
 Use [execution routing](_shared/execution-routing.md); discover authorized tools before declaring inability. Follow [autonomous continuation](_shared/autonomous-continuation.md) for blocked decisions. Use the [inventory](INVENTORY.md) only when discovery or integrity assessment requires it.
+
+Persist and publish authorized recoverable milestones early via [turnover freshness](turnover/CONTEXT.md); do not defer all handoff work until the session ends.
