@@ -1,3 +1,5 @@
 # AI disclosures (append dated entries)
 - 2027-01-01–02: ChatGPT — brainstorming and competition planning, transcript-to-QA research, workspace design, documentation, code for structural checks. Record future providers, models if known, purposes and output use.
 - 2027-01-02: ChatGPT — repository setup, prior-project documentation review, fresh experiment hypotheses and competition eligibility guardrails; no prior game code imported.
+
+- 2027-01-02: ChatGPT — original Godot E01 gameplay experiment design, GDScript, primitive placeholder geometry, environment assessment and headless tests. No AI-generated music, no imported prior-game code or assets.

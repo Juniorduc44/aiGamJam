@@ -12,3 +12,7 @@ builds/
 # Local run evidence (publish only deliberately reviewed summaries)
 /.workstreams/
 /.verification/
+
+# Godot editor cache / generated build outputs
+.godot/
+*.tmp

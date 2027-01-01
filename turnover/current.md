@@ -1,10 +1,8 @@
-# Turnover 001
+# Turnover 002
 Date: 2027-01-02
-Status: owner-approved workspace standard 0.2.0 promoted to active game profile; no prototype built.
+Status: original Godot E01 prototype implemented; no final game title or concept locked.
 Start: [START_HERE](../START_HERE.md)
-Next: [environment assessment](../setup/CONTEXT.md), select a viable export target, then [gameplay experiments](../experiments/CONTEXT.md).
-Constraints: [competition rules](../competition/rules.md).
-Validation: run the deterministic checker. Full QA, fresh AI harness session, gameplay and target export remain untested. Upstream import was a verified snapshot without original history.
-Prior game reference: [fresh experiment queue](../experiments/prior-mechanics-reference.md). Current game remains undecided; begin with feasibility then camera/locomotion. Prior code not imported.
-
-Workspace update: [approval](../research/approval-002.md), [tool contract](../_tools/CONTEXT.md), [graph inventory](../INVENTORY.md). Optional Docker is not installed in the integration environment, so real container isolation and cleanup remain NOT_TESTED.
+Next: owner playtest [E01](../experiments/e01-survival-loop/CONTEXT.md), record feedback, iterate; separately resolve Windows/browser export feasibility.
+Constraints: [competition rules](../competition/rules.md); no earlier game code or assets imported.
+Validation: [playtest record](../experiments/e01-survival-loop/playtest.md); 23 headless checks passed, no graphical/human fun testing or Windows export. [Environment](../setup/environment.md). Docker runtime and cross-model behavior remain untested.
+Workspace update: [approval](../research/approval-002.md), [tool contract](../_tools/CONTEXT.md), [inventory](../INVENTORY.md).
