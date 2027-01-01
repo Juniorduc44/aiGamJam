@@ -1,7 +1,9 @@
-# Turnover 013
-Date: 2027-01-01 UTC · main · previous local checkpoint d1524a9.
+# Turnover 014
+Date: 2027-01-01 UTC · main · previous local checkpoint 69121bb.
 
-**Plan ready.** Resume the [foundation plan](../experiments/foundation-plan.md) at F00. Establish the baseline and control, then use the [F01 crouch card](../experiments/foundation-testing.md). F00–F15 are planned and NOT_TESTED as complete iterations. Record partial results per case. No gameplay, release or shared QA changes. The plan takes priority over the later extraction and records backlog.
+**Graphics.** [Private lab](../setup/graphics.md) now renders on the NVIDIA GPU. X11 replay exercised the baseline. Vulkan presentation remains blocked on this virtual display. Keep normal gameplay on OpenGL. Rebuild private dependencies separately on another machine.
+
+**Plan ready.** F00 passed the NVIDIA input replay. Resume the [foundation plan](../experiments/foundation-plan.md) at F01. Retain F00 as the control and use the [F01 crouch card](../experiments/foundation-testing.md). Use the iteration table for current verification status. Record partial results per case. No gameplay, release or shared QA changes. 65 range, 23 extraction, six launcher and 28 workspace checks passed. Both graphical E01 routes won. The plan takes priority over the later extraction and records backlog.
 
 **Foundation priority.** [Second log review](../analysis/foundation-review.md) confirms 28 Crossing contacts, 25 after depletion. [R003](../research/sources/R003.md) is proposed only. Owner wants character, asset and enemy verification before design. Recommended next experiment is stance and clearance, then asset alignment and incoming strikes. No stance implementation or QA changes in this review.
 

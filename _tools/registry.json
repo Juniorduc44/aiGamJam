@@ -2,6 +2,19 @@
   "schema_version": 1,
   "tools": [
     {
+      "id": "gpu-lab",
+      "path": "_tools/gpu_lab.sh",
+      "capability": "Isolated graphical replay, F00 input and Crossing frame interval checks",
+      "source": "Local scripts, Debian trixie Xvfb, VirtualGL 3.1.5 and NVIDIA 620.85.02. See setup/graphics.md.",
+      "license": "Separate upstream terms. Local use only. No vendor packages in Git.",
+      "requirements": "Debian 13 amd64, matching NVIDIA device, Godot 4.8 and private runtime",
+      "cost": "Local GPU and storage, no paid service",
+      "execution": "bash _tools/gpu_lab.sh input",
+      "level": "V3",
+      "evidence": "setup/graphics.md records NVIDIA captures, repeated F00 input, both E01 routes, timings and negative controls.",
+      "limitations": "Vulkan presentation fails. Dummy audio. Retest for any driver, runtime, tool or scene change."
+    },
+    {
       "id": "evaluate-logs",
       "path": "_tools/evaluate_logs.py",
       "capability": "E02.03 F8 session consistency and coverage",

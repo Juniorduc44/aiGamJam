@@ -63,7 +63,7 @@ Run a deterministic clearance probe with clear, blocked and near-boundary height
 
 ## Evidence and completion
 
-Launch `bash play.sh` for manual review. Use F8 after each named trial and F9 to locate the archive. Follow [log evaluation](../analysis/CONTEXT.md), including its repeated-export rule. The current exporter lacks stance decisions and some AI internals. Add only needed fields with the relevant iteration, test compatibility with an earlier export and mark unavailable fields unmeasured. Keep reports and raw identifiers private.
+Launch `bash play.sh` for manual review. The [graphics lab](../setup/graphics.md) can replay F00 inputs and render both modes on the private NVIDIA display. Use F8 after each named trial and F9 to locate the archive. Follow [log evaluation](../analysis/CONTEXT.md), including its repeated-export rule. The current exporter lacks stance decisions and some AI internals. Add only needed fields with the relevant iteration, test compatibility with an earlier export and mark unavailable fields unmeasured. Keep reports and raw identifiers private.
 
 For each trial capture mapped intent → decision and reason → committed change → physical result → visible feedback → reset. Correlate by simulation tick, drill, actor life, item and request or attack where relevant. Use deterministic checks for state and arithmetic, debug overlays for geometry, desktop observation for readability and feel. A clean ZIP alone cannot establish a feature pass.
 

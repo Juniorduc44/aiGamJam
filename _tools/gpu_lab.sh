@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+# Run a dedicated, authenticated X server for one Godot probe.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+r="$PWD/.verification/graphics"
+game="$PWD/experiments/e01-survival-loop/game"
+mode=${1:-capture}
+case "$mode" in
+    capture|input|fight|evade|benchmark|vulkan) ;;
+    *) echo 'Usage: bash _tools/gpu_lab.sh [capture|input|fight|evade|benchmark|vulkan]' >&2; exit 2 ;;
+esac
+if [[ ! -x "$r/x11/Xvfb" || ! -x "$r/vgl/opt/VirtualGL/bin/vglrun" || ! -f "$r/nvidia/nvidia_icd.json" ]]; then
+    echo 'Missing private runtime. See setup/graphics.md.' >&2
+    exit 2
+fi
+driver=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader -i 0)
+[[ -f "$r/lib/libEGL_nvidia.so.$driver" ]] || { echo "Driver mismatch: $driver" >&2; exit 2; }
+umask 077
+out=$(mktemp -d "$r/$mode.XXXXXXXX")
+echo "Evidence $out"
+export DISPLAY=:$((1000 + RANDOM)) XAUTHORITY="$out/auth"
+export PATH="$r/x11/usr/bin:$PATH" XKB_CONFIG_ROOT="$r/x11/usr/share/X11/xkb"
+export LD_LIBRARY_PATH="$r/lib:$r/vgl/usr/lib:$r/x11/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export __EGL_VENDOR_LIBRARY_FILENAMES="$r/nvidia/10_nvidia.json" VK_DRIVER_FILES="$r/nvidia/nvidia_icd.json"
+unset LIBGL_ALWAYS_SOFTWARE
+touch "$XAUTHORITY"
+xauth add "$DISPLAY" . "$(mcookie)"
+(cd "$r/x11"; exec ./Xvfb "$DISPLAY" -auth "$XAUTHORITY" -nolisten tcp -xkbdir "$XKB_CONFIG_ROOT" -screen 0 1280x720x24) >"$out/display.log" 2>&1 &
+server=$!
+cleanup() {
+    if [[ -n "${child:-}" ]]; then kill "$child" 2>/dev/null || true; wait "$child" || true; fi
+    kill "$server" 2>/dev/null || true
+    wait "$server" || true
+    rm -f "$XAUTHORITY"
+}
+trap cleanup EXIT
+for i in {1..50}; do
+    if ! kill -0 "$server" 2>/dev/null; then cat "$out/display.log"; exit 1; fi
+    if xdotool getdisplaygeometry >/dev/null 2>&1; then break; fi
+    sleep .1
+done
+[[ "$(xdotool getdisplaygeometry)" == '1280 720' ]]
+export RANGE_FRAMES="$out" E01_FRAMES="$out" DEAD_SIGNAL_LOGS="$out"
+if [[ -z "${GLOCK_GLB:-}" && -f "$PWD/.local-assets/avigora.glb" ]]; then
+    export GLOCK_GLB="$PWD/.local-assets/avigora.glb"
+fi
+engine=("${GODOT_BIN:-godot}" --path "$game" --display-driver x11 --audio-driver Dummy --disable-vsync)
+cmd=("$r/vgl/opt/VirtualGL/bin/vglrun" -d egl0 -c proxy "${engine[@]}")
+case "$mode" in
+    vulkan) cmd=("${engine[@]}" --rendering-method mobile --rendering-driver vulkan) ;;
+esac
+log="$out/run.log"
+case "$mode" in
+    input)
+        "${cmd[@]}" res://range/bay.tscn >"$log" 2>&1 &
+        child=$!
+        window=$(timeout 15 xdotool search --sync --onlyvisible --pid "$child" | tail -1)
+        xdotool windowfocus "$window"
+        sleep 2
+        xdotool click --repeat 2 --delay 80 1
+        sleep .5
+        xdotool mousemove_relative -- 270 0
+        sleep .4
+        xdotool click 1
+        xdotool key v
+        xdotool keydown w
+        sleep .5
+        xdotool keyup w
+        xdotool key F8
+        for i in {1..50}; do compgen -G "$out/*.zip" >/dev/null && break; sleep .1; done
+        cat "$log"
+        python3 _tools/evaluate_logs.py "$out"
+        python3 - "$out" <<'PY'
+import json, pathlib, sys, zipfile
+with zipfile.ZipFile(next(pathlib.Path(sys.argv[1]).glob('*.zip'))) as z:
+    events = list(map(json.loads, z.open('events.jsonl')))
+    a,b,c = json.loads(z.read('interactions.json'))
+def data(kind):
+    return [e['data'] for e in events if e['type'] == kind]
+if not (a.get('region') == 'chest' and a['damage'] == 25 and a['ammo_after'] == 11
+        and b.get('rejected') == 'Cooldown' and c.get('result') == 'Surface hit'
+        and c['ammo_after'] == 10 and data('state')[-1]['view'] == 3
+        and abs(data('movement')[-1]['aim'][0]) > .2
+        and data('movement')[-1]['at'][2] < data('movement')[0]['at'][2] - .2):
+    sys.exit('Unexpected F00 input, aim, damage, ammunition, camera or movement')
+print('PASS: X11 mouse, keyboard, F00 shot sequence, camera and movement')
+PY
+        ;;
+    benchmark)
+        timeout 260 "${cmd[@]}" --script "$PWD/_tools/range_benchmark.gd" 2>&1 | tee "$log"
+        grep -q '^TRIAL 3 ' "$log" ;;
+    fight|evade)
+        timeout 100 "${cmd[@]}" --fixed-fps 20 --script "$game/../capture.gd" -- "--$mode" 2>&1 | tee "$log"
+        grep -q 'won cells=3' "$log" ;;
+    capture|vulkan)
+        timeout 60 "${cmd[@]}" --fixed-fps 20 --script res://range/capture.gd 2>&1 | tee "$log"
+        [[ -s "$out/anatomy.png" && -s "$out/listeners.png" ]] ;;
+esac
+if grep -Eq 'ERROR:|llvmpipe|softpipe' "$log" || ! grep -Eq 'Using Device.*NVIDIA' "$log"; then
+    echo "Renderer check failed. Inspect $log" >&2
+    exit 1
+fi
+if [[ "$mode" == vulkan ]]; then grep -q '^Vulkan .*Using Device' "$log"; fi
+echo "PASS: $mode on NVIDIA"

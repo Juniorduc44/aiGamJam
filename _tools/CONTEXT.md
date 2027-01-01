@@ -1,5 +1,6 @@
 # Deterministic tools and workstream state
 Inputs: current Git worktree, declared task and acceptance criteria. Registry: [registry.json](registry.json). Select tools through [execution routing](../_shared/execution-routing.md); verify unfamiliar tools using [verification](../_shared/tool-verification.md).
+- Graphical testing: [private GPU lab](../setup/graphics.md). Check the renderer, recorded actions and rendered evidence.
 - Playtest evidence: [evaluation route](../analysis/CONTEXT.md), `python3 _tools/evaluate_logs.py`. Private inputs are optional and separate from structure checks.
 - Structure: `python3 _tools/workspace_check.py`.
 - Graph: `python3 _tools/workspace_graph.py --check`; to inspect interactively, `python3 _tools/workspace_graph.py --html /tmp/workspace-graph.html`; JSON via `--json /tmp/workspace-graph.json`. [Inventory and graph](../INVENTORY.md) are opt-in context. Keep generated snapshots private unless approved.

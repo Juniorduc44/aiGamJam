@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Route foundation testing through F00 to F15. Start with baseline before crouch.",
-  "snapshot_sha256": "b04e7e944e94bdb0e3c0926fae214a30199021aac890d42f715c574263dafda0",
-  "turnover_sha256": "7e203bcf461f44e082fa0c3473831907b38be5ba61addf3640f6118574b33577"
+  "reason": "Verify isolated NVIDIA OpenGL and F00 input. Continue F01 with Vulkan presentation isolated.",
+  "snapshot_sha256": "2af6e30ab8e2caed9cc98473ff02d7bbc843d861baea509f3778f5fa00a68d1e",
+  "turnover_sha256": "853eff675f5c8040e48c6cefc8eead8f5ae70509a1c0a84e3052695b7a326a60"
 }

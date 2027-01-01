@@ -1,0 +1,61 @@
+# Private Godot graphics lab
+
+[Environment](environment.md) · [Foundation tests](../experiments/foundation-testing.md) · [Tool procedure](../_tools/CONTEXT.md)
+
+Run from the checkout root. The project still uses Compatibility OpenGL. This separate launcher starts an authenticated virtual X11 display without TCP, renders on the local NVIDIA GPU via VirtualGL EGL, and stops the display on exit. Input goes to this isolated display only. No personal desktop, game distribution or system installation is involved.
+
+## Select a test
+
+| Command | Evidence |
+|---|---|
+| `bash _tools/gpu_lab.sh capture` | Anatomy and Listeners PNGs for manual inspection |
+| `bash _tools/gpu_lab.sh input` | X11 mouse turn, three presses, V, W and F8 verified from events and history |
+| `bash _tools/gpu_lab.sh fight` | E01 combat route, both cameras and one kill |
+| `bash _tools/gpu_lab.sh evade` | E01 zero-shot route, three cells and exit |
+| `bash _tools/gpu_lab.sh benchmark` | Crossing, fixed camera, 20 seconds warmup and three 60-second samples |
+| `bash _tools/gpu_lab.sh vulkan` | Experimental presentation diagnostic, expected to fail on this Xvfb backend |
+
+Inspect the printed evidence directory inside ignored `.verification/graphics/`. Keep raw footage, reports, identifiers, model and driver packages private. The range uses `GLOCK_GLB` or the local avigora.glb when available. Verify the HUD or start event for model identity. Audio is dummy. Inspect the actual output, including visual pose and clipping. An input replay cannot assess human comfort or sound. Captures use a fixed simulation rate. Never use their elapsed time as a performance measurement.
+
+## Decision path
+
+```mermaid
+flowchart TD
+ A[Need rendered evidence] --> B{Prepared runtime and matching driver?}
+ B -- No --> C[Check prerequisites and authorized setup]
+ C --> D[Verify renderer in capture log]
+ B -- Yes --> D
+ D --> E{NVIDIA and clean output?}
+ E -- No --> F[Separate driver discovery from display and presentation faults]
+ E -- Yes --> G[Run input probe and inspect images]
+ G --> H[Record case evidence and human checks still open]
+ F --> I[Continue headless logic tests while addressing the affected route]
+```
+
+## Rebuild on a compatible machine
+
+The runtime is local to this checkout. Check Debian 13 amd64, Godot 4.8, NVIDIA device access and `nvidia-smi` driver 620.85.02, GLVND, Vulkan loader, Git, Python 3, Bash, curl, apt, dpkg, mcookie and xauth. Allow several GB of private disk. If absent and approved, run `bash _tools/prepare_gpu_lab.sh` once. Existing runtime directories are preserved. Recheck vendor packages, hashes and compatibility on a driver or OS change. Use `GODOT_BIN` for a different executable path.
+
+The [preparation script](../_tools/prepare_gpu_lab.sh) extracts the [matching NVIDIA package](https://download.nvidia.com/XFree86/Linux-x86_64/620.85.02/) and [VirtualGL 3.1.5](https://github.com/VirtualGL/virtualgl/releases/tag/3.1.5) after checking pinned SHA-256 values. It uses Debian-signed package indexes for [Xvfb](https://packages.debian.org/trixie/xvfb), xdotool and dependencies. It relocates the xkbcomp directory in a private Xvfb copy and starts it from the package root. No system driver or package installation. Retain upstream license files. No redistribution clearance is implied. To stop using the lab, launch normally with `bash play.sh`. No global rendering variables are changed.
+
+## Verification record
+
+2027-01-01 UTC, base 69121bb, Debian 13, Godot 4.8 stable, RTX 4090 Laptop, 1280 × 720. The original Weston run used Mesa llvmpipe and failed pointer constraints. Device management and CUDA access alone did not enable graphics. Loading matching user-space libraries and using Xvfb with VirtualGL produced NVIDIA OpenGL frames. X11 mouse and keyboard events reached the range and produced a consistent F8 archive. [Diagnostic launcher](../_tools/gpu_lab.sh) and [timing probe](../_tools/range_benchmark.gd).
+
+Vulkan discovery succeeded under X11. Godot selected NVIDIA Vulkan 1.4.357 but reported surface present-mode errors even on exit 0. The Wayland comparison fell back to software. Keep the Vulkan probe separate. Retest presentation on a native NVIDIA-backed display before making any Vulkan claim. No renderer migration is needed for this project.
+
+### Crossing timing
+
+The [timing script](../_tools/range_benchmark.gd) samples wall-clock intervals between frame post-draw callbacks, with VSync disabled. One static first-person camera facing a moving trainer, local Glock, dummy sound and no firing. The warmup lasted 20 seconds. The game continued between samples. These intervals include host and virtual display overhead. Setup downloads and automated tests overlapped part of the run. Use a quiet host for comparisons. This measures neither GPU-only render time nor latency to a physical screen.
+
+| Sample | Frames in approximately 60 s | Median ms | 95th percentile ms |
+|---|---:|---:|---:|
+| 1 | 25,203 | 2.049 | 4.434 |
+| 2 | 25,507 | 2.055 | 4.246 |
+| 3 | 26,282 | 2.017 | 3.896 |
+
+### F00 input and replay evidence
+
+On the unchanged 69121bb game build, the input probe in a fresh Anatomy drill took 3.32 seconds through export. Expected a valid hit, a blocked shot and a fired miss. X11 events produced three presses. A chest contact dealt 25 and left 75 HP with 11 rounds. Cooldown rejected the next press. A mouse turn followed by a surface hit left 10 rounds. V selected third person and W changed position. F8 exported 47 events. The evaluator and explicit action assertions passed. Repeated successfully on a separately prepared runtime after correcting the APT configuration syntax. Rejected presses have a press number but no attack ID by design. No new telemetry was necessary.
+
+Observed the rendered Anatomy HUD, Glock and chest contact, and the two alerted infected in Listeners. Both E01 replays collected three cells and won. Fight took two shots with one kill, evade zero shots with zero kills. The 65 range, 23 extraction, six launcher and 28 workspace checks passed. Negative controls included preservation of an existing runtime and rejection of the faulty Vulkan presentation path. Human feel, physical audio, native display pacing, third-person grip and slide motion remain open. Recheck after changes to the GPU, driver, container, game or virtual display.
