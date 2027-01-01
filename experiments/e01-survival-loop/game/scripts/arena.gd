@@ -31,6 +31,12 @@ var view_button: Button
 var notice_left := 0.0
 var feedback_left := 0.0
 
+var report
+
+func attach_report():
+    report = preload("res://scripts/report.gd").new()
+    add_child(report)
+
 func _ready() -> void:
     _inputs()
     _build_world()
@@ -43,6 +49,7 @@ func _ready() -> void:
     enemies = Node3D.new()
     add_child(enemies)
     _build_ui()
+    attach_report()
     _show_menu("DEAD SIGNAL", "Recover three signal cells. Keep moving. Reach extraction alive.\n\nWASD  Move     Mouse  Aim     LMB  Fire     R  Reload\nShift  Sprint     Space  Jump     Q  Dash     V  Switch view\nEsc  Pause\n\nThis is a short gameplay experiment, not the final game.", "Begin run")
     _update_hud()
 
@@ -216,6 +223,7 @@ func collect_cell(index: int) -> bool:
     cell.queue_free()
     cells[index] = null
     recovered += 1
+    report.record("pickup",{"cell":index+1,"total":recovered})
     player.supply(18, 15)
     _set_notice("SIGNAL CELL RECOVERED  +18 AMMO  +15 HEALTH")
     if recovered >= 3:
@@ -255,6 +263,7 @@ func _process(delta: float) -> void:
 
 func _shot_feedback() -> void:
     shot_count += 1
+    report.record("shot",{"shot":shot_count,"hit":player.last_contact,"kills":player.kills,"ammo":player.ammo})
     feedback_left = 0.10
 
 func _set_notice(message: String) -> void:

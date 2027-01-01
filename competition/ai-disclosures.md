@@ -13,3 +13,5 @@
 - 2027-01-02 — ChatGPT analyzed the owner’s revision 0.1 mechanics draft, authored a separate range scene, proxy characters, scripted checks, capture tooling, local GLB preview, screenshots and documentation. Prior gameplay code and model bytes excluded.
 
 - 2027-01-02 — ChatGPT revised root and packaged launchers, preview discovery, tests and instructions for E02.02.
+
+- 2027-01-02 — ChatGPT implemented range presentation, sound synthesis, local asset lookup and private event exports. Old art and sound excluded from tracked builds.

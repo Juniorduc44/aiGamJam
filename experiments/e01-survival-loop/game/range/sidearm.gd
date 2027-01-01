@@ -10,7 +10,8 @@ var model_id := "dead-signal/range/pistol/v1".sha256_text()
 var copies := []
 var slot := 0
 var pending := false
-var art := "PROXY"
+var art := "TRAINER"
+var fallback_slide: Node3D
 var slide: Node3D
 var slide_home := Vector3.ZERO
 
@@ -26,9 +27,11 @@ func _ready():
     body.build("player")
     var path := OS.get_environment("GLOCK_GLB")
     if not path.is_empty():
-        art = "LOAD FAILED / PROXY"
+        art = "LOAD FAILED / TRAINER"
         if FileAccess.file_exists(path) and path.get_extension().to_lower() == "glb":
             load_visual(path)
+    if not art.begins_with("LOCAL GLB"):
+        fallback_slide = preload("res://range/training_pistol.gd").build(self)
 
 # Local visual preview only. No model bytes are saved into the project.
 func load_visual(path: String):
@@ -50,6 +53,10 @@ func load_visual(path: String):
     if scene is MeshInstance3D:
         meshes.append(scene)
     for mesh in meshes:
+        var label := str(mesh.name).to_lower()
+        if "editable" in label or "outline" in label or "control" in label:
+            mesh.hide()
+            continue
         if not mesh.mesh:
             continue
         var box: AABB = (mount.global_transform.affine_inverse()*mesh.global_transform)*mesh.get_aabb()
@@ -65,24 +72,29 @@ func load_visual(path: String):
     scene.position -= bounds.get_center()
     mount.scale = Vector3.ONE*scale_factor
     mount.rotation.y = PI/2
-    mount.position = Vector3(-.055,.04,0)
+    mount.position = Vector3(-.07,.012,.08)
     slide = scene.find_child("*Slide*",true,false) as Node3D
     if slide:
         slide_home = slide.position
-    art = "LOCAL GLB / %d meshes" % count
+    art = "LOCAL GLB / Glock / %d meshes" % count
 
 func swap():
     if reload_left > 0:
+        get_parent().report.record("reload_cancelled",{"reason":"swap"})
         reload_left = 0
     copies[slot].mag = ammo
     slot = 1-slot
+    get_parent().report.audio.cue("draw")
     ammo = copies[slot].mag
     last = "Pistol "+str(slot+1)+"  /  "+copies[slot].id.left(8)
     pending = false
 
 func begin_reload() -> bool:
     if not super():
+        get_parent().report.record("reload",{"rejected":"busy" if reload_left>0 else "full" if ammo==12 else "no reserve"})
         return false
+    get_parent().report.record("reload_start")
+    get_parent().report.audio.cue("mag")
     reload_left = 1.35
     last = "Reloading"
     return true
@@ -91,6 +103,8 @@ func finish_reload():
     var before := ammo
     super()
     copies[slot].mag = ammo
+    get_parent().report.record("reload_finish",{"loaded":ammo-before})
+    get_parent().report.audio.cue("lock")
     last = "Loaded %d rounds" % (ammo-before)
 
 func _unhandled_input(event):
@@ -110,6 +124,8 @@ func _physics_process(dt):
     body.animate(dist,dt)
     if not third_person:
         camera.fov = 54 if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) else 82
+    if fallback_slide:
+        fallback_slide.position.z = .056 if shot_left>.15 or ammo==0 else 0.0
     if slide:
         slide.position = slide_home - Vector3.RIGHT*.03/slide.get_parent_node_3d().global_transform.basis.x.length() if shot_left > .15 or ammo == 0 else slide_home
 
@@ -125,6 +141,9 @@ func try_fire() -> bool:
     if reload_left > 0 or shot_left > 0 or ammo == 0:
         last = "Reloading" if reload_left > 0 else "Cooldown" if shot_left > 0 else "Empty  /  R to reload"
         info.rejected = last
+        get_parent().report.record("rejected",info)
+        if ammo==0 and reload_left<=0 and shot_left<=0:
+            get_parent().report.audio.cue("dry")
         return false
     ammo -= 1
     copies[slot].mag = ammo
@@ -140,15 +159,22 @@ func try_fire() -> bool:
     if hit and hit.collider.has_meta("subject"):
         var subject = hit.collider.get_meta("subject")
         contacts += 1
+        info.lane = subject.lane
+        info.kind = subject.kind
+        info.hp_before = subject.hp
         info.merge(subject.impact(hit.collider))
         info.event = info.attack+"-impact"
         info.distance = eye.distance_to(hit.position)
         if info.kill:
             kills += 1
-        last = "%s  /  %s   %.2f HP dealt   %.2f left%s" % [info.victim.left(4),info.region,info.damage,info.remaining,"   KILL" if info.kill else ""]
+        last = "%s  /  %s   %.2f HP dealt   %.2f left%s" % [info.lane+" "+info.victim.left(4),info.region,info.damage,info.remaining,"   KILL" if info.kill else ""]
     elif hit:
         last = "Surface hit"
     info.result = last
+    info.ammo_after = ammo
+    info.origin = get_parent().report.point(eye)
+    info.aim = get_parent().report.point(aim)
+    get_parent().report.record("shot",info)
     fired.emit()
     return true
 

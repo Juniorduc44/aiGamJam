@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Portable Godot 4.8 launcher for extraction and range.
-# Uses a locally available engine; never downloads or installs software.
+# Local engine only. Optional verified model retrieval for the range.
 set -euo pipefail
 project="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 filename=Godot_v4.8-stable_linux.x86_64
 engine_home="${GODOT_ENGINE_DIR:-${HOME}/Downloads/games/Godot_Engine}"
 cache="${XDG_CACHE_HOME:-${HOME}/.cache}/dead-signal/engine"
 mode="${1:-play}"
-echo 'Dead Signal E02.02 | default: firing range | --extraction: E01 | preview: bash preview-glock.sh'
+echo 'Dead Signal E02.03 | default: firing range | --extraction: E01 | preview: bash preview-glock.sh'
 if (( $# > 1 )); then
     echo 'Usage: bash play.sh [--range|--extraction|--range-test|--diagnose|--test|--import|--help]' >&2
     exit 2
@@ -109,5 +109,27 @@ case "${DEAD_SIGNAL_GPU:-system}" in
     nvidia) export __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ;;
     *) echo 'DEAD_SIGNAL_GPU must be system or nvidia' >&2; exit 2 ;;
 esac
+root="${DEAD_SIGNAL_ROOT:-$project}"
+if [[ -z "${GLOCK_WAV:-}" ]]; then
+    if [[ -f "$root/.local-assets/sidearm.wav" ]]; then
+        export GLOCK_WAV="$root/.local-assets/sidearm.wav"
+    elif wav="$(bash "$project/find-glock.sh" "$root" 8fc44253874bd20bba7b522001c5696d361d7bae sidearm.wav)"; then
+        export GLOCK_WAV="$wav"
+    fi
+fi
+echo "Pistol audio: ${GLOCK_WAV:-synthesized}"
+export DEAD_SIGNAL_LOGS="$root/logs"
+if [[ "$mode" == --range || "$mode" == play ]]; then
+    if [[ -z "${GLOCK_GLB:-}" ]]; then
+        if model="$(bash "$project/find-glock.sh" "$root" f51b1442d83d1680d2c074f04a6495c0fe664ba3 glock.glb)"; then
+            export GLOCK_GLB="$model"
+            echo 'Glock: original file located and verified'
+        else
+            echo 'Original Glock unavailable. Using training pistol. Set GLOCK_GLB or ZOMBIE_SURVIVAL_DIR.' >&2
+        fi
+    else
+        export GLOCK_GLB="$(realpath -m -- "$GLOCK_GLB")"
+    fi
+fi
 if [[ "$mode" == --range || "$mode" == play ]]; then exec "$engine" --path "$project" res://range/bay.tscn; fi
 exec "$engine" --path "$project"

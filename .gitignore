@@ -16,3 +16,7 @@ builds/
 # Godot editor cache / generated build outputs
 .godot/
 *.tmp
+
+# Private local F8 reports
+logs/
+.local-assets/

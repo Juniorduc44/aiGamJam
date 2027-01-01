@@ -1,4 +1,5 @@
 extends Node3D
+var lane := ""
 # +Z faces the firing line. Positive local X is the subject's left.
 var parts := {}
 var joints := {}
@@ -39,23 +40,55 @@ func part(key: String, parent: String, pos: Vector3, size: Vector3, factor: floa
     collision.shape = shape
     zone.add_child(collision)
     var visual := MeshInstance3D.new()
-    var mesh := BoxMesh.new()
-    mesh.size = size
+    var mesh := SphereMesh.new()
+    mesh.radius = .5
+    mesh.height = 1
+    mesh.radial_segments = 20
+    mesh.rings = 12
     visual.mesh = mesh
+    visual.scale = size * Vector3(1.03,1.13,1.04)
+    if key in ["chest","abdomen","pelvis"] or key.ends_with("shin") or key.ends_with("thigh") or key.ends_with("arm"):
+        var segment := CylinderMesh.new()
+        segment.top_radius = .43 if key == "pelvis" else .505
+        segment.bottom_radius = .51 if key == "pelvis" else .425
+        segment.height = 1.0
+        segment.radial_segments = 24
+        visual.mesh = segment
+        visual.scale = size * Vector3(1,1.04,1)
     visual.position = Vector3.ZERO
     var material := StandardMaterial3D.new()
     material.albedo_color = tint
     material.emission = Color("#fff58d")
     visual.material_override = material
     zone.add_child(visual)
+    if kind=="trainer" and key in ["chest","head","abdomen"]:
+        var ring := MeshInstance3D.new()
+        var bull := CylinderMesh.new()
+        bull.height = .008
+        bull.top_radius = .094 if key=="chest" else .041
+        bull.bottom_radius = bull.top_radius
+        ring.mesh = bull
+        ring.rotation.x = PI/2
+        ring.position.z = size.z*.52
+        var ink := StandardMaterial3D.new()
+        ink.albedo_color = Color("#c14b1c") if key!="abdomen" else Color("#343433")
+        ring.material_override = ink
+        zone.add_child(ring)
+        if key=="chest":
+            var dot := ring.duplicate()
+            dot.scale = Vector3(.55,1,.55)
+            dot.position.z += .006
+            dot.material_override = ink.duplicate()
+            dot.material_override.albedo_color = Color("#fbe4ba")
+            zone.add_child(dot)
     parts[key] = zone
 
 func build(role: String):
     kind = role
-    var suit := Color("#38ada8") if role == "trainer" else Color("#e36c47") if role == "infected" else Color("#518ac2")
-    var trim := suit.darkened(0.34)
+    var suit := Color("#d9b98c") if role == "trainer" else Color("#e36c47") if role == "infected" else Color("#518ac2")
+    var trim := suit.darkened(0.22)
     joint("core",Vector3.ZERO)
-    part("head","core",Vector3(0,1.735,0),Vector3(.28,.30,.29),4,Color("#ffe3a1"))
+    part("head","core",Vector3(0,1.735,0),Vector3(.28,.30,.29),4,suit.lightened(.09))
     part("neck","core",Vector3(0,1.545,0),Vector3(.16,.074,.17),2,trim)
     part("chest","core",Vector3(0,1.38,0),Vector3(.43,.25,.33),1,suit)
     part("abdomen","core",Vector3(0,1.15,0),Vector3(.39,.20,.295),1,trim)
@@ -78,7 +111,7 @@ func build(role: String):
         add_child(badge)
         badge.position.y = 2.18
         badge.font_size = 34
-        badge.pixel_size = .006
+        badge.pixel_size = .0038
         badge.billboard = BaseMaterial3D.BILLBOARD_ENABLED
         badge.outline_size = 8
 
@@ -98,7 +131,7 @@ func animate(distance: float, dt: float):
             last_part.material_override.emission_enabled = false
             last_part = null
     if badge:
-        badge.text = ("DRILL" if kind == "trainer" else state.to_upper())+"  "+actor_id.left(4)+"  ·  "+str(snappedf(hp,.01))+" HP"
+        badge.text = (lane if kind == "trainer" else state.to_upper())+"  "+actor_id.left(4)+"  ·  "+str(snappedf(hp,.01))+" HP"
         badge.modulate = Color("#ffac64") if state in ["alert","windup","swing"] else Color.WHITE
 
 func impact(zone: StaticBody3D) -> Dictionary:

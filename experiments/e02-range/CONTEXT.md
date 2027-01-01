@@ -34,3 +34,9 @@ Run `bash play.sh --range-test`. [Checks](../e01-survival-loop/game/range/check.
 [Scene](../e01-survival-loop/game/range/bay.tscn) · [Drill controller](../e01-survival-loop/game/range/bay.gd) · [Shared body and sensing](../e01-survival-loop/game/range/body.gd) · [Pistol and traces](../e01-survival-loop/game/range/sidearm.gd) · [Local model preview](../e01-survival-loop/game/preview-glock.sh) · [Capture script](../e01-survival-loop/game/range/capture.gd)
 
 For fresh frames on a display, from the game folder run `RANGE_FRAMES="$(mktemp -d)" godot4 --path . --fixed-fps 20 --disable-vsync --script res://range/capture.gd`. The two frames above used Xorg and software OpenGL. Human feedback on the cues, input and fun remains open.
+
+## E02.03 · Private testing
+
+[Firing hall](../e01-survival-loop/game/range/facility.gd) · [Trainer pistol](../e01-survival-loop/game/range/training_pistol.gd) · [Sounds](../e01-survival-loop/game/scripts/shot_audio.gd) · [Asset lookup](../e01-survival-loop/game/find-glock.sh) · [Report](../e01-survival-loop/game/scripts/report.gd) · [F8 verification](../e01-survival-loop/game/tests/report_check.gd)
+
+F8 exports a private session ZIP. F9 opens logs beside the launcher. Share the latest ZIP deliberately for analysis. No automatic uploads. Four archives were validated in two modes. Controls and sampled motion are diagnostic data, not a full replay. The normal Linux launcher checks local assets, then authenticated GitHub CLI or noninteractive SSH for pinned original files. Use GLOCK_OFFLINE=1 to skip network retrieval. Private cache only. The fallback trainer and generated sound work without those assets.

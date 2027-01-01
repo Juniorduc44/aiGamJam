@@ -4,6 +4,7 @@ signal fired
 signal changed
 signal defeated
 
+var last_contact := false
 var health := 100
 var ammo := 12
 var reserve := 72
@@ -198,7 +199,9 @@ func try_fire() -> bool:
     var aim_direction := (dest - eye).normalized()
     ray = PhysicsRayQueryParameters3D.create(eye, dest + aim_direction * 0.08, 1 | 4, [get_rid()])
     hit = space.intersect_ray(ray)
+    last_contact = false
     if not hit.is_empty() and hit.collider.has_method("hurt"):
+        last_contact = hit.collider.alive
         if hit.collider.hurt(34):
             kills += 1
     fired.emit()

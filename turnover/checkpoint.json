@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "E02.02 defaults to firing range and exposes root Glock preview. Actual asset verification remains open.",
-  "snapshot_sha256": "f710fb7ceebe646c13b7ae19d48934f81112a1cda39db2c0d223b6d1c90becc1",
-  "turnover_sha256": "b3d8914a8308b33940918397d0010c9a72e5782121fef2e18e5825ff93f36063"
+  "reason": "E02.03 \u2014 Open six-target range, play layered weapon cues and export private F8 reports",
+  "snapshot_sha256": "cd717e0ca8e099c864432a3c7fe20d74b1c2990a631910f76a0377611f17dd28",
+  "turnover_sha256": "e520066633c78a1ec526eab38306cb2d8179f5dc5726a81a3ccf0c7dccc492c6"
 }

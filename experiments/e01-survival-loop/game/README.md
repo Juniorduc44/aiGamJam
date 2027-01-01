@@ -1,4 +1,4 @@
-# Dead Signal E02.02 — Linux playtest
+# Dead Signal E02.03 — Linux playtest
 Extract this project folder and open a terminal in the extracted directory containing play.sh and project.godot.
 
 ```bash

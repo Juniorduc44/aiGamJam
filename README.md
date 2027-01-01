@@ -15,7 +15,7 @@ Dead Signal is a first- and third-person arcade survival prototype built in Godo
 From the root of a clone or extracted playtest ZIP, run the following on Linux x86_64 with **Godot 4.8**.
 
 ```bash
-bash play.sh               # E02.02 firing range (current build)
+bash play.sh               # E02.03 firing range (current build)
 bash play.sh --extraction  # E01 extraction
 bash preview-glock.sh    # Optional private model preview
 ```
@@ -33,6 +33,8 @@ For extraction, select **Begin run**. Follow the distance and direction under yo
 If Godot isn't on your PATH, the [launcher](play.sh) also checks `$HOME/Downloads/games/Godot_Engine` for the matching executable or ZIP. Run `bash play.sh --diagnose` to see what it finds. [More launch options](experiments/e01-survival-loop/game/README.md)
 
 ## Firing range
+
+Six mannequins now occupy a seven-lane indoor hall. **F8** saves a private ZIP in `logs/` beside play.sh. **F9** opens the folder. [Audio, local assets and reporting](experiments/e02-range/CONTEXT.md)
 
 **E02 · What happens when you miss?** Press **3**, wait for both infected to settle, then fire into the wall. You spent a round, missed both targets and still changed what both enemies do. Break sight behind a divider and watch where they search.
 
