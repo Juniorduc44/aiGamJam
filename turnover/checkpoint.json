@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Review host prerequisite, VNC pointer comparison and isolated benchmark",
-  "snapshot_sha256": "3eb7f94ed561dc8ed88cc34d6d981cdad20d3e18dfaddfc4dee240b3624a43fb",
-  "turnover_sha256": "2263d9169de80808691e62013a844e3df53da806fae4d0f5ba1cba8cc82aefc9"
+  "reason": "Correct aliased VNC rotation estimate and retain X11 for F01",
+  "snapshot_sha256": "568fc31ba9a6e9e750df6cc8c50366dad1901d1faacb4e3db76845402998de61",
+  "turnover_sha256": "c75f581e0900b0fb412811a9147304382237d58ae376ace5aeefbab2f54d5f80"
 }

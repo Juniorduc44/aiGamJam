@@ -14,3 +14,5 @@ E02.03 adds six trainers, feedback and F8/F9. Four report round trips passed. Ba
 [Private VNC probe](../setup/graphics.md#vnc-feasibility--2027-01-01-utc) verified local framebuffer data and keyboard input. No viewer service active.
 
 [Display review](../setup/graphics.md#display-review) recorded repeated turns and timing. Viewer aim remains unverified. OpenGL remains the F01 route.
+
+[R005](../research/sources/R005.md) rules out simple scaling for this VNC probe. Keep direct X11 for F01.

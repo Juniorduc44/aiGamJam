@@ -50,6 +50,18 @@
       "redistribution": "not-established",
       "record": "research/sources/R004.md",
       "status": "proposed"
+    },
+    {
+      "id": "R005",
+      "title": "Browser game input and Selkies (descriptive title)",
+      "publisher": "Claude (user attribution)",
+      "url": null,
+      "sha256": null,
+      "fingerprint_unavailable_reason": "Pasted review without original file bytes or retained exact copy",
+      "access": "user-pasted-review",
+      "redistribution": "not-established",
+      "record": "research/sources/R005.md",
+      "status": "proposed"
     }
   ]
 }
