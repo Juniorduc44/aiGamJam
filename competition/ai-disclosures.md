@@ -7,3 +7,5 @@
 - 2027-01-02: ChatGPT — reviewed user-supplied prior launcher and documentation; independently authored generic Godot discovery launcher, packaging instructions and fixture tests. No prior game assets imported.
 
 - 2027-01-02: ChatGPT — prior-project mechanics review, isolated automated testing, report reconciliation and original extraction playtest proposal. No gameplay implementation or earlier assets included in this study.
+
+- 2027-01-02 — ChatGPT scripted two Godot runs, captured six original game frames, drew the route diagram and wrote the player guide.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Verified prior mechanics and damage attribution, located the Avigora candidate and defined 30 extraction checks. E01 unchanged.",
-  "snapshot_sha256": "fea1cb4ef3288b00d74d854d3b0a70799c7fb14d443c8b41e9b3f091c8df993e",
-  "turnover_sha256": "0a5223887086a3e847b831beb3e3dcac155c4212399c0a29f4c1fc3cf88eeb20"
+  "reason": "Show the first extraction runs and document visual playtesting",
+  "snapshot_sha256": "0d75b83e7ceeec75f3e5c451006faaca505a1bed63b3f28a6e3b2a6cd57f924b",
+  "turnover_sha256": "fe4835fcefefe945f1b1d677a444415d061b4cb696c557036504b63fadebd392"
 }

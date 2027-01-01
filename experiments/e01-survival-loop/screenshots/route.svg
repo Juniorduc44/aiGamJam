@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 540" width="1080" height="540" role="img" aria-labelledby="title description">
+  <title id="title">Dead Signal · One route, two ways out</title>
+  <desc id="description">Top-down diagram. From the start near the lower center, take cell 3 at lower right, then cell 2 at upper right, where a pursuer approaches. Head left for cell 1, then down to extraction. In two scripted runs, both stopping to shoot and running past the enemy succeeded.</desc>
+  <defs>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse" x="5" y="6">
+      <path d="M44 0H0V44" fill="none" stroke="#28474c" stroke-width="1.4"/>
+    </pattern>
+    <g id="box">
+      <rect x="-15" y="-12" width="30" height="24" fill="#3c5c60" stroke="#92aaab" stroke-width="1.5" rx="2"/>
+      <path d="M-11 -8L11 8M-11 8L11 -8" stroke="#92aaab" fill="none" stroke-width="1.5"/>
+    </g>
+    <path id="arrow" d="M-9 -8L4 0L-9 8" fill="none" stroke="#a0f9dd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+  <rect width="1080" height="540" fill="#0a1c22" rx="16"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif">
+    <rect x="27" y="28" width="484" height="484" fill="#112c32" stroke="#43646a" stroke-width="2" rx="6"/>
+    <rect x="28" y="29" width="482" height="482" fill="url(#grid)"/>
+    <use href="#box" x="192" y="237"/><use href="#box" x="324" y="182"/><use href="#box" x="269" y="105"/>
+    <use href="#box" x="346" y="314"/><use href="#box" x="192" y="347"/>
+    <path d="M269 358L401 402L412 127L126 171L126 402" stroke="#74dec1" fill="none" stroke-width="4" stroke-linejoin="round"/>
+    <use href="#arrow" transform="translate(341 382) rotate(18)"/>
+    <use href="#arrow" transform="translate(407 250) rotate(-88)"/>
+    <use href="#arrow" transform="translate(244 153) rotate(171)"/>
+    <use href="#arrow" transform="translate(126 288) rotate(90)"/>
+    <circle cx="269" cy="358" r="8" fill="#fff5d4" stroke="#18343b" stroke-width="3"/>
+    <circle cx="126" cy="402" r="18" stroke="#ccff94" stroke-width="5" fill="#112c32"/>
+    <circle cx="126" cy="402" r="7" fill="#ccff94"/>
+    <g fill="#86f2d2" stroke="#112c32" stroke-width="3">
+      <rect x="390" y="391" width="22" height="22" rx="3"/>
+      <rect x="401" y="116" width="22" height="22" rx="3"/>
+      <rect x="115" y="160" width="22" height="22" rx="3"/>
+    </g>
+    <g font-size="20" font-weight="bold" text-anchor="middle">
+      <text x="269" y="335" fill="#fff5d4">Start</text>
+      <text x="401" y="448" fill="#9cffe1">Cell 3</text>
+      <text x="412" y="92" fill="#9cffe1">Cell 2</text>
+      <text x="126" y="138" fill="#9cffe1">Cell 1</text>
+      <text x="126" y="453" fill="#ccff94">Exit</text>
+    </g>
+    <circle cx="415" cy="197" r="26" fill="#ff9664" opacity=".13"/>
+    <path d="M415 184L427 206H403Z" fill="#ff996e" stroke="#0a1c22" stroke-width="2"/>
+    <text x="558" y="74" fill="#8ed7c6" font-size="17" letter-spacing="2" font-weight="bold">E01   /   ROUTE STUDY</text>
+    <text x="556" y="134" fill="#f1f8f6" font-size="35" font-weight="bold">One route, two finishes</text>
+    <text x="558" y="186" fill="#e2eeec" font-size="21">A pursuer cuts across the path to Cell 2.</text>
+    <text x="558" y="218" fill="#e2eeec" font-size="21">Do you stop to fire or keep moving?</text>
+    <path d="M558 256H1031M558 343H1031M558 430H1031" stroke="#335157" stroke-width="2"/>
+    <g font-size="22" font-weight="bold" fill="#f1f8f6">
+      <text x="558" y="307">Keep moving</text>
+      <text x="558" y="395">Turn and fire</text>
+    </g>
+    <g text-anchor="end" font-size="21" fill="#b9d4d1">
+      <text x="914" y="307">0 shots</text>
+      <text x="914" y="395">2 shots</text>
+    </g>
+    <g text-anchor="end" font-size="26" fill="#a0f9dd" font-weight="bold">
+      <text x="1030" y="307">12 s</text>
+      <text x="1030" y="395">13 s</text>
+    </g>
+    <use href="#box" transform="translate(572 478) scale(.8)"/>
+    <text x="597" y="485" fill="#c8dcda" font-size="18">Cover</text>
+    <path d="M704 467L715 487H693Z" fill="#ff996e"/>
+    <text x="728" y="485" fill="#c8dcda" font-size="18">Pursuer</text>
+    <rect x="861" y="470" width="16" height="16" rx="2" fill="#86f2d2"/>
+    <text x="890" y="485" fill="#c8dcda" font-size="18">Signal cell</text>
+  </g>
+</svg>

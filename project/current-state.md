@@ -1,6 +1,6 @@
 # Current state
 Status: E01 original Godot prototype implemented; first/third person, hitscan, pursuit, cell recovery and extraction. Engine priority: Godot, provisional pending target export. Working name Dead Signal is not final.
-Next action: preserve [E01](../experiments/e01-survival-loop/CONTEXT.md) as a baseline. Test a route past two independently sensing enemies using the [extraction QA sheet](../experiments/extraction-mechanics-qa.md). Owner graphical feedback via `bash play.sh` is still pending. In parallel when feasible, obtain matching export templates and verify Windows or browser target.
+Next action: build a separate firing range before adding levels. Preserve the [E01 baseline](../experiments/e01-survival-loop/playtest.md). Two scripted runs succeeded with and without shooting. See [visual guide](../README.md).
 Evidence: [environment](../setup/environment.md), [playtest record](../experiments/e01-survival-loop/playtest.md), [competition constraints](../competition/rules.md), [QA register](../quality/register/CONTEXT.md). 23 headless tests pass; human fun and target export NOT_TESTED / BLOCKED.
 Prior mechanics: [source study and four-hit trace](../experiments/zombie-survival-study.md) and [candidate experiment queue](../experiments/prior-mechanics-reference.md). The owner wants functional body parts, per-item and actor identity, attributable hits, awareness and evasion around extraction. New-game implementation remains pending. No earlier game code or assets reused.
 
