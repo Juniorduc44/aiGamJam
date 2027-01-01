@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Portable Godot launcher, clean ZIP regression, and owner weapon-art candidate recorded",
-  "snapshot_sha256": "b462d718753bf84615ee8508f92bf7cdf040f94c2b8a8d27ea5ddbf9e4260e71",
-  "turnover_sha256": "c2aac3fd961a4ae5950e2a16afcdde95c78071a84d62ad46495f09c6791c419b"
+  "reason": "Verified prior mechanics and damage attribution, located the Avigora candidate and defined 30 extraction checks. E01 unchanged.",
+  "snapshot_sha256": "fea1cb4ef3288b00d74d854d3b0a70799c7fb14d443c8b41e9b3f091c8df993e",
+  "turnover_sha256": "0a5223887086a3e847b831beb3e3dcac155c4212399c0a29f4c1fc3cf88eeb20"
 }
