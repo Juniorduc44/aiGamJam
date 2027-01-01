@@ -8,3 +8,5 @@ Define release target, test clean target environment, validate packaging and cap
 Build and verification report, and release metadata.
 ## Check
 Human verifies launch, playability, target constraints, and readiness; failures return to relevant stage.
+
+For this project, additionally follow [competition submission checks](../competition/submission-checklist.md).

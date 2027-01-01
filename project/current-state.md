@@ -1,4 +1,4 @@
 # Current state
-Status: skeleton ready for project discovery; no gameplay or engine selected.
-Next action: assess environment and agree a small gameplay experiment.
-Evidence: [QA routing](../quality/CONTEXT.md); no gameplay tests run.
+Status: game-jam workspace initialized; no gameplay or engine selected.
+Next action: conduct environment/export feasibility assessment, then propose small first/third-person gameplay experiments.
+Evidence: [competition overlay](../competition/CONTEXT.md), [QA register](../quality/register/CONTEXT.md). No gameplay or target export tested.

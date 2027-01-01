@@ -14,3 +14,5 @@ Form: an umbrella over a research/QA shelf, a repeatable experiment process and 
 | Upstream architecture reference | [vendor/icm-architect/README.md](vendor/icm-architect/README.md) |
 
 Stable rules in _shared and approved QA register; working files in project, experiments, release and turnover. Only instantiate extra game directories when the engine and actual work require them. The current QA register is a candidate baseline, not a release certification.
+
+Competition-specific work: [competition/CONTEXT.md](competition/CONTEXT.md). This overlay exists only on the game-jam branch.
