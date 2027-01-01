@@ -1,0 +1,16 @@
+# Workspace routing — umbrella
+Form: an umbrella over a research/QA shelf, a repeatable experiment process and a project record. No premature nested game phases.
+
+| Task | Route |
+|---|---|
+| Initial setup or engine evaluation | [setup/CONTEXT.md](setup/CONTEXT.md) |
+| Discover gameplay; prototype and test | [experiments/CONTEXT.md](experiments/CONTEXT.md) |
+| Project state and decisions | [project/CONTEXT.md](project/CONTEXT.md) |
+| Assess workspace integrity | [quality/CONTEXT.md](quality/CONTEXT.md) |
+| Add new research | [research/CONTEXT.md](research/CONTEXT.md) |
+| Handoff or resume | [turnover/CONTEXT.md](turnover/CONTEXT.md) |
+| Decide if AI is appropriate | [_shared/execution-routing.md](_shared/execution-routing.md) |
+| Build or release | [release/CONTEXT.md](release/CONTEXT.md) |
+| Upstream architecture reference | [vendor/icm-architect/README.md](vendor/icm-architect/README.md) |
+
+Stable rules in _shared and approved QA register; working files in project, experiments, release and turnover. Only instantiate extra game directories when the engine and actual work require them. The current QA register is a candidate baseline, not a release certification.
