@@ -2,6 +2,8 @@
 
 **Question** — Can a player explain where their shot landed, which opponent heard it and when it is safe to move again? The goal is to test shared mechanics before choosing a larger level. [Player guide](../e01-survival-loop/game/README.md) · [Project overview](../../README.md) · [Reference study](../zombie-survival-study.md) · [Candidate checks](../extraction-mechanics-qa.md)
 
+[Review F8 exports](../../analysis/CONTEXT.md) · [First session findings](../../analysis/range-review.md)
+
 ## Try three drills
 
 Run `bash play.sh` (or `bash play.sh --range`) from the repo or ZIP. These are independent of the [first extraction run](../e01-survival-loop/playtest.md). A new drill restores health and replaces targets. Rounds spent stay spent. T repeats the current drill. E restores reserve only.

@@ -5,6 +5,7 @@ Form: an umbrella over a research/QA shelf, a repeatable experiment process and 
 |---|---|
 | Initial setup or engine evaluation | [setup/CONTEXT.md](setup/CONTEXT.md) |
 | Discover gameplay; prototype and test | [experiments/CONTEXT.md](experiments/CONTEXT.md) |
+| Evaluate F8 ZIPs or compare playtests | [Playtest log evaluation](analysis/CONTEXT.md) |
 | Project state and decisions | [project/CONTEXT.md](project/CONTEXT.md) |
 | Assess workspace integrity | [quality/CONTEXT.md](quality/CONTEXT.md) |
 | Receive a transcript, article, or new research | [research/CONTEXT.md](research/CONTEXT.md) |

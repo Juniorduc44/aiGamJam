@@ -1,0 +1,39 @@
+# Playtest log evaluation
+
+## Inputs
+Use this route when a playtest ZIP arrives, after F8 during a measured [experiment](../experiments/CONTEXT.md), or when investigating a gameplay regression. Routine startup needs no private logs. Choose a question first, such as whether each lethal hit earns exactly one kill.
+
+## Process
+From the repository root run `python3 _tools/evaluate_logs.py`. It reads the top level of `logs/`. Pass a ZIP or directory path to narrow the run or use another launch location. F9 opens the active folder. Add `--json` for structured output. For a private local snapshot use `python3 _tools/evaluate_logs.py --json > logs/evaluation.json` when that directory exists. The shell replaces that snapshot on rerun.
+
+```mermaid
+flowchart TD
+ A[Playtest question or new ZIP] --> B{F8 evidence available?}
+ B -- No --> C[Record NOT_TESTED and run the relevant drill]
+ C --> D[Export F8 and locate with F9]
+ D --> E[Run evaluator]
+ B -- Yes --> E
+ E --> F{Archive and recorded checks pass?}
+ F -- No --> G[Isolate failed ZIP and inspect exporter or rule]
+ G --> H{Can reproduce or correct?}
+ H -- Yes --> D
+ H -- No --> I[Record blocker and continue independent checks]
+ F -- Yes --> J{Question covered?}
+ J -- No --> C
+ J -- Yes --> K[Compare equivalent runs and player feedback]
+ K --> L{Confirmed requirement violation?}
+ L -- Yes --> M[Link evidence to QA and reproduce after fix]
+ M --> D
+ L -- No --> N[Record observation or open review in experiment]
+ N --> O{Material change?}
+ O -- Yes --> P[Update project state and turnover]
+ O -- No --> Q[Keep local evidence]
+```
+
+Apply the branches per archive. Exit 0 means recorded consistency checks passed, 1 means at least one failure, 2 means no input or usage error. Keep valid sessions available while investigating failures. For repeated failures follow [autonomous continuation](../_shared/autonomous-continuation.md). Inspect the [exporter](../experiments/e01-survival-loop/game/scripts/report.gd) before changing a rule. Retest via the [tool contract](../_tools/CONTEXT.md) and [fixtures](../_tools/test_evaluate_logs.py).
+
+## Outputs
+Use the [evaluation standard](evaluation-standard.md) and [first review](range-review.md). Keep ZIPs, session identifiers and generated JSON private in ignored logs/. Record only reviewed findings alongside the experiment. For a confirmed defect use the relevant [QA category](../quality/CONTEXT.md). Follow [turnover](../turnover/CONTEXT.md) for material evidence or changed next actions.
+
+## Check
+A reader can trace each conclusion to a mode, export, metric and scope, distinguish missing coverage from failure and identify the next drill. No automatic QA dispositions or design approvals.

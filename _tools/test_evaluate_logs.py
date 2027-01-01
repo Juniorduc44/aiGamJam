@@ -1,0 +1,75 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+
+import evaluate_logs as logs
+
+
+class LogChecks(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+
+    def fixture(self, export=1, damage=25, seq=2, mode="range", incoming=None):
+        path = self.root / f"{export}.zip"
+        state = dict(shots=1, kills=0, ammo=11, cells=0)
+        shot = dict(hit=True, shot=1)
+        if mode == "range":
+            state.update(presses=1, contacts=1, drill_id="new", player="p")
+            shot.update(press=1, drill="old", source="p", attack="p-1", ammo_after=11,
+                        victim="v", event="p-1-impact", hp_before=25, remaining=0,
+                        damage=damage, kill=True, kind="infected")
+        events = [dict(seq=1, ms=0, type="start", data=dict(mode=mode)),
+                  dict(seq=seq, ms=5, type="shot", drill=3, drill_id="old", data=shot),
+                  dict(seq=3, ms=6, type="state", data=state)]
+        summary = (f"Dead Signal E02.03    {'a'*20}    report {export}\n"
+                   "Session through F8, 3 events. Time is milliseconds since launch.\n"
+                   + json.dumps(state) + "\nEvent counts including rejection reasons\n"
+                   + json.dumps(dict(start=1, shot=1, state=1)))
+        with zipfile.ZipFile(path, "w") as z:
+            z.writestr("summary.txt", summary)
+            z.writestr("events.jsonl", "\n".join(map(json.dumps, events)))
+            if mode == "range":
+                z.writestr("interactions.json", json.dumps([shot]))
+                z.writestr("incoming.json", json.dumps(incoming or []))
+        return path
+
+    def test_reset_and_missing_coverage(self):
+        result = logs.evaluate(self.fixture())
+        self.assertEqual(result["metrics"]["session_kills"], 1)
+        self.assertEqual(result["metrics"]["current_drill_kills"], 0)
+        self.assertIn("Crossing", str(result["findings"]))
+
+    def test_latest_numeric_export(self):
+        report = logs.scan([self.fixture(10), self.fixture(2)])
+        self.assertEqual([r["export"] for r in report["sessions"]], [10])
+
+    def test_extraction(self):
+        metrics = logs.evaluate(self.fixture(mode="extraction"))["metrics"]
+        self.assertEqual(metrics["session_hits"], 1)
+        self.assertNotIn("presses", metrics)
+
+    def test_mixed_batch(self):
+        broken = self.root / "broken.zip"
+        broken.write_bytes(b"broken")
+        report = logs.scan([broken, self.fixture(), self.fixture(2, damage=30),
+                            self.fixture(3, seq=1), self.fixture(4, incoming=[{}])])
+        self.assertEqual(len(report["failures"]), 4)
+        self.assertEqual(report["sessions"][0]["export"], 1)
+
+    def test_cli(self):
+        def run(code):
+            result = subprocess.run([sys.executable, logs.__file__, str(self.root), "--json"],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, code)
+            return json.loads(result.stdout)
+        self.assertEqual(run(2)["archives"], 0)
+        self.fixture()
+        self.assertEqual(run(0)["archives"], 1)
+        self.fixture(2, seq=4)
+        self.assertEqual(len(run(1)["failures"]), 1)

@@ -1,4 +1,5 @@
 # Current state
+[Log evaluation](../analysis/CONTEXT.md) is available for both E02.03 modes. [First range review](../analysis/range-review.md) verified four session kills and two current drill kills. Moving-target shots and incoming strikes still need capture.
 Status: E01 original Godot prototype implemented; first/third person, hitscan, pursuit, cell recovery and extraction. Engine priority: Godot, provisional pending target export. Working name Dead Signal is not final.
 [E02 range](../experiments/e02-range/CONTEXT.md) is the E02.03 default via `bash play.sh`. [Local preview](../preview-glock.sh) is optional. 64 proxy assertions passed. Next action — validate the actual Glock model privately, test moving hits and evasion by hand, then decide which behaviors belong in a larger arena. [E01](../experiments/e01-survival-loop/playtest.md) runs via `bash play.sh --extraction`.
 Evidence: [environment](../setup/environment.md), [playtest record](../experiments/e01-survival-loop/playtest.md), [competition constraints](../competition/rules.md), [QA register](../quality/register/CONTEXT.md). 23 headless tests pass; human fun and target export NOT_TESTED / BLOCKED.

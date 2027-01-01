@@ -1,5 +1,7 @@
-# Turnover 009
-Date: 2027-01-02 · main · previous verified remote a93701179a9df450571a0a433981201230723b546f192ec48f7a375b55d91b3c.
+# Turnover 010
+Date: 2027-01-01 UTC · main · previous local checkpoint a540ee341b152ef5df1dda1be4f6f845e6659091be28e53f0588b062c3b58ed4.
+
+**F8 evaluation.** Route new exports through [log evaluation](../analysis/CONTEXT.md). [First review](../analysis/range-review.md) resolves session versus drill kills. 28 tool tests passed. Godot 4.8 generated four valid reports grouped into two sessions. Private ZIPs remain local. Next evidence needed is Crossing shots and an incoming Listeners strike. The records menu remains the next development task.
 
 Start at [START_HERE](../START_HERE.md). [Current state](../project/current-state.md) · [decisions](../project/decisions.md) · [competition constraints](../competition/rules.md).
 

@@ -2,6 +2,19 @@
   "schema_version": 1,
   "tools": [
     {
+      "id": "evaluate-logs",
+      "path": "_tools/evaluate_logs.py",
+      "capability": "E02.03 F8 session consistency and coverage",
+      "source": "this repository",
+      "license": "review repository terms before redistribution",
+      "requirements": "Python 3 standard library",
+      "cost": "no paid API",
+      "execution": "python3 _tools/evaluate_logs.py",
+      "level": "V3",
+      "evidence": "Linux Python 3.13.5, five fixture tests, local range ZIP and four Godot 4.8 exports across both modes. Local reads without extraction or network.",
+      "limitations": "Trusted local ZIPs up to 32 MiB expanded. Retest on exporter, gameplay rule, runtime or evaluator changes. Human interpretation required."
+    },
+    {
       "id": "workspace-check",
       "path": "_tools/workspace_check.py",
       "capability": "structure and QA schema checks",

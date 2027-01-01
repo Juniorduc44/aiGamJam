@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "E02.03 \u2014 Open six-target range, play layered weapon cues and export private F8 reports",
-  "snapshot_sha256": "cd717e0ca8e099c864432a3c7fe20d74b1c2990a631910f76a0377611f17dd28",
-  "turnover_sha256": "e520066633c78a1ec526eab38306cb2d8179f5dc5726a81a3ccf0c7dccc492c6"
+  "reason": "Add F8 evaluation and reproducible coverage checks. Capture Crossing and incoming strikes next.",
+  "snapshot_sha256": "8333bd6d5f35da5a73964e97e01b09272ed4b07eae1cdb507d4a469ca8a123a4",
+  "turnover_sha256": "72c5ad3ac9c868d13292fd56445da854efc70a9f7145d08f754f0d55b05e1137"
 }

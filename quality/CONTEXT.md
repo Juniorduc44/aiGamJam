@@ -6,7 +6,7 @@
 ## Process
 1. Choose the question by its category in the register; load one category at a time.
 2. Decide applicability from actual workspace requirements and document rationale for N/A.
-3. Inspect evidence. Use deterministic tools whenever possible; never mark PASS merely because instructions exist when the question requires runtime verification.
+3. Inspect evidence. For F8 archives use [log evaluation](../analysis/CONTEXT.md) to separate recorded findings from missing coverage. Use deterministic tools whenever possible; never mark PASS merely because instructions exist when the question requires runtime verification.
 4. Record status, evidence, date, reviewer, remediation and retest. FAIL routes to correction then retest; NOT_TESTED routes to evidence gathering.
 5. Repeat until the applicable release-critical checks are satisfactory or an explicit owner-approved exception exists. Do not spin indefinitely; stop and escalate blocked/repeated failures.
 ## Outputs
