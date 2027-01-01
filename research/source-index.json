@@ -26,6 +26,18 @@
       "redistribution": "not-established",
       "record": "research/sources/R002.md",
       "status": "adopted"
+    },
+    {
+      "id": "R003",
+      "title": "Range 01 | Game development tools and next steps",
+      "publisher": null,
+      "url": null,
+      "sha256": null,
+      "fingerprint_unavailable_reason": "Pasted reference without original file bytes or retained exact copy",
+      "access": "user-pasted-reference",
+      "redistribution": "not-established",
+      "record": "research/sources/R003.md",
+      "status": "proposed"
     }
   ]
 }

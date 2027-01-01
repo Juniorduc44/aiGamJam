@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Verified original private Glock in range. Inspect graphical fit next.",
-  "snapshot_sha256": "8df5758be7f0f0ee46e30bf731bf7790e73966764322f830aff5ac6037f3ae7a",
-  "turnover_sha256": "dd3d8935764f8a8ada202513f4214913c98e1edcd57f23b554eb455b9ad366a2"
+  "reason": "Record second F8 review and R003 foundation proposals pending review",
+  "snapshot_sha256": "8cd973f3d6b2c7a83a79302b0115275a0753954ed3a40e03d076eb75afbfafca",
+  "turnover_sha256": "db32fddef25c5e2457f7341207de4c883ba79fa7041a385f72977a779c131cf3"
 }

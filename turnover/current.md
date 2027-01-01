@@ -1,9 +1,11 @@
-# Turnover 011
-Date: 2027-01-01 UTC · main · previous local checkpoint ac32e672fcb00ffcb7ba2ff07a22ecdac7939012c62d20342057f6540cfe1389.
+# Turnover 012
+Date: 2027-01-01 UTC · main · previous local checkpoint dd04bc9.
+
+**Foundation priority.** [Second log review](../analysis/foundation-review.md) confirms 28 Crossing contacts, 25 after depletion. [R003](../research/sources/R003.md) is proposed only. Owner wants character, asset and enemy verification before design. Recommended next experiment is stance and clearance, then asset alignment and incoming strikes. No stance implementation or QA changes in this review.
 
 **Local Glock.** Verified the original private model at `.local-assets/avigora.glb`. The launcher checks the original SHA-1 outside the SHA-256 worktree. Both range exports reported 96 meshes. All 65 range and six launcher checks passed. Next inspect alignment and slide travel graphically with `bash play.sh`. Extraction unchanged. The model is excluded from Git and must be supplied separately on another machine.
 
-**F8 evaluation.** Route new exports through [log evaluation](../analysis/CONTEXT.md). [First review](../analysis/range-review.md) resolves session versus drill kills. 28 tool tests passed. Godot 4.8 generated four valid reports grouped into two sessions. Private ZIPs remain local. Next evidence needed is Crossing shots and an incoming Listeners strike. The records menu remains the next development task.
+**F8 evaluation.** Route new exports through [log evaluation](../analysis/CONTEXT.md). [First review](../analysis/range-review.md) resolves session versus drill kills. 28 tool tests passed. Godot 4.8 generated four valid reports grouped into two sessions. Private ZIPs remain local. Incoming Listeners strike evidence is still needed. Records menu remains in backlog.
 
 Start at [START_HERE](../START_HERE.md). [Current state](../project/current-state.md) · [decisions](../project/decisions.md) · [competition constraints](../competition/rules.md).
 
@@ -21,4 +23,4 @@ Use the [turnover gate](CONTEXT.md) and [tool contract](../_tools/CONTEXT.md) at
 
 The preview environment variable is `GLOCK_GLB`. Use the pinned object ID in the [registry](../competition/asset-registry.md) to identify the original model.
 
-**E02.03 checkpoint.** Six-target range, generated audio and optional private model/WAV discovery. F8 exports session ZIPs, F9 opens logs. Four exports checked across both modes. 64 range, 23 extraction and six launcher checks passed. Original model now verified locally. Next add the requested configurable records menu, then publish a new verified checkpoint.
+**E02.03 checkpoint.** Six-target range, generated audio and optional private model/WAV discovery. F8 exports session ZIPs, F9 opens logs. Four exports checked across both modes. 64 range, 23 extraction and six launcher checks passed. Original model now verified locally. Records menu queued.
