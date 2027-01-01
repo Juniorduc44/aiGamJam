@@ -4,13 +4,28 @@
     {
       "id": "R001",
       "title": "December Ask Jake Q&A",
-      "publisher": "Jake Van Clief (user-described public YouTube source)",
-      "url": null,
+      "publisher": "Jake Van Clief (user-confirmed attribution)",
+      "url": "https://www.youtube.com/watch?v=cMGpyvJrtYk",
       "sha256": "82d3a37c21c53c1cb7ed1736e9ef1a07c9fb8820a6c23600fa08dfece53459b9",
       "access": "public-video/user-provided-transcript",
       "redistribution": "not-established",
       "record": "research/source-001.md",
-      "status": "extracted"
+      "status": "extracted",
+      "channel_url": "https://www.youtube.com/@JEVanClief/videos",
+      "community_url": "https://www.skool.com/cliefnotes/about"
+    },
+    {
+      "id": "R002",
+      "title": "ICM Architect: design rationale and workflow structure (descriptive working title)",
+      "publisher": "Jake Van Clief (user-confirmed attribution)",
+      "url": null,
+      "channel_url": "https://www.youtube.com/@JEVanClief/videos",
+      "community_url": "https://www.skool.com/cliefnotes/about",
+      "sha256": "13bd1f4e95fa9638f3b2e93751e27bdbd6676a96817320481de66f7dec3a1cea",
+      "access": "public-video/user-provided-transcript",
+      "redistribution": "not-established",
+      "record": "research/sources/R002.md",
+      "status": "adopted"
     }
   ]
 }
