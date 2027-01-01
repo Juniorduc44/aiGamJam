@@ -6,8 +6,8 @@ r="$PWD/.verification/graphics"
 game="$PWD/experiments/e01-survival-loop/game"
 mode=${1:-capture}
 case "$mode" in
-    capture|input|fight|evade|benchmark|vulkan) ;;
-    *) echo 'Usage: bash _tools/gpu_lab.sh [capture|input|fight|evade|benchmark|vulkan]' >&2; exit 2 ;;
+    capture|input|clearance|fight|evade|benchmark|vulkan) ;;
+    *) echo 'Usage: bash _tools/gpu_lab.sh [capture|input|clearance|fight|evade|benchmark|vulkan]' >&2; exit 2 ;;
 esac
 if [[ ! -x "$r/x11/Xvfb" || ! -x "$r/vgl/opt/VirtualGL/bin/vglrun" || ! -f "$r/nvidia/nvidia_icd.json" ]]; then
     echo 'Missing private runtime. See setup/graphics.md.' >&2
@@ -51,25 +51,40 @@ case "$mode" in
 esac
 log="$out/run.log"
 case "$mode" in
-    input)
+    input|clearance)
         "${cmd[@]}" res://range/bay.tscn >"$log" 2>&1 &
         child=$!
         window=$(timeout 15 xdotool search --sync --onlyvisible --pid "$child" | tail -1)
         xdotool windowfocus "$window"
         sleep 2
-        xdotool click --repeat 2 --delay 80 1
-        sleep .5
-        xdotool mousemove_relative -- 270 0
-        sleep .4
-        xdotool click 1
-        xdotool key v
-        xdotool keydown w
-        sleep .5
-        xdotool keyup w
+        if [[ "$mode" == clearance ]]; then
+            tap_key() { xdotool key "$1"; sleep .2; }
+            hold_key() { xdotool keydown "$1"; sleep "$2"; xdotool keyup "$1"; sleep .2; }
+            tap_key 4
+            hold_key w .85; hold_key s .32; hold_key c .75
+            hold_key w 1.8; tap_key c; tap_key v; hold_key s 1.48
+            tap_key c; tap_key c; tap_key t
+            hold_key w .9; tap_key c; tap_key Escape; tap_key Escape
+            hold_key w 1.1; tap_key c; tap_key c
+            hold_key w 2.1; tap_key c; hold_key w .8
+        else
+            xdotool click --repeat 2 --delay 80 1
+            sleep .5
+            xdotool mousemove_relative -- 270 0
+            sleep .4
+            xdotool click 1
+            xdotool key v
+            xdotool keydown w
+            sleep .5
+            xdotool keyup w
+        fi
         xdotool key F8
         for i in {1..50}; do compgen -G "$out/*.zip" >/dev/null && break; sleep .1; done
         cat "$log"
-        python3 _tools/evaluate_logs.py "$out"
+        python3 _tools/evaluate_logs.py "$out" | tee "$out/evaluation.txt"
+        if [[ "$mode" == clearance ]]; then
+            grep -q "F01_steps 19/19" "$out/evaluation.txt"
+        else
         python3 - "$out" <<'PY'
 import json, pathlib, sys, zipfile
 with zipfile.ZipFile(next(pathlib.Path(sys.argv[1]).glob('*.zip'))) as z:
@@ -85,6 +100,7 @@ if not (a.get('region') == 'chest' and a['damage'] == 25 and a['ammo_after'] == 
     sys.exit('Unexpected F00 input, aim, damage, ammunition, camera or movement')
 print('PASS: X11 mouse, keyboard, F00 shot sequence, camera and movement')
 PY
+        fi
         ;;
     benchmark)
         timeout 260 "${cmd[@]}" --script "$PWD/_tools/range_benchmark.gd" 2>&1 | tee "$log"

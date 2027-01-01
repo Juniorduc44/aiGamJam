@@ -110,5 +110,26 @@ func run():
     a.remember(a.position,"shot")
     await frames(240)
     verify(a.state=="quiet","search ends without new evidence")
+    bay.reset_drill(4)
+    await frames(10)
+    var feet: float = p.position.y
+    bay.lane.toggle(true)
+    verify(p.crouched and p.position.y==feet and p.pivot.position.y<1 and p.shot_height()<1,"crouch in place")
+    p.position.z=3
+    await frames(3)
+    var before = p.pose()
+    bay.lane.toggle(true)
+    verify(before==p.pose() and p.crouched,"blocked rise unchanged")
+    p.set_view(true)
+    verify(p.pivot.position.y<1.5 and p.crouched,"camera preserves crouch")
+    bay.lane.roof.position.y=2.15
+    await frames(3)
+    verify(not p.can_rise(),"1.90 m below clearance margin")
+    bay.lane.roof.position.y=2.18
+    await frames(3)
+    verify(p.can_rise(),"1.93 m clears head")
+    bay.reset_drill(1)
+    await frames(3)
+    verify(not p.crouched and bay.lane==null and p.movement_shape.shape.height==1.75,"leave drill clean")
     print("Range checks: ",total,"   failures: ",failures)
     quit(1 if failures else 0)

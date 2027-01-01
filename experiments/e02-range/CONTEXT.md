@@ -4,7 +4,9 @@
 
 [Foundation plan](../foundation-plan.md) · [Review F8 exports](../../analysis/CONTEXT.md) · [First session findings](../../analysis/range-review.md)
 
-## Try three drills
+## Try four drills
+
+**4 · Clearance.** [Playable crouch checklist and results](clearance.md). C toggles posture here only.
 
 Run `bash play.sh` (or `bash play.sh --range`) from the repo or ZIP. These are independent of the [first extraction run](../e01-survival-loop/playtest.md). A new drill restores health and replaces targets. Rounds spent stay spent. T repeats the current drill. E restores reserve only.
 

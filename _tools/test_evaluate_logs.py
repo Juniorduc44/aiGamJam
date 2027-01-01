@@ -62,6 +62,20 @@ class LogChecks(unittest.TestCase):
         self.assertEqual(len(report["failures"]), 4)
         self.assertEqual(report["sessions"][0]["export"], 1)
 
+    def test_incomplete_clearance(self):
+        metrics, notes = {}, []
+        logs.check_clearance([dict(type="f01_start", drill=4, data={})], metrics, notes)
+        self.assertEqual(metrics["F01_steps"], "0/19")
+        self.assertIn("standing stop", notes[0])
+
+    def test_clearance_rejects_changed_ammo_and_skipped_steps(self):
+        start = dict(type="f01_start", drill=4, data={})
+        before = dict(low=True, ammo=12)
+        bad = dict(before=before, after=dict(before, ammo=11), blocked=True)
+        for kind, data in [("stance", bad), ("f01_step", dict(step=2))]:
+            with self.assertRaises(logs.Invalid):
+                logs.check_clearance([start, dict(type=kind, drill=4, data=data)], {}, [])
+
     def test_cli(self):
         def run(code):
             result = subprocess.run([sys.executable, logs.__file__, str(self.root), "--json"],

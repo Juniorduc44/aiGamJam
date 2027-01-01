@@ -34,6 +34,10 @@ If Godot isn't on your PATH, the [launcher](play.sh) also checks `$HOME/Download
 
 ## Firing range
 
+**4 · Clearance** — [Follow the crouch checklist](experiments/e02-range/clearance.md). Save F8 at 19/19.
+
+![Low and high gates in the clearance lane](experiments/e02-range/clearance.png)
+
 Six mannequins now occupy a seven-lane indoor hall. **F8** saves a private ZIP in `logs/` beside play.sh. **F9** opens the folder. [Audio, local assets and reporting](experiments/e02-range/CONTEXT.md)
 
 **E02 · What happens when you miss?** Press **3**, wait for both infected to settle, then fire into the wall. You spent a round, missed both targets and still changed what both enemies do. Break sight behind a divider and watch where they search.

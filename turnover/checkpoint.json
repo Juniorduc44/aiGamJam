@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Correct aliased VNC rotation estimate and retain X11 for F01",
-  "snapshot_sha256": "568fc31ba9a6e9e750df6cc8c50366dad1901d1faacb4e3db76845402998de61",
-  "turnover_sha256": "c75f581e0900b0fb412811a9147304382237d58ae376ace5aeefbab2f54d5f80"
+  "reason": "F01 playable on 4 with 19-step replay and export checks. Owner review next.",
+  "snapshot_sha256": "b2188205f04622ed50f9e70a58bc04760e6f99c104b45fd50af84cf6da0e6893",
+  "turnover_sha256": "67e87244d3e20d68d0dcfe204ae92f08d0b78c91fa03b0f8d895940c3aa148d3"
 }

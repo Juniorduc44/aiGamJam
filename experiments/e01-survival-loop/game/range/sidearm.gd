@@ -108,6 +108,8 @@ func finish_reload():
     last = "Loaded %d rounds" % (ammo-before)
 
 func _unhandled_input(event):
+    if crouched and event.is_action_pressed("dash"):
+        return
     super(event)
     if active and event.is_action_pressed("fire"):
         pending = true
@@ -122,6 +124,8 @@ func _physics_process(dt):
         try_fire()
     var dist := Vector2(position.x-start.x,position.z-start.z).length()
     body.animate(dist,dt)
+    if crouched:
+        body.bend_knees()
     if not third_person:
         camera.fov = 54 if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) else 82
     if fallback_slide:
@@ -153,7 +157,7 @@ func try_fire() -> bool:
     var from := camera.global_position
     var hit := trace(from,from-camera.global_basis.z*55)
     var aim: Vector3 = hit.get("position",from-camera.global_basis.z*55)
-    var eye := global_position+Vector3.UP*1.43
+    var eye := global_position+Vector3.UP*shot_height()
     hit = trace(eye,aim+(aim-eye).normalized()*.03)
     last = "Miss"
     if hit and hit.collider.has_meta("subject"):
@@ -180,3 +184,36 @@ func try_fire() -> bool:
 
 func trace(start: Vector3, end: Vector3) -> Dictionary:
     return get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(start,end,1|8))
+
+func shot_height() -> float:
+    return .86 if crouched else 1.43
+
+func apply_pose(low: bool):
+    crouched = low
+    dash_left = 0
+    movement_shape.shape.height = 1.40 if low else 1.75
+    movement_shape.position.y = movement_shape.shape.height / 2
+    body.set_low(low)
+    set_view(third_person)
+
+func can_rise() -> bool:
+    # Reserve the visible head height plus 2 cm. Lift the bottom off the floor.
+    var test := PhysicsShapeQueryParameters3D.new()
+    var cap := CapsuleShape3D.new()
+    cap.radius = movement_shape.shape.radius
+    cap.height = 1.89
+    test.shape = cap
+    test.transform = Transform3D(Basis.IDENTITY,global_position+Vector3.UP*.965)
+    test.collision_mask = 1
+    return get_world_3d().direct_space_state.intersect_shape(test,1).is_empty()
+
+func pose() -> Dictionary:
+    return {"low":crouched,"view":3 if third_person else 1,"feet":position.y,
+        "x":position.x,"z":position.z,"height":movement_shape.shape.height,
+        "eye":pivot.position.y,"camera_y":camera.global_position.y,
+        "shot_y":shot_height(),"yaw":yaw,"ammo":ammo}
+
+# Pause forward travel at the two measurements so a held W cannot skip a prompt.
+func guide_stop() -> bool:
+    var lane = get_parent().lane
+    return lane != null and lane.step in [4,5,15,17] and Input.is_action_pressed("move_forward")

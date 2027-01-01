@@ -25,6 +25,8 @@ var arm: SpringArm3D
 var model: Node3D
 var weapon: Node3D
 var flash: OmniLight3D
+var crouched := false
+var movement_shape: CollisionShape3D
 var dash_direction := Vector3.ZERO
 
 func _ready() -> void:
@@ -32,6 +34,7 @@ func _ready() -> void:
     collision_mask = 1 | 4
     var shape := CollisionShape3D.new()
     var capsule := CapsuleShape3D.new()
+    movement_shape = shape
     capsule.radius = 0.33
     capsule.height = 1.75
     shape.shape = capsule
@@ -90,6 +93,8 @@ func set_view(third: bool) -> void:
     if is_instance_valid(arm):
         arm.spring_length = 3.5 if third else 0.0
         pivot.position = Vector3(0.38 if third else 0, 1.88 if third else 1.53, 0)
+        if crouched:
+            pivot.position.y = 1.13 if third else .96
         model.visible = third
         weapon.visible = not third
         camera.fov = 75.0 if third else 82.0
@@ -150,20 +155,27 @@ func _physics_process(delta: float) -> void:
     var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
     var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
     var speed := 8.0 if Input.is_action_pressed("sprint") else 5.3
-    if dash_left > 0:
+    if crouched:
+        speed = 2.4
+    elif dash_left > 0:
         direction = dash_direction
         speed = 18.0
+    if guide_stop():
+        speed = 0
     velocity.x = move_toward(velocity.x, direction.x * speed, delta * 42.0)
     velocity.z = move_toward(velocity.z, direction.z * speed, delta * 42.0)
     if not is_on_floor():
         velocity.y -= 19.0 * delta
-    elif Input.is_action_just_pressed("jump"):
+    elif not crouched and Input.is_action_just_pressed("jump"):
         velocity.y = 5.7
     else:
         velocity.y = -0.15
     move_and_slide()
     if Input.is_action_pressed("fire") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
         try_fire()
+
+func guide_stop() -> bool:
+    return false
 
 func begin_reload() -> bool:
     if reload_left > 0 or ammo >= 12 or reserve <= 0:

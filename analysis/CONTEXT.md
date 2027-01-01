@@ -33,6 +33,7 @@ flowchart TD
 Apply the branches per archive. Exit 0 means recorded consistency checks passed, 1 means at least one failure, 2 means no input or usage error. Keep valid sessions available while investigating failures. For repeated failures follow [autonomous continuation](../_shared/autonomous-continuation.md). Inspect the [exporter](../experiments/e01-survival-loop/game/scripts/report.gd) before changing a rule. Retest via the [tool contract](../_tools/CONTEXT.md) and [fixtures](../_tools/test_evaluate_logs.py).
 
 ## Outputs
+For [F01](../experiments/e02-range/clearance.md), check F01_steps for the latest attempt in the export. Archive PASS alone does not establish completion. Record missing steps and player feedback separately.
 Use the [evaluation standard](evaluation-standard.md) and [first review](range-review.md). Keep ZIPs, session identifiers and generated JSON private in ignored logs/. Record only reviewed findings alongside the experiment. For a confirmed defect use the relevant [QA category](../quality/CONTEXT.md). Follow [turnover](../turnover/CONTEXT.md) for material evidence or changed next actions.
 
 ## Check

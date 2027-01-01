@@ -4,7 +4,7 @@
 
 **Purpose.** Use the range as a repeatable place to prove that movement, equipment, surroundings and infected behave consistently. A player should be able to predict what will happen, explain what happened and repeat it deliberately. Keep the setting, story, win conditions and final balance open.
 
-**Resume here.** Next run F01. Reuse F00 as a regression control. See the table for recorded status. No implementation is implied. Use the table as the single progress record. On a run, replace its status with a link to the dated evidence and name the next unresolved step. Earlier [Glock and Crossing observations](../analysis/foundation-review.md) inform the controls. They do not close any row.
+**Resume here.** Review the owner F01 export and feedback next. Reuse F00 as a regression control. See the table for recorded status. No implementation is implied. Use the table as the single progress record. On a run, replace its status with a link to the dated evidence and name the next unresolved step. Earlier [Glock and Crossing observations](../analysis/foundation-review.md) inform the controls. They do not close any row.
 
 ## Choose the next playable change
 
@@ -30,7 +30,7 @@ The arrows show the normal order. Use the prerequisites below to run independent
 | ID | Independently demonstrable outcome | Needs | Related cases | Status |
 |---|---|---|---|---|
 | F00 | Reconstruct a baseline input and result | E02 | X03, X04, X27 | [PASS for F00](../setup/graphics.md#f00-input-and-replay-evidence) |
-| F01 | Stand and crouch in a clearance lane | F00 | X17, X26 | NOT_TESTED |
+| F01 | Stand and crouch in a clearance lane | F00 | X17, X26 | [19/19 replay, owner review pending](e02-range/clearance.md) |
 | F02 | Go prone, crawl and rise safely | F01 | X17, X26 | NOT_TESTED |
 | F03 | Combine movement, transitions and interruptions | F02 | X26 | NOT_TESTED |
 | F04 | Traverse a measured obstacle course | F03 | X19, X26 | NOT_TESTED |

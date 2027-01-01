@@ -10,7 +10,8 @@ var clock := 0.0
 var info_panel: Label
 var result_panel: Label
 var prompt: Label
-var drill_name := ["","ANATOMY","CROSSING","LISTENERS"]
+var drill_name := ["","ANATOMY","CROSSING","LISTENERS","CLEARANCE"]
+var lane
 
 func _ready():
     _inputs()
@@ -46,7 +47,13 @@ func caption(layer: CanvasLayer, y: int, size_px: int, tint: Color) -> Label:
     _font(item,size_px,tint)
     return item
 
-func reset_drill(number: int):
+func reset_drill(number: int, retry := false):
+    var halfway: bool = retry and drill==4 and lane != null and lane.step==9 and player.crouched and player.third_person
+    if lane and not halfway:
+        lane.free()
+        lane = null
+    if player.crouched:
+        player.apply_pose(false)
     report.record("reset",{"next":number,"reload_cancelled":player.reload_left>0})
     report.actors.clear()
     for old in subjects:
@@ -70,6 +77,17 @@ func reset_drill(number: int):
         spots.append_array([Vector3(-2.6,0,2),Vector3(2.6,0,1),Vector3(-1.85,0,-2),Vector3(1.85,0,-3),Vector3(2.05,0,-10)])
     if drill == 3:
         spots = [Vector3(-3,0,-11),Vector3(5,0,-12)]
+    if drill == 4:
+        spots.clear()
+        if halfway:
+            lane.notice = "Reset   /   Standing"
+            lane.held_since = -1
+            lane.advance()
+        else:
+            lane = preload("res://range/clearance.gd").new()
+            add_child(lane)
+            lane.build(self)
+            lane.begin(self)
     for pos in spots:
         var target = preload("res://range/body.gd").new()
         add_child(target)
@@ -96,6 +114,8 @@ func wound(actor, region: String):
 func _physics_process(dt):
     if status != "running":
         return
+    if lane:
+        lane.update()
     clock += dt
     var diff := player.position-previous
     previous = player.position
@@ -117,23 +137,31 @@ func _physics_process(dt):
 func _process(_dt):
     info_panel.text = "RANGE   /   %s       HP %d       P%d   %02d / %02d       PRESSES %d    SHOTS %d    HITS %d    KILLS %d" % [drill_name[drill],player.health,player.slot+1,player.ammo,player.reserve,player.presses,player.shots,player.contacts,player.kills]
     result_panel.text = player.art+"   "+player.copies[player.slot].id.left(6)+"     |     "+player.last
-    prompt.text = "1   Anatomy       2   Crossing       3   Listeners       E   Refill reserve       T   Fresh targets"
+    prompt.text = "1   Anatomy       2   Crossing       3   Listeners       4   Clearance       E   Refill reserve       T   Fresh targets"
     if drill==3:
         for a in subjects:
             prompt.text += "     %s / %s" % [a.state,a.cue]
+    if lane:
+        info_panel.text = "F01    /    CLEARANCE       %s       %s PERSON       %02d / 19" % ["CROUCHED" if player.crouched else "STANDING","THIRD" if player.third_person else "FIRST",lane.step]
+        result_panel.text = "%s     |     Height %.2f m     Eye %.2f m     Shot %.2f m" % [lane.notice,player.movement_shape.shape.height,player.pivot.position.y,player.shot_height()]
+        prompt.text = lane.STEPS[lane.step]+"      /      4   Restart test"
     if status != "running":
         prompt.text = "DOWN    /    T to retry" if status=="down" else "PAUSED    /    Esc to resume"
 
 func _unhandled_input(event):
+    if lane and event is InputEventKey and event.keycode==KEY_C and not event.echo and status=="running":
+        lane.toggle(event.pressed)
     if event is InputEventKey and event.pressed and not event.echo:
         if event.keycode==KEY_ESCAPE and status!="down":
             player.active = not player.active
+            if lane:
+                lane.pause_changed(not player.active)
             status = "running" if player.active else "paused"
             Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if player.active else Input.MOUSE_MODE_VISIBLE
         elif status!="paused":
             match event.keycode:
-                KEY_1, KEY_2, KEY_3: reset_drill(event.keycode-KEY_0)
-                KEY_T: reset_drill(drill)
+                KEY_1, KEY_2, KEY_3, KEY_4: reset_drill(event.keycode-KEY_0)
+                KEY_T: reset_drill(drill,true)
                 KEY_E:
                     report.record("restock",{"added":72-player.reserve})
                     player.reserve = 72

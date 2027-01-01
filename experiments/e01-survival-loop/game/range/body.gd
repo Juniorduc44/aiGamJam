@@ -254,3 +254,27 @@ func step(player, dt: float):
                         position += travel*dt*minf(speed(),1.5 if state == "search" else 3)
                         break
     animate(position.distance_to(start),dt)
+
+# Fold the two leg segments while keeping the feet at the floor.
+func bend_knees():
+    for side in ["left","right"]:
+        joints[side+" leg"].rotation.x = 0
+        parts[side+" thigh"].rotation.x = -1.22
+        parts[side+" shin"].rotation.x = 1.22
+        parts[side+" thigh"].position = Vector3(0,-.065,.179)
+        parts[side+" shin"].position = Vector3(0,-.195,.179)
+
+func set_low(low: bool):
+    var drop := .50 if low else 0.0
+    joints.core.position.y = -drop
+    for side in ["left","right"]:
+        joints[side+" arm"].position.y = 1.44-drop
+        joints[side+" leg"].position.y = .88-drop
+        parts[side+" foot"].position.y = -.815+drop
+        if not low:
+            parts[side+" thigh"].rotation.x = 0
+            parts[side+" shin"].rotation.x = 0
+            parts[side+" thigh"].position = Vector3(0,-.19,0)
+            parts[side+" shin"].position = Vector3(0,-.565,0)
+    if low:
+        bend_knees()

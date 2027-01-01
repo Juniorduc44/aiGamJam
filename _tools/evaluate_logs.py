@@ -22,6 +22,73 @@ def require(condition, reason):
         raise Invalid(reason)
 
 
+F01 = ("standing stop", "back up", "hold crouch", "enter low", "blocked rise",
+       "switch view", "reverse out", "stand clear", "crouch before reset",
+       "reset standing", "third-person stop", "crouch", "pause", "resume",
+       "third-person entry", "two blocked rises", "leave low", "rise clear",
+       "walk through high")
+
+
+def check_clearance(events, metrics, findings):
+    starts = [i for i, event in enumerate(events) if event["type"] == "f01_start"]
+    if not starts:
+        return  # Pre-F01 exports remain valid.
+    step = 0
+    recent = []
+    for e in events[starts[-1]:]:
+        if e["drill"] != 4:
+            break
+        kind, d = e["type"], e["data"]
+        if kind == "stance":
+            before, after = d["before"], d["after"]
+            if d["blocked"]:
+                require(before == after and after["low"], "Blocked rise changed pose or ammo")
+            else:
+                require(before["low"] != after["low"] and before["feet"] == after["feet"],
+                        "Stance did not toggle in place")
+        if kind != "f01_step":
+            if kind in ("stance", "f01_pause", "reset", "c_release", "input"):
+                recent.append(e)
+            continue
+        step += 1
+        require(step <= len(F01) and d["step"] == step, "F01 steps out of sequence")
+        low = step in (3, 4, 5, 6, 7, 9, 12, 13, 14, 15, 16, 17)
+        view = 1 if step <= 5 else 3
+        label = f"F01 {step} {F01[step-1]}"
+        require(d["low"] == low and d["view"] == view, label + " pose or camera")
+        eye = (.96 if view == 1 else 1.13) if low else (1.53 if view == 1 else 1.88)
+        require(all(abs(d[k] - value) < .001 for k, value in (
+            ("height", 1.4 if low else 1.75), ("eye", eye), ("shot_y", .86 if low else 1.43))),
+            label + " wrong heights")
+        z = d["z"]
+        if step in (1, 11):
+            require(5 < z < 5.4, label + " missing stop")
+        if step in (4, 5, 6, 15, 16):
+            require(1.35 < z < 4.65 and abs(d["x"]) < 1.45, label + " outside tunnel")
+        if step in (2, 7, 8, 9):
+            require(z >= 6.2, label + " short retreat")
+        if step in (17, 18, 19):
+            require(abs(d["x"]) < 1.3 and z < (-2.7 if step == 19 else .55), label + " position")
+        def records(tag):
+            return [r for r in recent if r["type"] == tag]
+        if step == 3:
+            require(any(r["data"]["duration"] >= 500 for r in records("c_release")), label)
+        if step in (5, 16):
+            times = [r["ms"] for r in records("stance") if r["data"]["blocked"]]
+            require(bool(times) if step == 5 else len(times) >= 2 and times[-1]-times[-2] <= 600, label)
+        if step == 6:
+            require(any(r["data"]["action"] == "switch_view" and r["data"]["held"]
+                        for r in records("input")), label)
+        if step == 10:
+            require(records("reset") and abs(z-8) < .01, label)
+        if step in (13, 14):
+            require(any(r["data"]["paused"] == (step == 13) for r in records("f01_pause")), label)
+        recent.clear()
+    metrics["F01_steps"] = f"{step}/{len(F01)}"
+    findings.append("PASS — F01 recorded sequence" if step == len(F01)
+                    else f"NOT_TESTED — F01 next step {step+1} {F01[step]}")
+
+
 def check_range(events, state, archive, metrics, findings):
     actions = [e for e in events if e["type"] in ("shot", "rejected")]
     incoming = [e["data"] for e in events if e["type"] == "incoming"]
@@ -72,6 +139,9 @@ def check_range(events, state, archive, metrics, findings):
                    cooldown=reasons["Cooldown"], empty=reasons["Empty  /  R to reload"],
                    reloading=reasons["Reloading"], incoming=len(incoming),
                    completed_reloads=sum(e["type"] == "reload_finish" for e in events))
+    check_clearance(events, metrics, findings)
+    if "F01_steps" in metrics and not actions:
+        return
     for number, name in enumerate(("Anatomy", "Crossing", "Listeners"), 1):
         metrics[name + "_shots"] = drills[number]
         if not drills[number]:

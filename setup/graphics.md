@@ -10,6 +10,7 @@ Run from the checkout root. The project still uses Compatibility OpenGL. This se
 |---|---|
 | `bash _tools/gpu_lab.sh capture` | Anatomy and Listeners PNGs for manual inspection |
 | `bash _tools/gpu_lab.sh input` | X11 mouse turn, three presses, V, W and F8 verified from events and history |
+| `bash _tools/gpu_lab.sh clearance` | F01 guided 19-step camera and crouch replay with F8 evaluation |
 | `bash _tools/gpu_lab.sh fight` | E01 combat route, both cameras and one kill |
 | `bash _tools/gpu_lab.sh evade` | E01 zero-shot route, three cells and exit |
 | `bash _tools/gpu_lab.sh benchmark` | Crossing, fixed camera, 20 seconds warmup and three 60-second samples |
