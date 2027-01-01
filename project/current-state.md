@@ -10,3 +10,5 @@ Portable launcher: 6 fixture checks and 23 gameplay checks passed. Owner GUI sti
 The range discovers the verified original at `.local-assets/avigora.glb` before cache and repository lookup. Explicit `GLOCK_GLB` overrides discovery. The model stays outside Git and distribution. Godot loaded 96 meshes and passed 65 range checks.
 
 E02.03 adds six trainers, feedback and F8/F9. Four report round trips passed. Backlog — build local records for distance, kills, accuracy, time and successful extraction. Private asset preview only.
+
+[Private VNC probe](../setup/graphics.md#vnc-feasibility--2027-01-01-utc) verified local framebuffer data and keyboard input. No viewer service active.

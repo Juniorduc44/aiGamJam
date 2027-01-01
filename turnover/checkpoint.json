@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Verify isolated NVIDIA OpenGL and F00 input. Continue F01 with Vulkan presentation isolated.",
-  "snapshot_sha256": "2af6e30ab8e2caed9cc98473ff02d7bbc843d861baea509f3778f5fa00a68d1e",
-  "turnover_sha256": "853eff675f5c8040e48c6cefc8eead8f5ae70509a1c0a84e3052695b7a326a60"
+  "reason": "Record isolated VNC evidence and untested remote controls",
+  "snapshot_sha256": "44d72d3c7446415849db949cf8b0e659fe2d367c9e75974a7341753907410a08",
+  "turnover_sha256": "e745b274bb501c694de00db384c6a549697f44ec193b6bd9227a47c371fffb45"
 }

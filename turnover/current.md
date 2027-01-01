@@ -1,6 +1,7 @@
-# Turnover 014
-Date: 2027-01-01 UTC · main · previous local checkpoint 69121bb.
+# Turnover 015
+Date: 2027-01-01 UTC · main · previous local checkpoint 6839b57.
 
+**VNC research.** [Local probe](../setup/graphics.md#vnc-feasibility--2027-01-01-utc) verified RFB pixels and camera switching. Server stopped. Remote viewing and relative mouse remain untested.
 **Graphics.** [Private lab](../setup/graphics.md) now renders on the NVIDIA GPU. X11 replay exercised the baseline. Vulkan presentation remains blocked on this virtual display. Keep normal gameplay on OpenGL. Rebuild private dependencies separately on another machine.
 
 **Plan ready.** F00 passed the NVIDIA input replay. Resume the [foundation plan](../experiments/foundation-plan.md) at F01. Retain F00 as the control and use the [F01 crouch card](../experiments/foundation-testing.md). Use the iteration table for current verification status. Record partial results per case. No gameplay, release or shared QA changes. 65 range, 23 extraction, six launcher and 28 workspace checks passed. Both graphical E01 routes won. The plan takes priority over the later extraction and records backlog.
