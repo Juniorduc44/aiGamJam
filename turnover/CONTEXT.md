@@ -11,3 +11,5 @@
 current.md
 ## Check
 Cold walkthrough from START_HERE can locate next action and distinguish verified from untested.
+
+For blocked/parallel work, use [autonomous continuation](../_shared/autonomous-continuation.md) and [workstream state](../_tools/CONTEXT.md).

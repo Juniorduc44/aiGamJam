@@ -8,3 +8,7 @@ builds/
 
 # Private raw research inputs. Never force-add transcripts by default.
 /research/intake/
+
+# Local run evidence (publish only deliberately reviewed summaries)
+/.workstreams/
+/.verification/

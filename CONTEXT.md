@@ -9,8 +9,12 @@ Form: an umbrella over a research/QA shelf, a repeatable experiment process and 
 | Assess workspace integrity | [quality/CONTEXT.md](quality/CONTEXT.md) |
 | Receive a transcript, article, or new research | [research/CONTEXT.md](research/CONTEXT.md) |
 | Handoff or resume | [turnover/CONTEXT.md](turnover/CONTEXT.md) |
+| Inventory / continuity | [inventory](INVENTORY.md), [continuity](_shared/workspace-continuity.md) |
+| Tools, headless alternatives and diagnostics | [tool contract](_tools/CONTEXT.md), [capability discovery](_shared/capability-discovery.md) |
+| Research methods | [structured research](_shared/research-methods.md) |
+| Decision or parallel work blocked | [autonomous continuation](_shared/autonomous-continuation.md) |
 | Decide if AI is appropriate | [_shared/execution-routing.md](_shared/execution-routing.md) |
 | Build or release | [release/CONTEXT.md](release/CONTEXT.md) |
 | Upstream architecture reference | [vendor/icm-architect/README.md](vendor/icm-architect/README.md) |
 
-Stable rules in _shared and approved QA register; working files in project, experiments, release and turnover. Only instantiate extra game directories when the engine and actual work require them. The current QA register is a candidate baseline, not a release certification.
+Stable rules in _shared and approved QA register; working files in project, experiments, release and turnover. Only instantiate extra game directories when the engine and actual work require them. The current QA register is a owner-approved baseline, not a release certification.

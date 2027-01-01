@@ -13,3 +13,5 @@
 assessment.json (create from template, unrecorded questions are NOT_TESTED)
 ## Check
 Run `python3 _tools/workspace_check.py`; separately review truth and adequacy of evidence. The checker validates records, not actual outcomes.
+
+For relationship assessments follow [workspace continuity](../_shared/workspace-continuity.md); structural evidence is not semantic QA.

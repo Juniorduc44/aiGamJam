@@ -1,6 +1,6 @@
 # R001 — December Ask Jake Q&A
 
-Source: user-supplied transcript of a December Ask Jake Q&A, pasted text (20270101-155836). No timestamps or original video URL were provided. Chunk boundaries below are source-relative words (one-based, approximate due to mid-sentence splits); this analysis paraphrases claims rather than independently verifying them. Product names and statements about harness behavior are unverified; test actual installed versions before adopting.
+Source: user-supplied transcript of a December Ask Jake Q&A, pasted text (20270101-155836). No timestamps were provided. The user later identified the original video as https://www.youtube.com/watch?v=cMGpyvJrtYk (creator: Jake Van Clief). Chunk boundaries below are source-relative words (one-based, approximate due to mid-sentence splits); this analysis paraphrases claims rather than independently verifying them. Product names and statements about harness behavior are unverified; test actual installed versions before adopting.
 
 Source SHA-256: `82d3a37c21c53c1cb7ed1736e9ef1a07c9fb8820a6c23600fa08dfece53459b9`
 
