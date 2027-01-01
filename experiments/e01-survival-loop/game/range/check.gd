@@ -22,7 +22,7 @@ func run():
     root.add_child(bay)
     p = bay.player
     await frames(5)
-    if OS.get_environment("AVIGORA_GLB") != "":
+    if OS.get_environment("GLOCK_GLB") != "":
         verify(p.art.begins_with("LOCAL GLB"),"preview actually loaded")
         print(p.art)
     var dummy = bay.subjects[0]

@@ -15,9 +15,12 @@ Dead Signal is a first- and third-person arcade survival prototype built in Godo
 From the root of a clone or extracted playtest ZIP, run the following on Linux x86_64 with **Godot 4.8**.
 
 ```bash
-bash play.sh          # E01 extraction
-bash play.sh --range  # E02 firing range
+bash play.sh               # E02.02 firing range (current build)
+bash play.sh --extraction  # E01 extraction
+bash preview-glock.sh    # Optional private model preview
 ```
+
+For updates, run `git pull --ff-only` and then `bash play.sh`. The launcher prints its version. The [preview](preview-glock.sh) looks for a sibling `zombieSurvival` clone containing the experimental model. Otherwise use `bash preview-glock.sh /path/to/zombieSurvival`. The standard range requires no second clone.
 
 For extraction, select **Begin run**. Follow the distance and direction under your health bar. Walk into a cell to recover it and replenish health and ammo. Once you have all three, head for **EXTRACTION**.
 
@@ -83,4 +86,4 @@ These are scripted runs captured directly in Godot. Both prove you can extract. 
 
 `main` is the active game jam project. `game-jam-2027` preserves its initial checkpoint. To start your own game, create a fresh branch from `skeleton`. Keep game-specific decisions and assets on your project's branch.
 
-Use `bash play.sh --test` for the game and `python3 _tools/workspace_check.py` for workspace links and registries. The workspace builds on [ICM Architect](vendor/icm-architect/README.md). [Upstream provenance and MIT notice](vendor/UPSTREAM.md)
+Use `bash play.sh --range-test` for the range, `bash play.sh --test` for extraction and `python3 _tools/workspace_check.py` for workspace links and registries. The workspace builds on [ICM Architect](vendor/icm-architect/README.md). [Upstream provenance and MIT notice](vendor/UPSTREAM.md)

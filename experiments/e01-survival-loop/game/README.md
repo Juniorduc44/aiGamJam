@@ -1,8 +1,9 @@
-# Dead Signal E01 — Linux playtest
+# Dead Signal E02.02 — Linux playtest
 Extract this project folder and open a terminal in the extracted directory containing play.sh and project.godot.
 
 ```bash
-bash play.sh
+bash play.sh               # Current firing range
+bash play.sh --extraction  # E01 extraction
 ```
 
 The launcher finds Godot 4.8 as a portable binary, including the existing Downloads/games/Godot_Engine folder, or on PATH. If only the matching trusted ZIP is available there, it extracts the single binary to your private cache; no automatic network download or system installation. For a custom path:
@@ -11,9 +12,9 @@ The launcher finds Godot 4.8 as a portable binary, including the existing Downlo
 GODOT_BIN=/full/path/to/godot bash play.sh
 ```
 
-Diagnostics: `bash play.sh --diagnose`; headless gameplay tests: `bash play.sh --test`; optional import: `bash play.sh --import`. On hybrid NVIDIA Linux, explicitly requesting `DEAD_SIGNAL_GPU=nvidia bash play.sh` enables PRIME offload environment variables; default leaves graphics settings alone. Scripted graphical runs passed. Human feedback is still open. You can still import project.godot in the editor and press F5.
+Diagnostics: `bash play.sh --diagnose`; headless extraction tests: `bash play.sh --test`; optional import: `bash play.sh --import`. On hybrid NVIDIA Linux, explicitly requesting `DEAD_SIGNAL_GPU=nvidia bash play.sh` enables PRIME offload environment variables; default leaves graphics settings alone. Scripted graphical runs passed. Human feedback is still open. You can still import project.godot in the editor and press F5.
 
-Controls: WASD move; mouse aim; LMB fire; R reload; Shift sprint; Space jump; Q dash; V switch perspective; Esc pause. Recover all three signal cells and extract before the 150-second timer or health runs out.
+Extraction controls: WASD move; mouse aim; LMB fire; R reload; Shift sprint; Space jump; Q dash; V switch perspective; Esc pause. Recover all three signal cells and extract before the 150-second timer or health runs out.
 
 This is an original source-project playtest, not a standalone Windows export or jam submission. No old game code/assets copied, no third-party assets, no music.
 
@@ -23,4 +24,4 @@ Run `bash play.sh --range` for the range or `bash play.sh --range-test` for its 
 
 RMB zooms in first person. F swaps two separately tracked pistols. Each holds 12 rounds. R reloads from shared reserve. E refills the reserve, T replaces targets and resets health. Ammunition and session counters survive T. Progress resets when you quit. The range uses the same movement controls as extraction. The sensing and anatomy experiments are confined to this scene.
 
-The default pistol is a placeholder. For a private model preview with the original experimental history on disk, run `bash preview-avigora.sh /path/to/zombieSurvival`. The helper reads the pinned Git object to a temporary directory, checks it, runs the range tests, opens the scene and cleans up on exit. If you already have the trusted file, run `AVIGORA_GLB=/absolute/path/to/avigora.glb bash play.sh --range`. Check for LOCAL GLB and a mesh count. Confirm orientation, scale and slide in first person. The real art is excluded from this package.
+The default pistol is a placeholder. For a private model preview with the original experimental history on disk, run `bash preview-glock.sh /path/to/zombieSurvival`. The helper reads the pinned Git object to a temporary directory, checks it, runs the range tests, opens the scene and cleans up on exit. If you already have the trusted file, run `GLOCK_GLB=/absolute/path/to/glock.glb bash play.sh --range`. Check for LOCAL GLB and a mesh count. Confirm orientation, scale and slide in first person. The real art is excluded from this package.

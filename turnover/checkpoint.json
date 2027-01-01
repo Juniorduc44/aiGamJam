@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Add E02 firing range and local model preview. Test real Avigora asset and movement feel next.",
-  "snapshot_sha256": "79aafd553318eac6f336f00257dfca21e575708745becdf329cf7f78ebf5d246",
-  "turnover_sha256": "dc953d27b428e1ae0136eb8e1c8d9d1b01d6e020319c6654639bd39cfc807605"
+  "reason": "E02.02 defaults to firing range and exposes root Glock preview. Actual asset verification remains open.",
+  "snapshot_sha256": "f710fb7ceebe646c13b7ae19d48934f81112a1cda39db2c0d223b6d1c90becc1",
+  "turnover_sha256": "b3d8914a8308b33940918397d0010c9a72e5782121fef2e18e5825ff93f36063"
 }

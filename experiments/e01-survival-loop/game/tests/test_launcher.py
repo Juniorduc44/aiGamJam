@@ -59,6 +59,17 @@ class LauncherTests(unittest.TestCase):
         self.assertFalse(list(cached.parent.glob(".godot-*")))
         self.assertEqual(self.run_launcher("--diagnose").returncode, 0)
 
+    def test_default_range_and_extraction(self):
+        self.install_fake(self.location / NAME)
+        for args in [(), ("--range",)]:
+            result = self.run_launcher(*args)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("res://range/bay.tscn", result.stdout)
+        result = self.run_launcher("--extraction")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("FIXTURE ARGS: --path", result.stdout)
+        self.assertNotIn("bay.tscn", result.stdout)
+
     def test_explicit_override(self):
         path = self.home / "my engine"
         self.install_fake(path)

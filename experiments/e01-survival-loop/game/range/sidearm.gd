@@ -24,7 +24,7 @@ func _ready():
     model.add_child(body)
     body.rotation.y = PI
     body.build("player")
-    var path := OS.get_environment("AVIGORA_GLB")
+    var path := OS.get_environment("GLOCK_GLB")
     if not path.is_empty():
         art = "LOAD FAILED / PROXY"
         if FileAccess.file_exists(path) and path.get_extension().to_lower() == "glb":

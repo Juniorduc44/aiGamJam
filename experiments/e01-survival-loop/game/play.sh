@@ -7,17 +7,18 @@ filename=Godot_v4.8-stable_linux.x86_64
 engine_home="${GODOT_ENGINE_DIR:-${HOME}/Downloads/games/Godot_Engine}"
 cache="${XDG_CACHE_HOME:-${HOME}/.cache}/dead-signal/engine"
 mode="${1:-play}"
+echo 'Dead Signal E02.02 | default: firing range | --extraction: E01 | preview: bash preview-glock.sh'
 if (( $# > 1 )); then
-    echo 'Usage: bash play.sh [--range|--range-test|--diagnose|--test|--import|--help]' >&2
+    echo 'Usage: bash play.sh [--range|--extraction|--range-test|--diagnose|--test|--import|--help]' >&2
     exit 2
 fi
 case "$mode" in
     --help|-h)
-        echo 'Usage: bash play.sh [--range|--range-test|--diagnose|--test|--import|--help]'
+        echo 'Usage: bash play.sh [--range|--extraction|--range-test|--diagnose|--test|--import|--help]'
         echo 'GODOT_BIN=/absolute/path overrides discovery; GODOT_ENGINE_DIR overrides the download folder.'
         echo 'If only a trusted existing Godot ZIP is present, it is extracted to the private user cache.'
         exit 0 ;;
-    play|--range|--range-test|--diagnose|--test|--import) ;;
+    play|--range|--extraction|--range-test|--diagnose|--test|--import) ;;
     *) echo "Unknown option: $mode (see --help)" >&2; exit 2 ;;
 esac
 
@@ -108,5 +109,5 @@ case "${DEAD_SIGNAL_GPU:-system}" in
     nvidia) export __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ;;
     *) echo 'DEAD_SIGNAL_GPU must be system or nvidia' >&2; exit 2 ;;
 esac
-if [[ "$mode" == --range ]]; then exec "$engine" --path "$project" res://range/bay.tscn; fi
+if [[ "$mode" == --range || "$mode" == play ]]; then exec "$engine" --path "$project" res://range/bay.tscn; fi
 exec "$engine" --path "$project"
