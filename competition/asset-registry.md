@@ -7,3 +7,5 @@ Initial prototype uses only original procedural Godot primitives; no external ga
 | zombieSurvival / Range 01 | User-owned prior project; see [reference](../experiments/prior-mechanics-reference.md) | No implementation or asset reuse authorized by this record | Design reference only | Track and disclose any eligible general-purpose reuse separately |
 
 | E01 geometry | Original inline primitive geometry created during jam with ChatGPT | Project-created, no external asset dependency | Temporary player/enemy/arena proxies | AI disclosure recorded |
+
+| Avigora Glock (candidate only) | Owner’s Avigora project; exact file/revision not identified | Unverified; confirm permission, dependencies and general-purpose asset eligibility | NOT IMPORTED; preferred first weapon-art candidate | Record provenance, author, license and AI tools if approved |

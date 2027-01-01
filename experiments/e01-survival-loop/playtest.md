@@ -14,3 +14,8 @@ Engine: Godot 4.8.stable.official.6b1d9928d.
 5. Did you want to replay, and why?
 6. Any clipping, input, UI, collision or performance defects?
 Result: iterate after owner feedback. Do not declare fun PASS or promote the prototype into production without user acceptance.
+
+## Portable launcher validation
+- Five isolated Python launcher tests passed: portable engine without PATH, trusted existing ZIP extraction, override containing spaces, missing engine, mismatched version.
+- Actual Godot 4.8 discovered; launcher headless regression: 23 PASS / 0 FAIL.
+- Freshly extracted source ZIP: launcher diagnosis and 23 gameplay checks passed; owner GUI launch remains untested, no owner machine access.

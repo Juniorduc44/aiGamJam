@@ -5,3 +5,5 @@ Use a fresh branch from **skeleton** for a new game. Never merge game-specific a
 Run `python3 _tools/workspace_check.py` for deterministic link and registry checks. It does not certify gameplay, licenses, QA or model behavior.
 
 Workspace navigation and complete inventory: [INVENTORY.md](INVENTORY.md). See [tools](_tools/CONTEXT.md) for headless graph generation and optional verification; Docker is not a prerequisite.
+
+Active main-branch experiment: run `bash play.sh` from the clone root using [the launcher](play.sh), or see [E01 play instructions](experiments/e01-survival-loop/game/README.md).

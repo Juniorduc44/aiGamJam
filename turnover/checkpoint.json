@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Adopt early turnover freshness gate; gameplay unchanged, E01 owner playtest and export feasibility remain next.",
-  "snapshot_sha256": "e22142979f7f42b782f54c2d78ccfc8f48290b7e94b61e7084f318b564ea5669",
-  "turnover_sha256": "c4ad48e58a59d8322df042c4bbe5740ac94d32a0a644fe3453fdafa33a9ab1fd"
+  "reason": "Portable Godot launcher, clean ZIP regression, and owner weapon-art candidate recorded",
+  "snapshot_sha256": "b462d718753bf84615ee8508f92bf7cdf040f94c2b8a8d27ea5ddbf9e4260e71",
+  "turnover_sha256": "c2aac3fd961a4ae5950e2a16afcdde95c78071a84d62ad46495f09c6791c419b"
 }
