@@ -1,4 +1,6 @@
 # Experiments — discover fun
+For mechanics work, select the next [foundation iteration](foundation-plan.md) and use the [diagnostic procedure](foundation-testing.md).
+
 ## Inputs
 - Reference: `../project/profile.md`
 - Reference: `../_templates/experiment.md`

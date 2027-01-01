@@ -1,5 +1,7 @@
-# Turnover 012
-Date: 2027-01-01 UTC · main · previous local checkpoint dd04bc9.
+# Turnover 013
+Date: 2027-01-01 UTC · main · previous local checkpoint d1524a9.
+
+**Plan ready.** Resume the [foundation plan](../experiments/foundation-plan.md) at F00. Establish the baseline and control, then use the [F01 crouch card](../experiments/foundation-testing.md). F00–F15 are planned and NOT_TESTED as complete iterations. Record partial results per case. No gameplay, release or shared QA changes. The plan takes priority over the later extraction and records backlog.
 
 **Foundation priority.** [Second log review](../analysis/foundation-review.md) confirms 28 Crossing contacts, 25 after depletion. [R003](../research/sources/R003.md) is proposed only. Owner wants character, asset and enemy verification before design. Recommended next experiment is stance and clearance, then asset alignment and incoming strikes. No stance implementation or QA changes in this review.
 

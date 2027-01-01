@@ -4,6 +4,7 @@ Form: an umbrella over a research/QA shelf, a repeatable experiment process and 
 | Task | Route |
 |---|---|
 | Initial setup or engine evaluation | [setup/CONTEXT.md](setup/CONTEXT.md) |
+| Plan or resume character, environment and infected tests | [Foundation iterations](experiments/foundation-plan.md) |
 | Discover gameplay; prototype and test | [experiments/CONTEXT.md](experiments/CONTEXT.md) |
 | Evaluate F8 ZIPs or compare playtests | [Playtest log evaluation](analysis/CONTEXT.md) |
 | Project state and decisions | [project/CONTEXT.md](project/CONTEXT.md) |

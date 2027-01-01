@@ -2,7 +2,7 @@
 
 **Question** — Can a player explain where their shot landed, which opponent heard it and when it is safe to move again? The goal is to test shared mechanics before choosing a larger level. [Player guide](../e01-survival-loop/game/README.md) · [Project overview](../../README.md) · [Reference study](../zombie-survival-study.md) · [Candidate checks](../extraction-mechanics-qa.md)
 
-[Review F8 exports](../../analysis/CONTEXT.md) · [First session findings](../../analysis/range-review.md)
+[Foundation plan](../foundation-plan.md) · [Review F8 exports](../../analysis/CONTEXT.md) · [First session findings](../../analysis/range-review.md)
 
 ## Try three drills
 

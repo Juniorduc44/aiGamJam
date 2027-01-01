@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Record second F8 review and R003 foundation proposals pending review",
-  "snapshot_sha256": "8cd973f3d6b2c7a83a79302b0115275a0753954ed3a40e03d076eb75afbfafca",
-  "turnover_sha256": "db32fddef25c5e2457f7341207de4c883ba79fa7041a385f72977a779c131cf3"
+  "reason": "Route foundation testing through F00 to F15. Start with baseline before crouch.",
+  "snapshot_sha256": "b04e7e944e94bdb0e3c0926fae214a30199021aac890d42f715c574263dafda0",
+  "turnover_sha256": "7e203bcf461f44e082fa0c3473831907b38be5ba61addf3640f6118574b33577"
 }
