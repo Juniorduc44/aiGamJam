@@ -7,7 +7,7 @@ Form: an umbrella over a research/QA shelf, a repeatable experiment process and 
 | Discover gameplay; prototype and test | [experiments/CONTEXT.md](experiments/CONTEXT.md) |
 | Project state and decisions | [project/CONTEXT.md](project/CONTEXT.md) |
 | Assess workspace integrity | [quality/CONTEXT.md](quality/CONTEXT.md) |
-| Add new research | [research/CONTEXT.md](research/CONTEXT.md) |
+| Receive a transcript, article, or new research | [research/CONTEXT.md](research/CONTEXT.md) |
 | Handoff or resume | [turnover/CONTEXT.md](turnover/CONTEXT.md) |
 | Decide if AI is appropriate | [_shared/execution-routing.md](_shared/execution-routing.md) |
 | Build or release | [release/CONTEXT.md](release/CONTEXT.md) |

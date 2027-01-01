@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "R001",
+      "title": "December Ask Jake Q&A",
+      "publisher": "Jake Van Clief (user-described public YouTube source)",
+      "url": null,
+      "sha256": "82d3a37c21c53c1cb7ed1736e9ef1a07c9fb8820a6c23600fa08dfece53459b9",
+      "access": "public-video/user-provided-transcript",
+      "redistribution": "not-established",
+      "record": "research/source-001.md",
+      "status": "extracted"
+    }
+  ]
+}

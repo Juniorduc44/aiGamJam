@@ -5,3 +5,6 @@ __pycache__/
 !.env.example
 builds/
 *.log
+
+# Private raw research inputs. Never force-add transcripts by default.
+/research/intake/
