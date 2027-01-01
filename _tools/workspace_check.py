@@ -41,6 +41,7 @@ try:
         if not path.is_relative_to(root/"_tools") or not path.is_file(): raise ValueError("invalid tool path")
         if not all(t.get(k) for k in ("id","capability","source","license","requirements","cost","execution","level","evidence","limitations")): raise ValueError("incomplete tool entry")
 except (OSError,ValueError,KeyError,TypeError) as e: errors.append("Tool registry: "+str(e))
+if "--checkpoint" in sys.argv[1:] and subprocess.run([sys.executable, str(root/"_tools/checkpoint.py"), "check"]).returncode: errors.append("Checkpoint freshness failed")
 print(f"{len(ids)} QA checks; {len(statuses)} dispositions; {len(set(ids)-set(statuses))} unrecorded (NOT_TESTED)")
 for e in errors: print("ERROR:",e)
 print("FAIL: structure gate" if errors else "PASS: structure gate only; semantic QA is separate")

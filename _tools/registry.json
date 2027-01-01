@@ -1,10 +1,83 @@
 {
   "schema_version": 1,
   "tools": [
-    {"id":"workspace-check","path":"_tools/workspace_check.py","capability":"structure and QA schema checks","source":"this repository","license":"review repository terms before redistribution","requirements":"Python 3, Git","cost":"no paid API","execution":"python3 _tools/workspace_check.py","level":"V3","evidence":"local structure gate; inspect actual run","limitations":"not semantic QA"},
-    {"id":"workspace-graph","path":"_tools/workspace_graph.py","capability":"tracked inventory, explicit directed references, interactive graph","source":"this repository","license":"review repository terms before redistribution","requirements":"Python 3, Git; browser only for viewing HTML","cost":"no paid API","execution":"python3 _tools/workspace_graph.py --check","level":"V3","evidence":"synthetic graph tests and local graph gate","limitations":"literal mentions not semantic dependencies; symlinks flagged; browser interaction not verified"},
-    {"id":"research-intake","path":"_tools/research_intake.py","capability":"source identity and register checks","source":"this repository","license":"review repository terms before redistribution","requirements":"Python 3","cost":"no paid API","execution":"python3 _tools/research_intake.py validate","level":"V3","evidence":"synthetic regression tests","limitations":"semantic duplicates require review"},
-    {"id":"workstream","path":"_tools/workstream.py","capability":"decision classification and persisted state","source":"this repository","license":"review repository terms before redistribution","requirements":"Python 3","cost":"no paid API","execution":"python3 _tools/workstream.py --help","level":"V3","evidence":"synthetic decision/state tests","limitations":"provided facts only; no real cross-agent run"},
-    {"id":"docker-verification","path":"_tools/verification/run_test.py","capability":"optional restricted disposable test execution","source":"this repository","license":"review repository terms and image license","requirements":"Python 3, authorized Docker daemon, reviewed local image","cost":"local resources","execution":"python3 _tools/verification/run_test.py --help","level":"V2","evidence":"command construction tests only","limitations":"Docker unavailable in integration environment; live isolation and cleanup not tested"}
+    {
+      "id": "workspace-check",
+      "path": "_tools/workspace_check.py",
+      "capability": "structure and QA schema checks",
+      "source": "this repository",
+      "license": "review repository terms before redistribution",
+      "requirements": "Python 3, Git",
+      "cost": "no paid API",
+      "execution": "python3 _tools/workspace_check.py",
+      "level": "V3",
+      "evidence": "local structure gate; inspect actual run",
+      "limitations": "not semantic QA"
+    },
+    {
+      "id": "workspace-graph",
+      "path": "_tools/workspace_graph.py",
+      "capability": "tracked inventory, explicit directed references, interactive graph",
+      "source": "this repository",
+      "license": "review repository terms before redistribution",
+      "requirements": "Python 3, Git; browser only for viewing HTML",
+      "cost": "no paid API",
+      "execution": "python3 _tools/workspace_graph.py --check",
+      "level": "V3",
+      "evidence": "synthetic graph tests and local graph gate",
+      "limitations": "literal mentions not semantic dependencies; symlinks flagged; browser interaction not verified"
+    },
+    {
+      "id": "research-intake",
+      "path": "_tools/research_intake.py",
+      "capability": "source identity and register checks",
+      "source": "this repository",
+      "license": "review repository terms before redistribution",
+      "requirements": "Python 3",
+      "cost": "no paid API",
+      "execution": "python3 _tools/research_intake.py validate",
+      "level": "V3",
+      "evidence": "synthetic regression tests",
+      "limitations": "semantic duplicates require review"
+    },
+    {
+      "id": "workstream",
+      "path": "_tools/workstream.py",
+      "capability": "decision classification and persisted state",
+      "source": "this repository",
+      "license": "review repository terms before redistribution",
+      "requirements": "Python 3",
+      "cost": "no paid API",
+      "execution": "python3 _tools/workstream.py --help",
+      "level": "V3",
+      "evidence": "synthetic decision/state tests",
+      "limitations": "provided facts only; no real cross-agent run"
+    },
+    {
+      "id": "docker-verification",
+      "path": "_tools/verification/run_test.py",
+      "capability": "optional restricted disposable test execution",
+      "source": "this repository",
+      "license": "review repository terms and image license",
+      "requirements": "Python 3, authorized Docker daemon, reviewed local image",
+      "cost": "local resources",
+      "execution": "python3 _tools/verification/run_test.py --help",
+      "level": "V2",
+      "evidence": "command construction tests only",
+      "limitations": "Docker unavailable in integration environment; live isolation and cleanup not tested"
+    },
+    {
+      "id": "checkpoint",
+      "path": "_tools/checkpoint.py",
+      "capability": "deterministic staged snapshot freshness receipt and interruption-ready checkpoint gate",
+      "source": "this repository",
+      "license": "review repository terms before redistribution",
+      "requirements": "Python 3, Git",
+      "cost": "no paid API",
+      "execution": "python3 _tools/checkpoint.py check",
+      "level": "V3",
+      "evidence": "fresh clone and stale/material/partial/handoff synthetic tests; local check",
+      "limitations": "semantic judgment, authorization and abrupt termination cannot be proven; Git index content must be staged"
+    }
   ]
 }
