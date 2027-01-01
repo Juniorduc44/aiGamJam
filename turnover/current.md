@@ -1,6 +1,7 @@
-# Turnover 015
-Date: 2027-01-01 UTC · main · previous local checkpoint 6839b57.
+# Turnover 016
+Date: 2027-01-01 UTC · main · previous local checkpoint 728f932.
 
+**Display follow-up.** [R004 evidence](../setup/graphics.md#display-review) confirms live kernel module and missing container device. Calibrate absolute RFB coordinates before evaluating viewer aim. Continue F01 on OpenGL.
 **VNC research.** [Local probe](../setup/graphics.md#vnc-feasibility--2027-01-01-utc) verified RFB pixels and camera switching. Server stopped. Remote viewing and relative mouse remain untested.
 **Graphics.** [Private lab](../setup/graphics.md) now renders on the NVIDIA GPU. X11 replay exercised the baseline. Vulkan presentation remains blocked on this virtual display. Keep normal gameplay on OpenGL. Rebuild private dependencies separately on another machine.
 

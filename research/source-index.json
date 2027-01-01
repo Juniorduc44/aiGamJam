@@ -38,6 +38,18 @@
       "redistribution": "not-established",
       "record": "research/sources/R003.md",
       "status": "proposed"
+    },
+    {
+      "id": "R004",
+      "title": "Virtual display diagnosis (descriptive title)",
+      "publisher": "Claude (user attribution)",
+      "url": null,
+      "sha256": null,
+      "fingerprint_unavailable_reason": "Pasted review without original file bytes or retained exact copy",
+      "access": "user-pasted-review",
+      "redistribution": "not-established",
+      "record": "research/sources/R004.md",
+      "status": "proposed"
     }
   ]
 }

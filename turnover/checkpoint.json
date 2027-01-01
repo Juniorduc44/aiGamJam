@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Record isolated VNC evidence and untested remote controls",
-  "snapshot_sha256": "44d72d3c7446415849db949cf8b0e659fe2d367c9e75974a7341753907410a08",
-  "turnover_sha256": "e745b274bb501c694de00db384c6a549697f44ec193b6bd9227a47c371fffb45"
+  "reason": "Review host prerequisite, VNC pointer comparison and isolated benchmark",
+  "snapshot_sha256": "3eb7f94ed561dc8ed88cc34d6d981cdad20d3e18dfaddfc4dee240b3624a43fb",
+  "turnover_sha256": "2263d9169de80808691e62013a844e3df53da806fae4d0f5ba1cba8cc82aefc9"
 }

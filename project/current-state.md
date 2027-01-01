@@ -12,3 +12,5 @@ The range discovers the verified original at `.local-assets/avigora.glb` before 
 E02.03 adds six trainers, feedback and F8/F9. Four report round trips passed. Backlog — build local records for distance, kills, accuracy, time and successful extraction. Private asset preview only.
 
 [Private VNC probe](../setup/graphics.md#vnc-feasibility--2027-01-01-utc) verified local framebuffer data and keyboard input. No viewer service active.
+
+[Display review](../setup/graphics.md#display-review) recorded repeated turns and timing. Viewer aim remains unverified. OpenGL remains the F01 route.
