@@ -11,3 +11,5 @@
 One self-contained record per experiment with links to code/build and playtest evidence; no empty speculative stages.
 ## Check
 Owner validates the fun hypothesis after playing; decision can be pass, iterate, archive, or not tested. A code build passing is not evidence of fun.
+
+For this jam only, route prior mechanics inspiration through [prior mechanics reference](prior-mechanics-reference.md) before creating an experiment.
