@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Add F8 evaluation and reproducible coverage checks. Capture Crossing and incoming strikes next.",
-  "snapshot_sha256": "8333bd6d5f35da5a73964e97e01b09272ed4b07eae1cdb507d4a469ca8a123a4",
-  "turnover_sha256": "72c5ad3ac9c868d13292fd56445da854efc70a9f7145d08f754f0d55b05e1137"
+  "reason": "Verified original private Glock in range. Inspect graphical fit next.",
+  "snapshot_sha256": "8df5758be7f0f0ee46e30bf731bf7790e73966764322f830aff5ac6037f3ae7a",
+  "turnover_sha256": "dd3d8935764f8a8ada202513f4214913c98e1edcd57f23b554eb455b9ad366a2"
 }

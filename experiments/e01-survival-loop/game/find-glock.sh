@@ -6,7 +6,10 @@ blob="$2"
 name="$3"
 cache="${XDG_CACHE_HOME:-$HOME/.cache}/dead-signal/$blob"
 file="$cache/$name"
-valid() { [[ -s "$1" ]] && [[ "$(git hash-object -- "$1")" == "$blob" ]]; }
+# The pinned zombieSurvival blobs use SHA-1 even in a SHA-256 workspace.
+valid() { [[ -s "$1" ]] && [[ "$(git -C / hash-object --no-filters -- "$(realpath -- "$1")")" == "$blob" ]]; }
+local_model="$1/.local-assets/avigora.glb"
+if [[ "$name" == glock.glb ]] && valid "$local_model"; then echo "$local_model"; exit 0; fi
 if valid "$file"; then echo "$file"; exit 0; fi
 mkdir -p "$cache"
 tmp="$(mktemp -d "$cache/.load.XXXXXXXX")"

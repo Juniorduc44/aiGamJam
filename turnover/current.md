@@ -1,5 +1,7 @@
-# Turnover 010
-Date: 2027-01-01 UTC · main · previous local checkpoint a540ee341b152ef5df1dda1be4f6f845e6659091be28e53f0588b062c3b58ed4.
+# Turnover 011
+Date: 2027-01-01 UTC · main · previous local checkpoint ac32e672fcb00ffcb7ba2ff07a22ecdac7939012c62d20342057f6540cfe1389.
+
+**Local Glock.** Verified the original private model at `.local-assets/avigora.glb`. The launcher checks the original SHA-1 outside the SHA-256 worktree. Both range exports reported 96 meshes. All 65 range and six launcher checks passed. Next inspect alignment and slide travel graphically with `bash play.sh`. Extraction unchanged. The model is excluded from Git and must be supplied separately on another machine.
 
 **F8 evaluation.** Route new exports through [log evaluation](../analysis/CONTEXT.md). [First review](../analysis/range-review.md) resolves session versus drill kills. 28 tool tests passed. Godot 4.8 generated four valid reports grouped into two sessions. Private ZIPs remain local. Next evidence needed is Crossing shots and an incoming Listeners strike. The records menu remains the next development task.
 
@@ -7,9 +9,9 @@ Start at [START_HERE](../START_HERE.md). [Current state](../project/current-stat
 
 **Owner direction.** Keep the extraction idea. Let manual evasion, timing and running combat open routes around infected. Recover the behavior and testability of individual items, moving hit regions, enemy awareness and kill attribution. Final title and full design remain open.
 
-**Completed.** [Source study and trace](../experiments/zombie-survival-study.md) covers main and experimental with evidence limits. The older main suite passed 701 checks across 35 invocations in a separate directory. An isolated 13-check experimental probe exposed differences between raw and applied contact damage and between attack and event IDs. No old content, logs or gameplay code imported. The [Glock model path](../competition/asset-registry.md) was located. Its binary and original permissions remain unverified.
+**Completed.** [Source study and trace](../experiments/zombie-survival-study.md) covers main and experimental with evidence limits. The older main suite passed 701 checks across 35 invocations in a separate directory. An isolated 13-check experimental probe exposed differences between raw and applied contact damage and between attack and event IDs. No old content, logs or gameplay code imported. The [Glock model path](../competition/asset-registry.md) was located. Distribution permissions remain unverified.
 
-**Range.** [E02](../experiments/e02-range/CONTEXT.md) is the E02.03 default with `bash play.sh`. Use [preview-glock.sh](../preview-glock.sh) for the optional local model. 64 assertions passed plus a separate GLB fixture check. Next verify the actual model privately, moving-target aim and how readable pursuit feels. Session history only. Do not infer approval of the full mechanics sheet. Extraction is provisional. Keep evasion viable. [Six screenshots and two scripted wins](../experiments/e01-survival-loop/playtest.md) document E01. Update the [visual overview](../README.md) as each experiment changes.
+**Range.** [E02](../experiments/e02-range/CONTEXT.md) is the E02.03 default with `bash play.sh`. Use [preview-glock.sh](../preview-glock.sh) for the optional local model. 64 assertions passed plus a separate GLB fixture check. Next check the grip, moving-target aim and how readable pursuit feels. Session history only. Do not infer approval of the full mechanics sheet. Extraction is provisional. Keep evasion viable. [Six screenshots and two scripted wins](../experiments/e01-survival-loop/playtest.md) document E01. Update the [visual overview](../README.md) as each experiment changes.
 
 **Later extraction integration.** Use [X01–X16](../experiments/extraction-mechanics-qa.md) to build and test a two-observer encounter with one contested cell, a quiet route and a dodge opportunity. Start with identities and a shot trace. Check damage per contact and link every defeat back to one lethal attack. Preserve zero-kill extraction. X17–X30 retain the wider backlog. Partial evidence from the range does not close full extraction cases.
 
@@ -19,4 +21,4 @@ Use the [turnover gate](CONTEXT.md) and [tool contract](../_tools/CONTEXT.md) at
 
 The preview environment variable is `GLOCK_GLB`. Use the pinned object ID in the [registry](../competition/asset-registry.md) to identify the original model.
 
-**E02.03 checkpoint.** Six-target range, generated audio and optional private model/WAV discovery. F8 exports session ZIPs, F9 opens logs. Four exports checked across both modes. 64 range, 23 extraction and six launcher checks passed. Real Glock unavailable here. Next add the requested configurable records menu, then publish a new verified checkpoint.
+**E02.03 checkpoint.** Six-target range, generated audio and optional private model/WAV discovery. F8 exports session ZIPs, F9 opens logs. Four exports checked across both modes. 64 range, 23 extraction and six launcher checks passed. Original model now verified locally. Next add the requested configurable records menu, then publish a new verified checkpoint.

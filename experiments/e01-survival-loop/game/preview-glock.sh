@@ -27,7 +27,7 @@ fi
 tmp="$(mktemp -d)"
 trap 'rm -f -- "$tmp/glock.glb"; rmdir -- "$tmp"' EXIT
 git -C "$repo" cat-file blob "$blob" >"$tmp/glock.glb"
-[[ "$(git hash-object "$tmp/glock.glb")" == "$blob" ]]
+[[ "$(git -C "$repo" hash-object --no-filters "$tmp/glock.glb")" == "$blob" ]]
 export GLOCK_GLB="$tmp/glock.glb"
 bash "$here/play.sh" --range-test
 bash "$here/play.sh" --range
