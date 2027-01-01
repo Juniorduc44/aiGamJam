@@ -30,6 +30,7 @@ if p.exists():
     except (ValueError,KeyError,TypeError) as exc: errors.append("Invalid assessment: "+str(exc))
 cmd=[sys.executable,"-I",str(root/"vendor/icm-architect/scripts/links.py"),str(root),"--skip","vendor"]
 if subprocess.run(cmd).returncode: errors.append("Workspace links failed")
+if subprocess.run([sys.executable, str(root/"_tools/research_intake.py"), "validate"]).returncode: errors.append("Research source index failed")
 print(f"{len(ids)} QA checks; {len(statuses)} dispositions; {len(set(ids)-set(statuses))} unrecorded (NOT_TESTED)")
 for e in errors: print("ERROR:",e)
 print("FAIL: structure gate" if errors else "PASS: structure gate only; semantic QA is separate")
