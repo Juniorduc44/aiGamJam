@@ -22,24 +22,28 @@ function play(fresh=false){
  game.resume();overlay.replaceChildren();hud.hidden=false
  last=performance.now();dirty=true;audio.start();lock()
 }
-const ui=interfaceFor({el,game:()=>game,play,world,audio})
+const ui=interfaceFor({el,game:()=>game,play,world,audio,title})
 function title(){
- overlay.innerHTML='<div class="curtain"><main class="title"><div class="eyebrow"><i class="stripes"></i> LONDON &nbsp; / &nbsp; QUARANTINE ZONE</div><h1>EXTRACTION</h1><p>Recover <strong>three cases</strong>. Bring each one back to the green extraction zone. Survive the next wave.<br><strong>One life.</strong></p><div class="actions"><button id="deploy" class="primary">DEPLOY <kbd>ENTER</kbd></button></div><div class="controls"><span><kbd>WASD</kbd> Move</span><span><kbd>SHIFT</kbd> Sprint</span><span><kbd>E</kbd> Interact</span><span><kbd>ESC</kbd> Menu</span></div></main><div class="corner">WESTMINSTER &nbsp; / &nbsp; 02:17 GMT</div></div>'
+ if(game.mode==='dead'){
+  game=new Game();step=until=0;dirty=true;audio.freeze();ui.reset()
+  screen.classList.remove('ads')
+ }
+ overlay.innerHTML='<div class="curtain"><main class="title"><div class="eyebrow"><i class="stripes"></i> LONDON &nbsp; / &nbsp; QUARANTINE ZONE</div><h1>EXTRACTION</h1><p>Recover <strong>three cases</strong>. Return them to the green extraction zone. Carry two at once and you’ll have to stow your weapon. Survive the next wave.<br><strong>One life.</strong></p><div class="actions"><button id="deploy" class="primary">DEPLOY <kbd>ENTER</kbd></button><button id="settings">Settings <kbd>ESC</kbd></button><button id="standings">Leaderboard</button></div><div class="controls"><span><kbd>WASD</kbd> Move</span><span><kbd>SHIFT</kbd> Sprint</span><span><kbd>E</kbd> Interact</span></div></main><div class="corner">WESTMINSTER &nbsp; / &nbsp; 02:17 GMT</div></div>'
  el('deploy').onclick=()=>play()
- ui.title()
+ el('settings').onclick=ui.menu
+ el('standings').onclick=ui.board
 }
 function pause(){
  if(!game.pause())return
  audio.freeze();unlock();hud.hidden=true;ui.menu();dirty=true
 }
 function action(e:KeyboardEvent){
- if(e.isComposing||e.keyCode===229||e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement)return
+ if(e.isComposing||e.keyCode===229)return
  const code=e.code
- if(game.mode==='title'&&code==='Enter'&&!overlay.querySelector('.sheet')&&e.target===document.body){play();return}
+ if(game.mode==='title'&&code==='Enter'&&!!overlay.querySelector('#deploy')&&e.target===document.body){play();return}
  if(code==='Escape'&&!e.repeat){
   e.preventDefault()
-  if(game.mode==='paused')ui.back()
-  else if(game.mode==='active')pause()
+  if(game.mode==='active')pause()
   else if(game.mode!=='countdown')ui.back()
   return
  }
@@ -49,8 +53,9 @@ function action(e:KeyboardEvent){
  if(e.repeat)return
  if(code==='KeyR')game.reload()
  if(code==='KeyE')game.interact()
+ if(code==='KeyG')game.dropSecond()
  if(code==='KeyF')game.heal()
- if(code==='Space')game.tapped=true
+ if(code==='Space'&&!game.handsFull)game.tapped=true
  if(['Digit1','Digit2','Digit3'].includes(code))game.switchTo(Number(code.slice(-1))-1)
 }
 window.addEventListener('keydown',action)
@@ -65,13 +70,14 @@ window.addEventListener('blur',pause)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 document.addEventListener('mousemove',e=>{
  if(game.mode!=='active'||(!document.pointerLockElement&&!free))return
- const dx=clamp(e.movementX,-200,200)*.00208*(1-game.aim*.48)
- game.yaw+=dx;game.pitch=clamp(game.pitch-e.movementY*.00208*(1-game.aim*.48),-1.31,1.36);game.lag=clamp(game.lag-dx*.44,-.069,.069)
+ const dx=clamp(e.movementX,-200,200)*ui.sensitivity()*.00208*(1-game.aim*.48)
+ game.yaw+=dx;game.pitch=clamp(game.pitch-e.movementY*ui.sensitivity()*.00208*(1-game.aim*.48),-1.31,1.36);game.lag=clamp(game.lag-dx*.44,-.069,.069)
 })
 screen.oncontextmenu=e=>e.preventDefault()
 screen.onmousedown=e=>{
  if(game.mode!=='active')return
  if(!document.pointerLockElement)lock()
+ if(game.handsFull)return
  if(e.button===0)game.fire=game.tapped=true
  if(e.button===2)game.ads=true
 }
@@ -81,14 +87,20 @@ function update(){
  const g=game,w=weapons[g.slot],o=g.nearby()
  const set=(id:string,html:string)=>{const t=el(id);if(t.dataset.html!==html){t.innerHTML=html;t.dataset.html=html}}
  set('waveText','WAVE '+String(g.wave).padStart(2,'0'))
+ const tally=g.waveKills,total=g.enemies.length,clear=total>0&&tally===total
+ set('waveTally',tally+' / '+total+(clear?' · CLEAR':' DOWN'))
+ el('waveFill').style.width=(100*tally/Math.max(1,total))+'%'
+ el('waveProgress').classList.toggle('cleared',clear)
  set('elapsed',String(Math.floor(g.time/60)).padStart(2,'0')+':'+String(Math.floor(g.time%60)).padStart(2,'0'))
- set('mission',g.carry?'RETURN '+g.carry+' &nbsp; / &nbsp; <b>EXTRACTION</b>':'CASES &nbsp; <b>'+g.secured+' / 3</b>')
+ const labels=g.carry.split('').join(' + ')
+ el('cross').hidden=g.handsFull
+ set('mission',g.carry?'CARRYING '+labels+' &nbsp; / &nbsp; <b>EXTRACTION</b>':'CASES &nbsp; <b>'+g.secured+' / 3</b>')
  set('kills',String(g.kills).padStart(2,'0'))
  set('hp','<span style="color:#7ef2de">+</span> '+g.hp)
  el('life').style.width=g.hp+'%';el('energy').style.width=g.stamina+'%'
- set('kits','<kbd>F</kbd> &nbsp; MEDKIT × '+g.meds)
- set('gun','<small>'+w.type+' &nbsp; / &nbsp; 0'+(g.slot+1)+'</small> &nbsp; <b>'+w.name+'</b><br>'+(g.slot===2?'':('<strong>'+String(g.mag[g.slot]).padStart(2,'0')+'</strong><em> / '+g.ammo[g.slot]+'</em>')))
- set('prompt',g.delay?'':g.carry&&dist(g.p,exit)<2.4?'<kbd>E</kbd> &nbsp; EXTRACT CASE '+g.carry:o?'<kbd>E</kbd> &nbsp; '+(o.type==='case'?'TAKE CASE '+o.label:o.type==='heal'?'TAKE MEDKIT':'TAKE AMMO'):g.load?'RELOADING':g.slot!==2&&!g.mag[g.slot]?g.ammo[g.slot]?'<kbd>R</kbd> RELOAD':'OUT OF AMMO':'')
+ set('kits','<kbd>F</kbd> &nbsp; MEDKITS '+g.meds+' / '+g.medCapacity+'<div class="kitXp">'+g.combatXp+' XP &nbsp; · &nbsp; '+(g.nextMedXp-g.combatXp)+' TO +1 SLOT</div>')
+ set('gun',g.handsFull?'<small>HANDS FULL &nbsp; / &nbsp; 2 CASES</small><br><kbd>G</kbd> DROP '+g.carry[1]+' &nbsp; · &nbsp; DRAW '+w.name:'<small>'+w.type+' &nbsp; / &nbsp; 0'+(g.slot+1)+'</small> &nbsp; <b>'+w.name+'</b><br>'+(g.slot===2?'':('<strong>'+String(g.mag[g.slot]).padStart(2,'0')+'</strong><em> / '+g.ammo[g.slot]+'</em>')))
+ set('prompt',g.delay?'':g.carry&&dist(g.p,exit)<2.4?'<kbd>E</kbd> &nbsp; EXTRACT '+labels:o?'<kbd>E</kbd> &nbsp; '+(o.type==='case'?'TAKE CASE '+o.label+(g.carry?' · STOW WEAPON':''):o.type==='heal'?'TAKE MEDKIT':'TAKE AMMO'):g.handsFull?'':g.load?'RELOADING':g.slot!==2&&!g.mag[g.slot]?g.ammo[g.slot]?'<kbd>R</kbd> RELOAD':'OUT OF AMMO':'')
  set('wait',g.delay?'WAVE '+g.wave+' &nbsp; / &nbsp; '+Math.ceil(g.delay)+'<small>AREA SECURED &nbsp; · &nbsp; STAND BY</small>':'')
  set('notice',until>g.time&&!g.delay?note:'')
  set('override',free&&!document.pointerLockElement?'Mouse free &nbsp; · &nbsp; Click to capture &nbsp; / &nbsp; Arrow keys to look':'')
@@ -109,8 +121,9 @@ function tick(now:number){
   g.events.length=0
   if(Math.floor(g.steps)>step){step=Math.floor(g.steps);audio.play({type:'step'})}
  }
- if(dirty||g.mode==='active'||g.mode==='countdown'||g.mode==='title'){
+ if(dirty||g.mode==='active'||g.mode==='countdown'||(g.mode==='title'&&!!overlay.querySelector('#deploy'))){
   world.draw(g,now/1000)
+  if(g.mode==='active'||g.mode==='countdown')audio.listen(world.cam)
   if(!hud.hidden)update()
   dirty=false
  }

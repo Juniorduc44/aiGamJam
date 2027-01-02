@@ -1,5 +1,3 @@
-# EXTRACTION · 2027-01-02
+# Browser Edition · 2 January 2027
 
-[Round One capture](../experiments/extraction/Extraction_Round_1.jpg) shows the playable prototype. The [first source checkpoint](../experiments/extraction/README.md) passed the production build and five simulation tests. Continue with combat feedback and the arcade board. See [handoff](../turnover/current.md) and [target procedure](../setup/browser-quality.md). Owner playtest and target measurements remain open.
-
-A separate [navigation revision](../experiments/extraction/README.md) corrects close pursuit around railings and limits the crowd search. It passed 12 tests and deployed privately. The first build is preserved alongside it. Neither the shared QA baseline nor the competition project changed.
+[EXTRACTION v4](https://extraction-london.goofypond65536.chatgpt.site/) is public. See [controls](../experiments/extraction/README.md), [release evidence](../experiments/extraction/iteration-02.md) and [turnover](../turnover/current.md). The new build includes the Westminster scene, combat feedback, menus, two-case tradeoff, three-second countdown, XP slots and optional passkey-protected global rankings. Next, measure frame pacing on the target laptop and evaluate late-wave balance. Keep the server origin stable for registered names.

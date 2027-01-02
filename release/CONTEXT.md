@@ -1,4 +1,5 @@
 # Release — export, verify, package
+For a browser target, review the [run evidence and status](../quality/browser-games.md) for each supported path before a release decision.
 ## Inputs
 - Working: `../project/profile.md`
 - Working: `../project/current-state.md`

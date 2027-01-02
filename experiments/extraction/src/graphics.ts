@@ -1,3 +1,4 @@
+import {Night} from './night.ts'
 import * as T from 'three'
 import {clamp} from './layout.ts'
 export type C=CanvasRenderingContext2D
@@ -61,8 +62,11 @@ export class Shape{
    geom.setAttribute('position',new T.Float32BufferAttribute(buf.p,3))
    geom.setAttribute('color',new T.Float32BufferAttribute(buf.c,3))
    geom.setAttribute('uv',new T.Float32BufferAttribute(buf.uv,2));geom.setIndex(buf.idx)
-   geom.computeBoundingSphere()
-   const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,map:tex?.tex??null,transparent:!!tex?.wet,forceSinglePass:true})
+   geom.computeBoundingSphere();geom.computeVertexNormals()
+   // Preserve baked light on painted windows and signage. Bare geometry
+   // receives direct light, including the gameplay flash.
+   const mat=tex?new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,map:tex.tex,transparent:tex.wet,forceSinglePass:true})
+    :new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.72,metalness:.06})
    const mesh=new T.Mesh(geom,mat);mesh.userData.surface=tex
    group.add(mesh)
   }
@@ -87,10 +91,11 @@ for(let i=0;i<=4096;i++)linearTable[i]=255*(i/4096<.0031308?12.92*i/4096:1.055*M
 const gamma=(f:number)=>linearTable[Math.min(4096,Math.round(f*4096))]
 const vp=new T.Matrix4(),model=new T.Matrix4(),frustum=new T.Frustum()
 export class Raster{
+ pulse=0;time=0;reflected=new Uint8ClampedArray(0)
  w=1;h=1;ctx:C;frame!:ImageData;z!:Float32Array;dst!:Uint8ClampedArray;focal=1
  constructor(canvas:HTMLCanvasElement){this.ctx=canvas.getContext('2d',{alpha:false})!}
  resize(w:number,h:number){
-  this.w=this.ctx.canvas.width=w;this.h=this.ctx.canvas.height=h;this.frame=this.ctx.createImageData(w,h);this.z=new Float32Array(w*h);this.dst=this.frame.data
+  this.w=this.ctx.canvas.width=w;this.h=this.ctx.canvas.height=h;this.frame=this.ctx.createImageData(w,h);this.z=new Float32Array(w*h);this.dst=this.frame.data;this.reflected=new Uint8ClampedArray(this.dst.length)
  }
  begin(){new Uint32Array(this.dst.buffer).fill(0xff806542)}
  pass(scene:T.Scene,cam:T.PerspectiveCamera,gun=false){
@@ -103,6 +108,9 @@ export class Raster{
    const xyz=geo.attributes.position.array,uv=geo.attributes.uv.array,ind=geo.index!.array,colors=geo.attributes.color.array
    const m=model.multiplyMatrices(cam.matrixWorldInverse,obj.matrixWorld).elements
    const near=cam.near
+   const normals=geo.attributes.normal.array
+   const shot=this.pulse*(gun?1.15:Math.max(0,1-Math.abs(m[14])/8))
+   const red=1+shot,green=1+shot*.43,navy=1+shot*.07
    for(let i=0,j=0;i<xyz.length;i+=3,j++){
     const a=pool[j]??(pool[j]=vertex()),x=xyz[i],y=xyz[i+1],z=xyz[i+2]
     a.x=m[0]*x+m[4]*y+m[8]*z+m[12];a.y=m[1]*x+m[5]*y+m[9]*z+m[13];a.z=-(m[2]*x+m[6]*y+m[10]*z+m[14])
@@ -115,7 +123,18 @@ export class Raster{
    for(let i=0;i<ind.length;i+=3){
     let a=pool[ind[i]],b=pool[ind[i+1]],c=pool[ind[i+2]]
     if(a.z<near&&b.z<near&&c.z<near)continue
-    const j=ind[i]*3,r=gamma(colors[j]),g=gamma(colors[j+1]),blue=gamma(colors[j+2])
+    const j=ind[i]*3
+    // Approximate the viewmodel's directional key when hardware shading is absent.
+    let shine=0
+    if(gun&&!tex){
+     const nx=normals[j],ny=normals[j+1],nz=normals[j+2]
+     const up=m[1]*nx+m[5]*ny+m[9]*nz
+     const left=-(m[0]*nx+m[4]*ny+m[8]*nz)
+     const facing=m[2]*nx+m[6]*ny+m[10]*nz
+     const highlight=Math.max(0,.73*up+.48*left+.48*facing)
+     shine=highlight**8*47+Math.max(0,up)*6
+    }
+    const r=red*gamma(colors[j])+shine*.8,g=green*gamma(colors[j+1])+shine*.9,blue=navy*gamma(colors[j+2])+shine
     if(a.z>=near&&b.z>=near&&c.z>=near){this.tri(a,b,c,r,g,blue,tex,gun);continue}
     if(a.z<near){if(b.z>=near){const t=b;b=a;a=t}else{const t=c;c=a;a=t}}
     if(b.z<near&&c.z<near){this.tri(a,clip(a,b,cut[0]),clip(a,c,cut[1]),r,g,blue,tex,gun);continue}
@@ -151,9 +170,15 @@ export class Raster{
      if(tex.wet)alpha=t[idx+3]/255
     }
     const f=1/(1+far/(z*z)*1.4),n=j*4
-    dst[n]=alpha*(66+(R-66)*f)+(1-alpha)*dst[n]
-    dst[n+1]=alpha*(101+(G-101)*f)+(1-alpha)*dst[n+1]
-    dst[n+2]=alpha*(128+(B-128)*f)+(1-alpha)*dst[n+2]
+    let refl=n
+    if(alpha<1){
+     const drift=(5*Math.sin(y*.56+this.time*4+x*.07)+3*Math.cos(x*.21+y*1.7))*(1-alpha)
+     refl=clamp(n+Math.round(drift)*w*4,0,dst.length-4)
+     alpha=Math.min(.97,alpha+.04)
+    }
+    dst[n]=alpha*(66+(R-66)*f)+(1-alpha)*this.reflected[refl]
+    dst[n+1]=alpha*(101+(G-101)*f)+(1-alpha)*this.reflected[refl+1]
+    dst[n+2]=alpha*(128+(B-128)*f)+(1-alpha)*this.reflected[refl+2]
    }
   }
  }
@@ -161,7 +186,7 @@ export class Raster{
 }
 
 export class Display{
- gl?:T.WebGLRenderer;soft?:Raster;canvas:HTMLCanvasElement
+ night?:Night;gl?:T.WebGLRenderer;soft?:Raster;canvas:HTMLCanvasElement
  constructor(el:HTMLCanvasElement){
   this.canvas=el
   const gl=el.getContext('webgl2',{antialias:true,powerPreference:'high-performance',alpha:false})
@@ -173,15 +198,25 @@ export class Display{
  resize(){
   const scale=Math.min(window.devicePixelRatio||1,Math.sqrt((this.gl?3840000:615000)/(innerWidth*innerHeight)))
   const w=Math.round(innerWidth*scale),h=Math.round(innerHeight*scale)
-  this.gl?.setSize(w,h,false);this.soft?.resize(w,h)
+  this.gl?.setSize(w,h,false);this.night?.resize(w,h);this.soft?.resize(w,h)
  }
- render(scene:T.Scene,cam:T.PerspectiveCamera,road:T.Group,arms:T.Scene,gunCam:T.PerspectiveCamera,playing:boolean){
+ render(scene:T.Scene,cam:T.PerspectiveCamera,road:T.Group,arms:T.Scene,gunCam:T.PerspectiveCamera,playing:boolean,time:number,pulse:number){
   const gl=this.gl,soft=this.soft
-  gl?.clear();soft?.begin()
+  if(gl){
+   if(!this.night){
+    this.night=new Night(scene,arms,road)
+    this.night.resize(this.canvas.width,this.canvas.height)
+   }
+   this.night.update(cam,time,pulse)
+   gl.setRenderTarget(this.night.mirror);gl.clear()
+  }
+  if(soft){soft.time=time;soft.pulse=pulse;soft.begin()}
   const pass=(s:T.Scene,c:T.PerspectiveCamera,gun=false)=>{gl?.clearDepth();gl?.render(s,c);soft?.pass(s,c,gun)}
-  // Reflect the district below the horizontal water plane, then blend the street mask.
-  scene.scale.y=-1;road.visible=false;pass(scene,cam)
-  scene.scale.y=1;road.visible=true;pass(scene,cam)
+  // Mirror only the world. The road samples that pass, avoiding feedback.
+  scene.scale.y=-1;road.visible=false
+  try{pass(scene,cam)}finally{scene.scale.y=1;road.visible=true;gl?.setRenderTarget(null)}
+  if(soft)soft.reflected.set(soft.dst)
+  gl?.clear();pass(scene,cam)
   if(playing)pass(arms,gunCam,true)
   soft?.finish()
  }

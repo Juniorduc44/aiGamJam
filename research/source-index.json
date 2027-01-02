@@ -82,6 +82,18 @@
       "redistribution": "MIT for code, no third-party assets imported",
       "record": "research/sources/R012.md",
       "status": "extracted"
+    },
+    {
+      "id": "R013",
+      "title": "Learn Three.js, fourth edition",
+      "publisher": "Packt Publishing",
+      "url": "https://learning.oreilly.com/library/view/learn-three-js/9781803233871/",
+      "sha256": null,
+      "fingerprint_unavailable_reason": "Selected topics reviewed in the online reader. Exact book bytes were unavailable.",
+      "access": "Owner-authorized O’Reilly reader, selected topics in chapters 3, 4, 7, 9, 10, 11 and 12",
+      "redistribution": "No book text or assets retained. Original application notes only.",
+      "record": "research/sources/R013.md",
+      "status": "extracted"
     }
   ]
 }

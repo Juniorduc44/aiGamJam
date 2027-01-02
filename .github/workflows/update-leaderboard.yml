@@ -1,0 +1,80 @@
+name: Record EXTRACTION score
+'on':
+  repository_dispatch:
+    types: [submit_score]
+
+permissions:
+  contents: write
+
+jobs:
+  append:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Load trusted receiver from the dispatch commit on main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: trusted
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /_tools/validate_score.mjs
+            /_tools/checkpoint.py
+      - name: Check out the board as data only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: browser-edition
+          path: board
+      - name: Validate, update the receipt, and push a fast-forward
+        shell: bash
+        run: |
+          set -euo pipefail
+          checkpoint() {
+            python3 -IB - "$@" <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, str(Path('trusted/_tools').resolve()))
+          import checkpoint
+          checkpoint.ROOT = Path('board').resolve()
+          sys.exit(checkpoint.main())
+          PY
+          }
+          git -C board config user.name 'github-actions[bot]'
+          git -C board config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          # Do not serialize with a concurrency group, which can discard pending events.
+          for attempt in 1 2 3 4 5; do
+            checkpoint check
+            node --input-type=module <<'JS'
+          import {readFileSync, writeFileSync, lstatSync} from 'node:fs'
+          import {appendScore} from './trusted/_tools/validate_score.mjs'
+          const {client_payload} = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'))
+          const file = 'board/data/leaderboard.json'
+          if (!lstatSync('board/data').isDirectory() || !lstatSync(file).isFile())
+            throw new Error('Expected a regular leaderboard file')
+          const board = JSON.parse(readFileSync(file, 'utf8'))
+          if (await appendScore(board, client_payload.entry))
+            writeFileSync(file, JSON.stringify(board, null, 2) + '\n')
+          JS
+            git -C board add -- data/leaderboard.json
+            if git -C board diff --cached --quiet; then
+              echo "Score already recorded"
+              exit 0
+            fi
+            checkpoint record --kind nonmaterial --reason "One validated arcade result. No changes to code, verification, handoff or next action."
+            git -C board add -- turnover/checkpoint.json
+            checkpoint check
+            test "$(git -C board diff --cached --name-only)" = $'data/leaderboard.json\nturnover/checkpoint.json'
+            base=$(git -C board rev-parse HEAD)
+            git -C board commit -m "Record validated EXTRACTION result"
+            if git -C board push origin HEAD:refs/heads/browser-edition; then exit 0; fi
+            sleep "$attempt"
+            git -C board fetch origin refs/heads/browser-edition
+            # Retry only when a competing writer advanced the branch.
+            test "$(git -C board rev-parse FETCH_HEAD)" != "$base"
+            git -C board switch --detach FETCH_HEAD
+          done
+          echo "Concurrent updates exhausted retries" >&2
+          exit 1

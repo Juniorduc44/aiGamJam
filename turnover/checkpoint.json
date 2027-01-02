@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Updated scoped evidence, routing, next action and handoff.",
-  "snapshot_sha256": "f744fd7a99f8fb6fa775098394480cd68f484c9d33c9455c9f1c02ed0cb419d6",
-  "turnover_sha256": "3d5fe9f99a1ffdcbb41892b8d0ae94f8b6ecbb14b0e33b60d40d08e4ef3f51c3"
+  "reason": "Record the v4 public game, best-run rankings, passkey controls, XP upgrades and verification limits.",
+  "snapshot_sha256": "812627ded4e7ffb47f45aa1715a0d7358e0edac51310464fb1ffe0c0c2a0c521",
+  "turnover_sha256": "1309b080ccdd214fa2d4c947ce6738c370fa17a4aa7fbee256e8e0d8c17ec60f"
 }

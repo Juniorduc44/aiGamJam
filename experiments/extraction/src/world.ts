@@ -56,10 +56,10 @@ export class World{
    const a=g.enemies[i]
    if(!this.actors[i]){this.actors[i]=infected(i);scene.add(this.actors[i].root)}
    const obj=this.actors[i];obj.root.visible=!!a&&a.dead<3.2
-   if(obj.root.visible)obj.update(a)
+   if(obj.root.visible)obj.update(a,dist(a,g.p))
   }
   this.pose(g)
-  this.display.render(scene,this.cam,road,this.arms,this.gunCam,!menu)
+  this.display.render(scene,this.cam,road,this.arms,this.gunCam,!menu,time,g.flash/.065)
   c.clearRect(0,0,w,h);c.save();c.globalCompositeOperation='lighter'
   const glow=(x:number,y:number,z:number,ink:string,radius:number,ground:boolean)=>{
    const p=this.screen(x,y,z);if(!p||p.x< -100||p.x>w+100)return
@@ -80,12 +80,12 @@ export class World{
    glow(o.x,.16,o.z,ink,1.1,true)
   }
   if(g.flash>0){
-   const t=g.flash/.065,x=w*.5+(g.slot===0?.052:.1)*h*(1-g.aim),y=h*(.54+.055*(1-g.aim))
+   const t=g.flash/.065,x=w*.5+(g.slot===0?.03:.1)*h*(1-g.aim),y=h*(.59-(g.slot===0?.005:.04)*g.aim)
    c.globalAlpha=t;light(c,x,y,h*.24,'#ff8733');light(c,x,y,h*.067,'#fff4cc')
    light(c,x,.86*h,.34*h,'#a25219',.52)
    c.fillStyle='#fff8cc';c.beginPath()
    for(let j=0;j<16;j++){
-    const a=j*PI/8+g.time*11,l=h*(j%2?.009:.032+Math.random()*.042)
+    const a=j*PI/8+g.time*11,l=h*(j%2?.009:.032+r()*.042)
     c.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l)
    }
    c.fill()
@@ -112,7 +112,7 @@ export class World{
   const shade=c.createRadialGradient(w/2,h/2,h*.18,w/2,h/2,Math.hypot(w,h)*.54)
   shade.addColorStop(0,'#01081600');shade.addColorStop(1,g.hurt>0?'#af100daf':'#000612b8');c.fillStyle=shade;c.fillRect(0,0,w,h)
   if(menu)return
-  for(const o of g.items.filter(i=>i.type==='case'&&!g.carry))this.marker(g,o.x,o.z,o.label,'#ffcf68')
+  for(const o of g.items.filter(i=>i.type==='case'&&!g.handsFull))this.marker(g,o.x,o.z,o.label,'#ffcf68')
   if(g.carry||dist(g.p,exit)<8)this.marker(g,exit.x,exit.z,'EX','#63f8d7')
  }
  marker(g:Game,x:number,z:number,id:string,color:string){

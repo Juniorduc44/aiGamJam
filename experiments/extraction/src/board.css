@@ -1,0 +1,77 @@
+.arcade {
+ --rule: #acc7dc38;
+ position: fixed; inset: 0; display: flex; flex-direction: column;
+ padding: clamp(16px,5vh,60px) max(4vw,(100vw - 1050px)/2);
+ background: radial-gradient(95% 70% at 90% 0%,#1b364776,transparent),#06101af5;
+ backdrop-filter: blur(9px); font-variant-numeric: tabular-nums;
+}
+.arcade header {display:grid; grid-template-columns:1fr auto; align-items:center; gap:9px}
+.arc-bar {grid-column:1/-1; display:flex; align-items:center; gap:14px; font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:#ff8955}
+.arcade h2 {font-size:clamp(40px,min(9vw,8vh),80px); outline:none}
+.arcade .arc-back {font-size:19px; padding:12px 18px}
+.arc-info,.arc-report footer {display:flex; justify-content:space-between; gap:6px 24px; flex-wrap:wrap; font:500 13px/1.5 var(--mono); color:#b8ccdc; overflow-wrap:anywhere}
+.arc-info {padding:16px 0; overflow:auto; max-height:25%}
+.arc-info span:first-child {color:var(--aqua)}
+.arc-scroll {min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-color:#547389 #111f2b; border-top:2px solid var(--signal); scroll-padding-top:64px}
+.arc-scroll:focus-visible {outline:1px solid var(--aqua); outline-offset:3px}
+.arcade table {width:100%; border-spacing:0; font-size:clamp(14px,1.4vw,17px)}
+.arcade th,.arcade td {text-align:right; padding:12px 14px; border-bottom:1px solid var(--rule)}
+.arcade th {background:#162938; color:#c0d7e8; font:600 17px/1.15 var(--title); text-transform:uppercase; letter-spacing:.09em}
+.arcade th:first-child,.arcade td:first-child,.arc-ranks :is(td,th):nth-child(2) {text-align:left}
+.arc-ranks th {position:sticky; top:0; z-index:1}
+.arc-ranks td {padding-block:0}
+.arc-ranks td:first-child {color:#9bb7ca}
+.arc-ranks tbody tr:is(:hover,:focus-within) {background:#80d6f21d}
+.arcade .arc-open {
+ display:flex; align-items:center; gap:.75rem; width:100%; padding:12px 0; min-height:55px;
+ background:transparent; color:inherit; text-align:left; text-transform:none; letter-spacing:normal;
+}
+.arcade .arc-open:focus-visible {outline-offset:-1px}
+.arcade .arc-open:is(:hover,:focus-visible) .arc-name {color:var(--aqua); text-decoration:underline; text-underline-offset:.25em}
+.arc-name {
+ font:650 clamp(16px,1.5vw,20px)/1.32 "Noto Sans SC","Noto Sans TC","Noto Sans JP","Noto Sans KR",system-ui,sans-serif;
+ overflow-wrap:anywhere; white-space:pre-wrap;
+}
+.arc-source {display:inline-block; flex:none; font:500 11px/1.25 var(--mono); letter-spacing:.06em; text-transform:uppercase; border:1px solid; padding:2px 5px}
+.arc-global {color:var(--aqua); border-color:#76efda66}
+.arc-local {color:#b5d7ff; border-color:#b5d7ff66}
+.arc-session {color:#ffca87; border-color:#ffca8766}
+.arc-empty {padding:8vh 0; text-align:center; color:#b9cddb}
+.arc-report {margin-top:20px; padding-right:10px}
+.arc-player {display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; padding:18px 0; border-bottom:1px solid var(--rule)}
+.arc-player strong {font:600 clamp(27px,4vw,43px)/1 var(--title); color:var(--aqua)}
+.arc-player .arc-name {font-size:clamp(26px,4.3vw,49px)}
+.arc-cols {display:grid; grid-template-columns:1fr 1fr; gap:24px 6%; padding:24px 0}
+.arcade h3 {font:600 24px/1.15 var(--title); color:#ff996d; letter-spacing:.075em}
+.arcade dl {margin:10px 0 0}
+.arcade dl div {display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px solid var(--rule)}
+.arcade dt {font:500 16px/1.4 system-ui,sans-serif; color:#cad7e1}
+.arcade dd {margin:0; text-align:right; color:var(--ink)}
+.arc-report footer {padding:20px 0}
+@media(max-width:700px){
+ .arcade {padding:20px 3vw}
+ .arc-bar {font-size:11px}
+ .arcade h2 {font-size:clamp(28px,8vw,42px)}
+ .arcade .arc-back {padding:11px 12px; font-size:16px}
+ .arcade table {font-size:clamp(11px,2.8vw,14px)}
+ .arcade td,.arcade th {padding-inline:4px}
+ .arcade th {font-size:14px; letter-spacing:.025em}
+ .arcade .arc-open {flex-direction:column; align-items:flex-start; gap:5px; padding:9px 0}
+ .arc-name {font-size:14px}
+ .arc-source {font-size:10px}
+ .arc-ranks :is(th,td):nth-child(2) {width:38%}
+ .arc-info,.arc-report footer {font-size:11px}
+ .arc-cols {grid-template-columns:1fr}
+ .arc-report {padding-right:4px}
+}
+@media(max-height:460px){
+ .arcade {padding-block:8px}
+ .arc-bar {display:none}
+ .arcade h2 {font-size:32px}
+ .arcade .arc-back {padding:8px 12px}
+ .arc-info {padding:8px 0}
+}
+
+.arc-ranks .arc-leader {background:linear-gradient(90deg,#78ffe817,transparent)}
+.arc-ranks .arc-leader td:first-child {color:var(--aqua);box-shadow:inset 3px 0 var(--aqua)}
+.arc-ranks td.arc-divider {padding:18px 10px 9px;text-align:left;color:#b8ccdc;font:500 14px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em}

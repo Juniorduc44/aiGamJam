@@ -1,3 +1,4 @@
+import {xp} from './stats.ts'
 import {Neighborhood} from './neighbors.ts'
 import {Field, inside, exit, cases, stop, slide, dist, clamp} from './layout.ts'
 import type {Point} from './layout.ts'
@@ -20,7 +21,14 @@ export class Game{
  items:Item[]=[];enemies:Enemy[]=[];field=new Field();events:Event[]=[]
  seed:()=>number; prev=[-1,-1,-1]; kills=0; serial=0
  constructor(random=Math.random){this.seed=random;this.spawnWave()}
+ combatXp=0
+ medCapacity=5
+ // Cumulative thresholds 1000, 2500, 4500, 7000... keep scaling with a larger horde.
+ get nextMedXp(){const tier=this.medCapacity-4;return 250*tier*(tier+3)}
+ private waveStartKills=0
+ get waveKills(){return this.kills-this.waveStartKills}
  spawnWave(){
+  this.waveStartKills=this.kills
   const pick=this.seed
   this.items=cases.map((zone,i)=>{
    const opts=zone.map((_,j)=>j).filter(j=>j!==this.prev[i]);this.prev[i]=opts[Math.floor(pick()*opts.length)]
@@ -52,25 +60,42 @@ export class Game{
  }
  resume(){if(this.mode==='paused'||this.mode==='title')this.mode='active'}
  notice(msg:string){this.events.push({type:'notice',msg})}
+ get handsFull(){return this.carry.length>=2}
+ private holster(){
+  this.fire=this.tapped=this.ads=false
+  this.load=this.aim=this.flash=this.recoil=this.slash=this.lag=0
+ }
+ dropSecond(){
+  if(this.mode!=='active'||!this.handsFull)return
+  const label=this.carry.slice(-1)
+  this.carry=this.carry.slice(0,-1)
+  this.items.unshift({x:this.p.x,z:this.p.z,type:'case',label})
+  this.holster()
+  this.events.push({type:'switch'})
+  this.notice('DROPPED '+label+'   /   '+weapons[this.slot].name+' READY')
+ }
  switchTo(slot:number){
-  if(this.mode!=='active'||slot<0||slot>2||slot===this.slot)return
+  if(this.handsFull||this.mode!=='active'||slot<0||slot>2||slot===this.slot)return
   this.slot=slot;this.load=this.aim=this.recoil=this.slash=this.flash=0;this.events.push({type:'switch'})
  }
  reload(){
-  if(this.mode!=='active'||this.load||!this.ammo[this.slot]||this.mag[this.slot]===weapons[this.slot].mag)return
+  if(this.handsFull||this.mode!=='active'||this.load||!this.ammo[this.slot]||this.mag[this.slot]===weapons[this.slot].mag)return
   this.load=weapons[this.slot].load;this.events.push({type:'load'})
  }
  nearby(){
   return this.items.find(o=>dist(this.p,o)<1.95&&stop(this.p,o.x-this.p.x,o.z-this.p.z,1)>=1&&
-    (o.type==='case'?!this.carry:o.type==='heal'?this.meds<5:true))
+    (o.type==='case'?!this.handsFull:o.type==='heal'?this.meds<this.medCapacity:true))
  }
  interact(){
   if(this.mode!=='active')return
   if(this.carry && dist(this.p,exit)<2.4){
-   this.carry='';this.secured++;this.events.push({type:'extract'})
-   this.notice('CASE SECURED')
+   const delivered=this.carry.length
+   for(let i=0;i<delivered;i++)this.events.push({type:'extract'})
+   if(this.handsFull)this.holster()
+   this.carry='';this.secured+=delivered
+   this.notice(delivered===2?'TWO CASES SECURED':'CASE SECURED')
    if(this.secured===3){
-    this.mode='countdown';this.delay=10;this.wave++;this.resetInput()
+    this.mode='countdown';this.delay=3;this.wave++;this.resetInput()
     this.load=this.flash=this.recoil=this.slash=this.aim=0;this.secured=0
     this.spawnWave()
    }
@@ -78,7 +103,11 @@ export class Game{
   }
   const o=this.nearby();if(!o)return
   this.items.splice(this.items.indexOf(o),1)
-  if(o.type==='case'){this.carry=o.label;this.notice('CASE '+o.label+'   /   RETURN TO EXTRACTION')}
+  if(o.type==='case'){
+   this.carry+=o.label
+   if(this.handsFull)this.holster()
+   this.notice(this.handsFull?'HANDS FULL   /   WEAPON STOWED':'CASE '+o.label+'   /   RETURN OR TAKE A SECOND')
+  }
   if(o.type==='heal'){this.meds++;this.notice('+1 MEDKIT')}
   if(o.type==='ammo'){this.ammo[0]+=60;this.ammo[1]+=17;this.notice('+77 ROUNDS')}
   this.events.push({type:'pickup',value:o.type==='ammo'?77:0})
@@ -87,11 +116,11 @@ export class Game{
   if(this.mode!=='active'||this.meds===0||this.hp===100)return
   this.meds--;this.hp=Math.min(100,this.hp+45);this.events.push({type:'heal'});this.notice('TREATED')
  }
- get offset(){return this.slot===1?(this.lag+.009*Math.sin(this.clock*2.35))*(1-this.aim):0}
+ get offset(){return !this.handsFull&&this.slot===1?(this.lag+.009*Math.sin(this.clock*2.35))*(1-this.aim):0}
  get height(){return 1.58+.025*this.pace*Math.sin(this.walk*2)}
  attack(){
   const i=this.slot,w=weapons[i],knife=i===2
-  if(this.mode!=='active'||this.cool[i]>0||this.load)return
+  if(this.handsFull||this.mode!=='active'||this.cool[i]>0||this.load)return
   if(!knife&&!this.mag[i]){this.reload();return}
   if(!knife){this.mag[i]--;this.flash=.065}else this.slash=.32
   this.cool[i]=w.delay
@@ -117,11 +146,19 @@ export class Game{
    const v=Math.min(target.hp,crit?w.dmg*4:w.dmg)
    target.hp-=v;target.pain=.145
    if(target.hp<=0)this.kills++
-   this.events.push({type:'hit',weapon:i,...hit,value:v,crit,kill:target.hp===0})
+   const hitEvent={type:'hit',weapon:i,...hit,value:v,crit,kill:target.hp===0}
+   this.events.push(hitEvent)
+   this.combatXp+=xp(hitEvent)
+   if(this.combatXp>=this.nextMedXp){
+    this.medCapacity++
+    this.notice('MEDKIT CAPACITY +1   /   '+this.medCapacity+' SLOTS')
+   }
   }
   if(!knife)this.recoil=Math.min(.065,this.recoil+(.021+i*.018)*(1-.45*this.aim))
  }
  advance(dt:number){
+  // A frame queued before Deploy or Resume can arrive with no elapsed time.
+  if(!Number.isFinite(dt)||dt<=0)return
   if(this.mode==='countdown'){
    const elapsed=Math.min(dt,this.delay)
    this.delay-=elapsed;this.time+=elapsed;this.clock+=elapsed
@@ -149,7 +186,7 @@ export class Game{
   const moved=dist(before,this.p)
   if(x||z)this.steps+=moved/.76
   this.walk+=moved*Math.PI/.76;this.pace+=(Math.min(1,moved/dt/4)-this.pace)*dt*12
-  this.aim+=((this.ads&&!this.load&&this.slot<2?1:0)-this.aim)*dt*19
+  this.aim+=((!this.handsFull&&this.ads&&!this.load&&this.slot<2?1:0)-this.aim)*dt*19
   this.recoil*=Math.exp(-13*dt);this.lag*=Math.exp(-8*dt)
   this.inv=Math.max(0,this.inv-dt);this.hurt=Math.max(0,this.hurt-dt)
   this.flash=Math.max(0,this.flash-dt);this.slash=Math.max(0,this.slash-dt)
@@ -181,7 +218,7 @@ export class Game{
      this.hp=Math.max(0,this.hp-18);this.hurt=.45;this.inv=.53;this.events.push({type:'hurt'})
      if(!this.hp){this.mode='dead';this.resetInput();this.events.push({type:'dead'});break}
     }
-   }else if(d<1.26&&a.cool<=0&&clear()){a.attack=.3;a.cool=1.25;this.events.push({type:'growl'})}
+   }else if(d<1.26&&a.cool<=0&&clear()){a.attack=.3;a.cool=1.25;this.events.push({type:'growl',x:a.x,y:1.54,z:a.z})}
   }
  }
 }

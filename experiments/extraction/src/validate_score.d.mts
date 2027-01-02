@@ -1,0 +1,4 @@
+import type {Score} from './scores.ts'
+export function validate(entry:unknown): Promise<true>
+export function integrityHash(payload:Omit<Score,'integrityHash'>):Promise<string>
+export function compare(a:Score,b:Score):number

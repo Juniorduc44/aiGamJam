@@ -6,7 +6,7 @@
 |---|---|
 | Branch | `browser-edition` from `skeleton`. Keep this profile and game work on this branch. |
 | Working label | EXTRACTION, a first-person arcade survival experiment. |
-| Delivery | Run in a desktop browser on Linux. Deliver future demos through a [private ChatGPT Site](../release/browser-demo.md). A static Vite build exists. |
+| Delivery | Run in a desktop browser on Linux. The owner made [EXTRACTION](https://extraction-london.goofypond65536.chatgpt.site/) public. Preserve its current audience on updates. A static Vite build exists. |
 | Priority | Maximize visible detail, responsiveness, motion and sound throughout play, including the busiest moment. |
 | Evaluation machine | Pop!_OS laptop with RTX 4090 Laptop GPU. See [target and environment](../setup/environment.md). |
 | Renderer | The owner specified Three.js and TypeScript. Software fallback supports the preview. |
