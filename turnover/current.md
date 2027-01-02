@@ -1,12 +1,9 @@
-# Turnover 003
-Date: 2027-01-02
-Status: reusable skeleton created; no game or engine selected.
-Start: [START_HERE](../START_HERE.md)
-Next: [environment assessment](../setup/CONTEXT.md) and hypothesis selection.
-Validation: run the deterministic checker; full QA, fresh AI harness session, gameplay and target export remain untested.
+# Browser Edition · 2027-01-02 · Planning checkpoint
 
-Standard 0.2.1: owner-approved [early turnover freshness](CONTEXT.md) and staged checkpoint gate; this is a reusable skeleton, no game or engine selection. Next: assess engine/export and choose first experiment after cloning. Real cross-model resumption and optional Docker remain untested.
+Branch `browser-edition` was created and checked on GitHub at `skeleton` commit `ad08b88348fce9145ca38fa77d0dcf321244204bed5ea05f97c01f33c8ba80ca`. This is the previous verified remote revision.
 
-Standard 0.2.2 integrates [R009](../research/sources/R009.md) with R008 through [asset refinement](../quality/asset-refinement.md). For the next asset request, use the iteration record and collect delivery evidence in the chosen runtime. No production asset trial or cross-model run is claimed.
+The branch now has a [project profile](../project/profile.md), [decision record](../project/decisions.md), [walkthrough](../project/walkthrough.md) and [environment assessment](../setup/environment.md). The original 102-file tree matched GitHub. Its staged checkpoint, workspace checks and 23 unit tests passed.
 
-Previous confirmed remote skeleton checkpoint 3622d5e23c65f0eb2c65b60b7c7a53e24c8dd03753371b0b2c7aac4195d1f0ec.
+Next technical step is a reproducible browser quality check. Next conversation starts at walkthrough question 1. Hold gameplay until the owner explains the first experiment. No renderer selected, no game build, no release and no laptop benchmark. The remote browser could not run WebGL 2 on the reference page.
+
+Resume via [Start here](../START_HERE.md) and [current state](../project/current-state.md). Keep the QA register and existing branches unchanged.

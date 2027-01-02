@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Integrate asset refinement and verify routing and synthetic delivery checks",
-  "snapshot_sha256": "5195764bf3fd0a11c1e5ea13ef3dc08324b1d03351dc45dd842329c9bb9dd2f8",
-  "turnover_sha256": "176301c5a5a68be43967c62f51dc7f9a5ddd55ab288fc83a11221fa6bb013acc"
+  "reason": "Set browser project scope and hardware baseline before design and measurement",
+  "snapshot_sha256": "d2b55431f6424811c385b793705a6164fa93b09197061549c350d7d39b6fe0d8",
+  "turnover_sha256": "5ba63169b5baf3d6fd08d50a37a9850736eee789d1055db96f2214ce9cb5b971"
 }
