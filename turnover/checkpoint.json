@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Adopt early turnover freshness and deterministic checkpoint gate; skeleton ready for project discovery.",
-  "snapshot_sha256": "665b9a2795181c72f796670e294851cee18616bb255ed6936c7bec1bbb488529",
-  "turnover_sha256": "12d6e8ed7d498b2d0b7533a1627e49ecb5eb003deaa7dd06dcb3d800b3d871ab"
+  "reason": "Isolate Blood zombie experiment and document plan before implementation",
+  "snapshot_sha256": "762f7e5f69f4899ec71e5112ffcf940b2400afac31c9902bfa3ffd177723c6be",
+  "turnover_sha256": "8b93036d06a1d7162295f5749e331675ea0196e783aefc8b9a11c46568097773"
 }

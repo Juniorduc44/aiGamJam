@@ -1,7 +1,8 @@
-# Reusable game development workspace
-Start at [START_HERE.md](START_HERE.md). This engine-neutral skeleton uses ICM principles with research-derived, evidence-gated QA.
-The original upstream skill is preserved under [vendor/icm-architect](vendor/icm-architect/README.md), including its MIT notice. [Upstream provenance](vendor/UPSTREAM.md).
-Use a fresh branch from **skeleton** for a new game. Never merge game-specific assets or decisions into skeleton; selectively promote validated generic improvements. Project-specific profiles belong on separate branches. In the aiGamJam repository, main is the active competition project; game-jam-2027 is its initial checkpoint. Clone from GitHub and run `git branch -a` to locate branches.
-Run `python3 _tools/workspace_check.py` for deterministic link and registry checks. It does not certify gameplay, licenses, QA or model behavior.
+# Experimental — Blood zombie lab
+This branch is a separate observation experiment. It contains reusable workspace controls and original lab content only. No extraction or firing-range gameplay from main is included.
 
-Workspace navigation and complete inventory: [INVENTORY.md](INVENTORY.md). See [tools](_tools/CONTEXT.md) for headless graph generation and optional verification; Docker is not a prerequisite.
+[Start here](START_HERE.md) · [Experiment plan](experiments/blood-zombie/CONTEXT.md) · [Turnover](turnover/current.md)
+
+The goal is a stationary, articulated infected that can be inspected from all sides. Blood provides deterministic motion and verification. Godot draws the rig. The first playable preview is in development.
+
+Do not merge this branch into main.

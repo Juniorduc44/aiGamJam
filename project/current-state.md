@@ -1,4 +1,3 @@
 # Current state
-Status: skeleton ready for project discovery; no gameplay or engine selected.
-Next action: assess environment and agree a small gameplay experiment.
-Evidence: [QA routing](../quality/CONTEXT.md); no gameplay tests run.
+Status — BZ01 plan initiated on experimental, from the reusable skeleton. Main is independent.
+Next — build and test the original stationary character preview; verify Blood toolchain and versioned pose data. See [plan](../experiments/blood-zombie/CONTEXT.md). No game or compiler test passed yet.

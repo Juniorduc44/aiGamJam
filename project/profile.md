@@ -1,8 +1,3 @@
-# Game profile
-Name: undecided
-Genre: undecided
-Perspective: undecided
-Engine: undecided
-Release target: undecided
-Goal: discover and develop a genuinely fun original game.
-Constraints: define with the owner before committing scope.
+# Experimental profile
+Goal — evaluate Blood for an original stationary zombie and its eventual motion/state verification in a disposable Godot observation lab.
+Scope — experimental only. No main content, releases, or merges. Owner requested early visual feedback.
