@@ -8,6 +8,14 @@ An isolated Godot 4.8 observation range for developing our own characters and zo
 
 Run `bash preview-glock.sh` to inspect the new procedural display model. Click **Disperse all**, select any of the 42 cells, then drag and zoom to inspect it. **All pieces** and **Reassemble** restore the full model. Press **F8** for a local snapshot. The [studio notes](experiments/inspection/CONTEXT.md) cover the Blood animation tests, model scope and controls.
 
+### G01.1 — Frame study
+
+![Studio dispersing all 42 pieces and returning to the assembled view](experiments/inspection/views/disperse.gif)
+
+Choose **Frame** from the menu, then scroll to zoom and drag to rotate. The revised exterior has continuous finger contours, a rounded guard, softer transitions at the rear and a fine polymer surface. The other 41 pieces retain their original definitions. This is a visual game prop with a solid display shell.
+
+![Isolated frame](experiments/inspection/views/frame.png)
+
 ![Glock visual study](experiments/inspection/views/assembled.png)
 ![42 individual pieces](experiments/inspection/views/spread.png)
 
@@ -78,3 +86,5 @@ Owner visual evaluation of the editor and local save/load, native Blood toolchai
 
 ## F8 experimental snapshots
 Press F8 at any time in the running character lab to immediately write a new timestamped JSON snapshot into the experimental worktree root `logs/` directory. Includes current appearance (even unsaved), character record when valid, identity, pose, camera, FPS and all 19 region transforms and local box sizes. Each press creates a separate file; holding the key does not repeat. No continuous recording or upload. Generated JSON is ignored by Git. The directory is relative to the Godot source project, not the shell working directory. This is a source-only checkpoint; runtime acceptance is pending. In observation mode the terminal prints the full path.
+
+[Capture script](experiments/inspection/game/record.gd) writes PNGs to STUDIO_CAPTURE on a graphical Godot run. The README GIF uses the rendered frames with extended holds at both endpoints. [Frame material](experiments/inspection/game/polymer.gdshader).

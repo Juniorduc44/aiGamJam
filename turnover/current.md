@@ -1,8 +1,8 @@
-# Experimental turnover 004
+# Experimental turnover 005
 
-G01 · 2027-01-02 · experimental only. [Parts studio](../experiments/inspection/CONTEXT.md) runs with `bash preview-glock.sh`. Character lab remains the default. Godot checks, studio F8 capture, X11 renders and Blood VM curve checks passed. Original GLB unavailable, simplified display internals, native Blood and hardware performance unverified. Next step is owner visual review.
+G01.1 · 2027-01-02 · experimental only. [Parts studio](../experiments/inspection/CONTEXT.md) runs via `bash preview-glock.sh`. Select Frame for the revised visual shell. Other 41 definitions unchanged. Godot selection, reassembly and character regression tests passed. 31 X11 frames show dispersion and return with identical start and end PNGs. Owner visual assessment and GPU performance pending. The default character lab remains available.
 
-Date — 2027-01-02. Branch experimental. Prior published checkpoint 28bac865336462a9fbaded209a4a48c09b362c3b8d3d2a3f5d96e63e89f37468. Skeleton baseline 3622d5e23c65f0eb2c65b60b7c7a53e24c8dd03753371b0b2c7aac4195d1f0ec.
+Date — 2027-01-02. Branch experimental. Prior published checkpoint 8b88727435af1cb4bf8f231e84cae86daf68c682431fd99d02f42983989c736a. Skeleton baseline 3622d5e23c65f0eb2c65b60b7c7a53e24c8dd03753371b0b2c7aac4195d1f0ec.
 
 Read [START_HERE](../START_HERE.md). [Plan](../experiments/blood-zombie/CONTEXT.md) · [Identity contract](../experiments/blood-zombie/character-records.md) · [state](../project/current-state.md) · [README](../README.md).
 

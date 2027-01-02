@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "G01 procedural parts studio, Blood motion checks and rendered evidence",
-  "snapshot_sha256": "d0d65b5ec7401df0639b8bbd5291eb62303241a491debc6181140ce6542353fd",
-  "turnover_sha256": "98ca8b396a25498dc03cc801825582b18016a55ce80a8080c48a18359df123fd"
+  "reason": "G01.1 frame surface and form with captured disperse and return GIF",
+  "snapshot_sha256": "2d552233e39d1393f136aca6a4d77ebff64e67a984ea576564e15bdfa991f471",
+  "turnover_sha256": "f147c49b4646f1842ded9c14f57905bfcef1be5a395337247291fd514377afd2"
 }
