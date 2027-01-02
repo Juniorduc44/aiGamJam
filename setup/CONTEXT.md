@@ -1,4 +1,5 @@
 # Setup — assess actual environment
+When targeting browsers, run the [clean export and device checks](../quality/browser-games.md) before choosing a runtime.
 ## Inputs
 - Reference: `../project/profile.md`
 - Reference: `../_shared/execution-routing.md`

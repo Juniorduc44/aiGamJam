@@ -3,6 +3,7 @@ Form: an umbrella over a research/QA shelf, a repeatable experiment process and 
 
 | Task | Route |
 |---|---|
+| Browser game development or debugging | [Test flow](quality/browser-games.md) · [Symptoms and repairs](quality/browser-fixes.md) · [Run record](_templates/browser-run.json) |
 | Initial setup or engine evaluation | [setup/CONTEXT.md](setup/CONTEXT.md) |
 | Create, revise, visually review or export a 2D or 3D asset | [Asset refinement](quality/asset-refinement.md) · [iteration record](_templates/asset-iteration.md) |
 | Discover gameplay; prototype and test | [experiments/CONTEXT.md](experiments/CONTEXT.md) |

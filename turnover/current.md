@@ -1,12 +1,7 @@
-# Turnover 003
-Date: 2027-01-02
-Status: reusable skeleton created; no game or engine selected.
-Start: [START_HERE](../START_HERE.md)
-Next: [environment assessment](../setup/CONTEXT.md) and hypothesis selection.
-Validation: run the deterministic checker; full QA, fresh AI harness session, gameplay and target export remain untested.
+# Turnover 004 · 2 January 2027 · skeleton
 
-Standard 0.2.1: owner-approved [early turnover freshness](CONTEXT.md) and staged checkpoint gate; this is a reusable skeleton, no game or engine selection. Next: assess engine/export and choose first experiment after cloning. Real cross-model resumption and optional Docker remain untested.
+Previous verified skeleton checkpoint `ad08b88348fce9145ca38fa77d0dcf321244204bed5ea05f97c01f33c8ba80ca`. The owner requested a reusable browser path, with local instructions and tools. The existing QA register, discovery process and [asset refinement](../quality/asset-refinement.md) remain in effect. No runtime, hardware, game rules or performance thresholds were adopted for other projects.
 
-Standard 0.2.2 integrates [R009](../research/sources/R009.md) with R008 through [asset refinement](../quality/asset-refinement.md). For the next asset request, use the iteration record and collect delivery evidence in the chosen runtime. No production asset trial or cross-model run is claimed.
+Start at [START_HERE](../START_HERE.md). On a new project branch, assess the environment and define a small export trial. For a browser target, use the [test flow](../quality/browser-games.md) and [symptom guide](../quality/browser-fixes.md). Reference books and logins are optional. Use the [local method notes](../research/browser-methods.md) for rationale.
 
-Previous confirmed remote skeleton checkpoint 3622d5e23c65f0eb2c65b60b7c7a53e24c8dd03753371b0b2c7aac4195d1f0ec.
+The checker has nine synthetic tests covering evidence and timing decisions. The optional sampler has six synthetic tests covering frame intervals and interruptions. They validate the tools only. No project run, hardware performance, human review or release approval is implied. Next, collect a baseline in the project's own environment using its own workload. Preserve failed captures and follow [checkpoint guidance](CONTEXT.md) when changing the next action.

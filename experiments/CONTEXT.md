@@ -1,4 +1,5 @@
 # Experiments — discover fun
+For a browser build, use a [repeatable scene](../quality/browser-games.md) and isolate faults with the [repair guide](../quality/browser-fixes.md).
 For an asset created or revised within an experiment, follow [asset refinement](../quality/asset-refinement.md).
 
 ## Inputs

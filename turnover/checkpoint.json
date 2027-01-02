@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Integrate asset refinement and verify routing and synthetic delivery checks",
-  "snapshot_sha256": "5195764bf3fd0a11c1e5ea13ef3dc08324b1d03351dc45dd842329c9bb9dd2f8",
-  "turnover_sha256": "176301c5a5a68be43967c62f51dc7f9a5ddd55ab288fc83a11221fa6bb013acc"
+  "reason": "Updated scoped evidence, routing, next action and handoff.",
+  "snapshot_sha256": "1cd06c95b184e2cd6c02e8d90b5ed6326355b1c1f4dac80805152a664c1ec348",
+  "turnover_sha256": "d65ed0d2e46d44d20b6188be9cbef89a40b0ac3528f5722b7878fd2404f06682"
 }
