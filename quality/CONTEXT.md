@@ -18,3 +18,5 @@ For relationship assessments follow [workspace continuity](../_shared/workspace-
 
 ## Asset visual-quality assessment
 For realistic visual assets, follow the [visual realism standard](visual-realism.md). This experimental rubric records the earned tier, evidence and unresolved visual and performance gates separately from workspace integrity.
+
+For progressive asset iterations, use [visual comparison](visual-comparison.md), with locked captures and visible before/after evidence.

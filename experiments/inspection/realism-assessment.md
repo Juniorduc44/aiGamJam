@@ -1,5 +1,5 @@
 # G01.2 frame · VR assessment
-2027-01-02 · experimental · reviewer: implementing agent; owner review pending.
+2027-01-02 · experimental · historical agent-only assessment under VR 0.1. **Superseded for current acceptance:** the owner reported insufficient visible progress, R2 is not confirmed under VR 0.2. See [G01.3 plan](realism-progress-plan.md).
 [Standard VR 0.1](../../quality/visual-realism.md) · [Studio](CONTEXT.md)
 
 **Target R3; self-assessed earned R2 (preliminary, not owner certified).** Scope: original nonfunctional game display shell exterior, at normal isolated studio viewing distance. Reference: owner-supplied exterior photo, visual cues only. No calibrated matched views, exact physical geometry, or functional accuracy claimed.

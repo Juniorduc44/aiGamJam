@@ -1,15 +1,17 @@
-# Visual realism standard · VR 0.1
+# Visual realism standard · VR 0.2
 Reusable experimental asset QA for characters, props and environments. This is a visual art standard, not an engineering or functional-accuracy standard. Select a target for the intended camera and use before work begins. Record actual earned tier separately from target; more triangles are not proof of realism.
 
 | Tier | Meaning | Required additional gate | Typical use |
 |---|---|---|---|
 | R0 | Placeholder | Asset exists and is visible; identity and limitations recorded | Blockout |
 | R1 | Recognizable | Silhouette and major visual features read at intended distance; no missing visible major regions | Early gameplay |
-| R2 | Crafted realism | Intentional materials with distinguishable finishes; coherent contours, lighting and detail scale; clear at normal inspection distance | Gameplay / prototype showcase |
+| R2 | Crafted realism | Intentional materials with distinguishable finishes; coherent contours, lighting and detail scale; clear at normal inspection distance; documented meaningful visual comparisons | Gameplay / prototype showcase |
 | R3 | Close-up realism | Surface transitions, highlights, texture and shape remain convincing across close-up views and two lighting conditions; no distracting seams, clipping, aliasing or obvious proxy features in declared scope | Inspection / hero asset |
 | R4 | Photographic realism | R3 plus independent reviewer acceptance against suitable visual references under matched framing and lighting; appearance holds under alternate lighting and angles | High-fidelity cinematic / hero |
 
 R tiers are cumulative. **PASS** means shown by evidence; **FAIL** means an observed deficit; **NOT_TESTED** means evidence missing; **N/A** requires a written justification and cannot waive a defining tier requirement. An untested or failed mandatory gate prevents awarding that tier or higher. Owner can accept an asset below target without changing its achieved rank. Evaluate visual quality, not ability to function as a real object.
+
+R2 also requires the [progressive visual comparison gates](visual-comparison.md). A candidate cannot earn R2 merely because materials or numerical mesh data changed; owner acceptance is a separate recorded verdict.
 
 ## Boolean gates
 | ID | Tier | Question | Evidence |

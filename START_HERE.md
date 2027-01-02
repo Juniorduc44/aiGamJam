@@ -1,6 +1,6 @@
 # Start here
 
-G01.2 · 2027-01-02 · experimental only. [Visual realism standard](quality/visual-realism.md) and [frame assessment](experiments/inspection/realism-assessment.md) define R0–R4; frame preliminarily R2, targeting R3. Run `bash preview-glock.sh`. Godot tests and four graphical views passed capture; R3 deficiencies, second lighting setup, owner acceptance and GPU performance remain open. Character lab remains default.
+G01.3 plan · 2027-01-02 · experimental only. Owner feedback: last two frame iterations lack visible progress. [R2 comparison plan](experiments/inspection/realism-progress-plan.md) and [VR 0.2](quality/visual-realism.md) require meaningful, locked before/after evidence and reference appearance review. R2 target not accepted; current G01.2 build unchanged. Next: freeze baseline and build comparison evidence, with separate Blood art-data experiment. Run `bash preview-glock.sh`; character lab stays default.
 
 **Experimental branch.** Use the [Blood zombie plan](experiments/blood-zombie/CONTEXT.md) and [branch turnover](turnover/current.md). Confirm the Git branch is experimental before any write or publish. Do not merge or push to main. The standard steps below still apply.
 1. Open [CONTEXT.md](CONTEXT.md). Route incoming transcripts, articles or research material directly to [research intake](research/CONTEXT.md) instead of default gameplay work in this session; independent game work continues; no special phrase is required. For game development, read the [project profile](project/profile.md).

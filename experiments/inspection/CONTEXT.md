@@ -2,11 +2,15 @@
 
 Run `bash preview-glock.sh` or `bash play.sh --glock` from the experimental root. The default launcher continues to open the character lab.
 
-### G01.2 — Visual realism standard and frame study
+### G01.3 — R2 visual progress plan
+
+Owner feedback: the last two iterations show insufficient visible progress. [Progressive comparison plan](realism-progress-plan.md) defines frozen captures, version overlays and reference appearance boards. R2 is the target, not accepted; the current build is unchanged. No new reference or overlay images yet.
+
+### G01.2 — Historical frame study
 
 ![G01.1 historical capture: studio dispersing all 42 pieces and returning to assembled view](views/disperse.gif)
 
-Choose **Frame** from the menu, then scroll to zoom and drag to rotate. The [visual realism standard](../../quality/visual-realism.md) defines cumulative R0–R4 gates. This frame is preliminarily **R2 (crafted realism)**, targeting R3. The revised finish has filtered polymer grain, a darker tactile zone and controlled highlights. Other 41 part definitions and frame geometry are unchanged. [Assessment and before/after evidence](realism-assessment.md). The GIF above is the prior G01.1 animation; screenshots below show G01.2.
+Choose **Frame** from the menu, then scroll to zoom and drag to rotate. The [visual realism standard](../../quality/visual-realism.md) defines cumulative R0–R4 gates. This frame is historically assessed as **R2 candidate**, not accepted under the new standard. The revised finish has filtered polymer grain, a darker tactile zone and controlled highlights. Other 41 part definitions and frame geometry are unchanged. [Assessment and before/after evidence](realism-assessment.md). The GIF above is the prior G01.1 animation; screenshots below show G01.2.
 
 ![Isolated frame](views/frame.png)
 

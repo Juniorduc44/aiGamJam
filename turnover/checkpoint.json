@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Add reusable visual realism tier rubric; assess and refine frame material; record evidence and R3 gaps",
-  "snapshot_sha256": "d3889ac50372323dcab37d46da3252afb43d8e0f54d90fb3bcca8f39a6a77649",
-  "turnover_sha256": "fa885ecb62ac95f18af7a3d684eca3cc1e4f879eb90e84f7357fc4ea7312baf3"
+  "reason": "Owner feedback resets accepted realism target to R2; progressive evidence workflow and Blood art-data feasibility plan",
+  "snapshot_sha256": "43e71503c2f4a3dad9e69b71f646f3d844b432c30c6deb46d883e711f0b32ece",
+  "turnover_sha256": "b45cb06e69ab01f951e2964da2ea1506184ddd2bd5aad55d236634a304f085b8"
 }
