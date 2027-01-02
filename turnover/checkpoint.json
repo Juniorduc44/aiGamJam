@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Publish matched Frame 19 grip, upper and lower views with model credits and verified studio evidence",
-  "snapshot_sha256": "088a9b2f3e2d95fe27530ad6fdbd21383fb342ac873b2cae437c403438886fed",
-  "turnover_sha256": "b3656314393f94770f425e3c83e0f458b90d196be9262dcba7fc8f5ab3789bd6"
+  "reason": "Integrate four skeleton commits and route the next asset task through the iteration record",
+  "snapshot_sha256": "a1443f8e7a31fad654c7ca1051afffed56a30467df3a683a5c1af6af57e2da6e",
+  "turnover_sha256": "ec151208f8d207b04ba454469bfb848d57956c4bbf0bda9590e4fa358eca3537"
 }

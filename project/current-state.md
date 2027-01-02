@@ -1,5 +1,13 @@
 # Current state
 
+**2 January 2027 · experimental · Skeleton sync** · [Prior checkpoint 9b30ef6](https://github.com/Juniorduc44/aiGamJam/commit/9b30ef62e1a4006ced779829a1932590124b28d2ba9cc8e12febc298fbf6fe4d) · [Skeleton 0d6b29c](https://github.com/Juniorduc44/aiGamJam/commit/0d6b29c51740ba18e6fcb07afb20e6e486c1c96244f36982301a3783805976af)
+
+Integrated four skeleton commits. Use the [asset workflow](../quality/asset-refinement.md) and [iteration record](../_templates/asset-iteration.md) alongside the [existing comparison procedure](../quality/visual-comparison.md). The [browser workflow](../quality/browser-games.md) applies to browser builds. Preserved project tools, game files and evidence. Workspace validation passed with 141 registered QA questions, 32 Python tests and 10 Node tests. The questions remain unevaluated by this sync.
+
+Next asset task · Review the [Frame 19 comparisons](../experiments/inspection/finish.md), record the candidate and protected features before editing, and preserve the rollback revision. The current frame remains a comparison baseline with visual acceptance and hardware performance open.
+
+## Previous inspection checkpoint
+
 **2027-01-02 · Frame 19 · experimental.** [Comparison and evidence](../experiments/inspection/finish.md) · [Model credits](../experiments/inspection/gallery.md#plan-and-ai-attribution) · [Prior checkpoint 24400250](https://github.com/Juniorduc44/aiGamJam/commit/24400250678c80b6b0f41912a5961f70c01cebcd031ec191ea7c66ac7486da74).
 
 Both assemblies expose Frame 19. The selectable grip sample remains in the grid. The revised finish preserves the mesh and maps and reduces glare. The full headless suite and Godot graphics run 53281215529 passed. The 15 fixed views include a byte-identical slide control. Only six of 88 studio images changed, all with Frame 19 visible. Review the top and heel against the matched gallery before further art changes. The original reference cameras are unknown. Physical device performance and owner R2 acceptance remain open. Keep the optional motion preview separate.

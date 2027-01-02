@@ -1,5 +1,9 @@
 # Experimental — Character lab and parts studio
 
+[Asset refinement](quality/asset-refinement.md) · [Iteration record](_templates/asset-iteration.md)
+
+**Browser games** · [Development and test flow](quality/browser-games.md) · [Find and fix a fault](quality/browser-fixes.md) · [Offline checker](_tools/browser_game_check.py)
+
 ## Glock frame · Owner review and comparison gallery
 
 **Plan** · ChatGPT Pro Max · [Version and model credits](experiments/inspection/gallery.md#plan-and-ai-attribution)

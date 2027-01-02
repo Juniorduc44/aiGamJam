@@ -1,4 +1,7 @@
 # QA integrity assessment
+For a browser game use the [browser workflow](browser-games.md) and [repair guide](browser-fixes.md).
+For an asset acceptance review, use [asset refinement](asset-refinement.md) and its [iteration record](../_templates/asset-iteration.md).
+
 ## Inputs
 - Reference: `register/CONTEXT.md`
 - Reference: `../_templates/assessment.json`

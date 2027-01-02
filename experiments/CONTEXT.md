@@ -1,5 +1,8 @@
 # Experiments — discover fun
 
+For a browser build, use a [repeatable scene](../quality/browser-games.md) and isolate faults with the [repair guide](../quality/browser-fixes.md).
+For an asset created or revised within an experiment, follow [asset refinement](../quality/asset-refinement.md).
+
 G01 · 2027-01-02 · experimental only. [Parts studio](../experiments/inspection/CONTEXT.md) runs with `bash preview-glock.sh`. Character lab remains the default. Godot checks, studio F8 capture, X11 renders and Blood VM curve checks passed. Original GLB unavailable, simplified display internals, native Blood and hardware performance unverified. Next step is owner visual review.
 
 ## Inputs
