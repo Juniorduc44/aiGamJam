@@ -12,7 +12,21 @@ var info_panel: Label
 var result_panel: Label
 var cross: Label
 var prompt: Label
-var help_panel := ColorRect.new()
+var help_panel := Menu.new()
+var resume_button: Button
+var drill_buttons := {}
+const GOALS := [
+    "Crawl, take the tag and evade pursuit.",
+    "H shows hit regions. Blue left, orange right.",
+    "Track a moving target and time your shot.",
+    "Fire once and watch both reactions.",
+    "Follow C and V prompts under the roof.",
+    "Try Z and C under cover, then stand outside.",
+    "Test both lanes. Teal lets you through.",
+    "V changes view. E picks up and G drops.",
+    "B gate, N call. Crawl sideways on low sweeps.",
+    "Break sight and compare both reactions."
+]
 var drill_name := ["CIRCUIT","ANATOMY","CROSSING","LISTENERS","CLEARANCE","CRAWL","COURSE","BENCH","SOLO","PAIR"]
 var course
 var pack_left := 6
@@ -43,30 +57,57 @@ func _ready():
     cross.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     cross.text = "+"
     layer.add_child(help_panel)
-    help_panel.color = Color("#0b141bf5")
-    help_panel.position = Vector2(110,117)
-    help_panel.size = Vector2(1060,486)
-    help_panel.hide()
-    var guide := Label.new()
-    help_panel.add_child(guide)
-    guide.position = Vector2(34,27)
-    _font(guide,20,Color("#ffe1a9"))
-    controls.bind_hint(guide,"""FIELD GUIDE     /     ESC  resume        T  reset        F8  save        F9  open logs
-
-1   Anatomy      2   Crossing      3   Listeners       H   show hit regions
-4   Clearance    Follow the prompts with C and V
-5   Crawl           Try Z and C under the roof, then Z in the open
-6   Course         Left lane passes, right lane stops. Try each stance.
-7   Bench          V to see over cover. Sidestep and aim again. E take, G drop.
-8   Solo             B gate, N call. Z ducks high. Crawl sideways on LOW SWEEP.
-9   Pair              Break sight, compare reactions, then try one loud shot.
-0   Circuit         Crawl under gold. Rise, take the tag, switch view, evade.
-
-C crouch    Z prone / stand    Space jump    Shift sprint    Q dash    V camera
-RMB aim    LMB fire    R reload    F swap pistol    E refill outside Bench and Circuit
-H regions     Blue = anatomical left     Orange = right     Green = centre""")
+    build_guide()
     attach_report()
     reset_drill(1)
+
+func build_guide():
+    help_panel.hide()
+    help_panel.heading("FIRING RANGE    /    PAUSED","Choose a drill")
+    resume_button = help_panel.button("Resume   ·   Esc",1004,62,204,50,toggle_pause,true)
+    controls.add_opener(help_panel,769,62,218)
+    help_panel.caption("Select a new drill to start it immediately. Resume keeps your current attempt.",72,133,18,Menu.MUTED)
+    for index in 10:
+        var number := (index+1)%10
+        var x := 72 if index < 5 else 652
+        var y := 180 + 82*(index%5)
+        var row = help_panel.button("",x,y,556,72,select_drill.bind(number))
+        help_panel.caption(str(number),22,17,26,Menu.MINT,row)
+        help_panel.caption(drill_name[number].capitalize(),66,8,19,Menu.TEXT,row)
+        var goal = help_panel.caption("",66,37,16,Menu.MUTED,row)
+        controls.bind_hint(goal,GOALS[number])
+        var badge = help_panel.caption("ACTIVE",471,11,14,Menu.MINT,row)
+        drill_buttons[number] = {"row":row,"badge":badge}
+        if index >= 5:
+            var peer = drill_buttons[index-4].row
+            peer.focus_neighbor_right = peer.get_path_to(row)
+            row.focus_neighbor_left = row.get_path_to(peer)
+    controls.bind_hint(help_panel.caption("",72,613,17,Menu.TEXT),
+        "WASD   Move      Shift   Sprint      Space   Jump      Q   Dash      C   Crouch      Z   Prone      V   View      T   Reset")
+    controls.bind_hint(help_panel.caption("",72,652,17,Menu.MUTED),
+        "RMB   Aim      LMB   Fire      R   Reload      F   Swap pistol      E   Use / refill      F8   Save report      F9   Logs")
+
+func select_drill(number: int):
+    if drill == number:
+        toggle_pause()
+    else:
+        help_panel.hide()
+        reset_drill(number)
+
+func toggle_pause():
+    player.active = not player.active
+    player.visual.aiming = false
+    if lane:
+        lane.pause_changed(not player.active)
+    status = "running" if player.active else "paused"
+    Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if player.active else Input.MOUSE_MODE_VISIBLE
+    help_panel.visible = not player.active
+    if help_panel.visible:
+        for number in drill_buttons:
+            var entry = drill_buttons[number]
+            Menu.skin(entry.row,false,number == drill)
+            entry.badge.visible = number == drill
+        resume_button.grab_focus()
 
 func caption(layer: CanvasLayer, y: int, size_px: int, tint: Color) -> Label:
     var item := Label.new()
@@ -249,7 +290,6 @@ func _process(_dt):
     if crawl:
         crawl.show_progress()
     cross.visible = player.third_person or player.visual.blend<.93 or player.ammo==0
-    help_panel.visible = status=="paused"
     if status != "running":
         prompt.text = "DOWN    /    T to retry" if status=="down" else "PAUSED    /    Esc to resume"
 
@@ -264,12 +304,7 @@ func _unhandled_input(event):
         lane.toggle(event.pressed)
     if event.pressed and not event.echo:
         if key==KEY_ESCAPE and status!="down":
-            player.active = not player.active
-            player.visual.aiming = false
-            if lane:
-                lane.pause_changed(not player.active)
-            status = "running" if player.active else "paused"
-            Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if player.active else Input.MOUSE_MODE_VISIBLE
+            toggle_pause()
         elif status!="paused":
             match key:
                 KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0: reset_drill(key-KEY_0)

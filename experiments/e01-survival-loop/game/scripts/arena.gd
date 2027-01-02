@@ -1,4 +1,5 @@
 extends Node3D
+const Menu = preload("res://scripts/menu.gd")
 
 const PlayerScript = preload("res://scripts/player.gd")
 const ChaserScript = preload("res://scripts/chaser.gd")
@@ -24,7 +25,10 @@ var objective: Label
 var hint: Label
 var notice: Label
 var reticle: Label
-var overlay: ColorRect
+var overlay: Menu
+var overview: Control
+var menu_stats: Label
+const CRATES := [Vector3(-7,0,-3),Vector3(5,0,-8),Vector3(0,0,-15),Vector3(7,0,4),Vector3(-7,0,7)]
 var menu_title: Label
 var menu_description: Label
 var menu_button: Button
@@ -51,7 +55,7 @@ func _ready() -> void:
     add_child(enemies)
     _build_ui()
     attach_report()
-    _show_menu("DEAD SIGNAL", "Recover three signal cells. Keep moving. Reach extraction alive.\n\nWASD  Move     Mouse  Aim     LMB  Fire     R  Reload\nShift  Sprint     Space  Jump     Q  Dash     V  Switch view\nEsc  Pause\n\nThis is a short gameplay experiment, not the final game.", "Begin run")
+    _show_menu("Dead Signal", "Recover all three signal cells before time runs out. Each pickup restores health and ammo. Reach the extraction ring to escape.", "Begin run")
     _update_hud()
 
 func _inputs() -> void:
@@ -133,7 +137,7 @@ func _build_world() -> void:
     for x in range(-20, 21, 4):
         _mesh_box(self, Vector3(x, 0.008, 0), Vector3(0.035, 0.016, 43), Color("#516664"))
         _mesh_box(self, Vector3(0, 0.008, x), Vector3(43, 0.016, 0.035), Color("#516664"))
-    for pos in [Vector3(-7, 0, -3), Vector3(5, 0, -8), Vector3(0, 0, -15), Vector3(7, 0, 4), Vector3(-7, 0, 7)]:
+    for pos in CRATES:
         var crate := _solid(pos + Vector3.UP * 0.7, Vector3(2.7, 1.4, 2.1), Color("#6e7d72"))
         _mesh_box(crate, Vector3(0, 0.64, 0), Vector3(2.8, 0.1, 2.15), Color("#d6ad63"))
         _mesh_box(crate, Vector3(0, 0, -1.07), Vector3(2.3, 0.13, 0.09), Color("#3f514b"))
@@ -271,9 +275,10 @@ func finish(won: bool, reason: String) -> void:
     player.active = false
     for e in enemies.get_children():
         e.running = false
-    var accuracy_info := str(player.kills) + " threats eliminated · " + str(shot_count) + " shots"
+    var accuracy_info := "Eliminations   %d      Shots fired   %d" % [player.kills,shot_count]
     result_text = reason + "  |  " + str(recovered) + "/3 cells  |  " + str(int(elapsed)) + "s  |  " + accuracy_info
-    _show_menu("EXTRACTION COMPLETE" if won else "RUN ENDED", result_text + "\n\nTry a different route, camera, or ammunition strategy.", "Try again")
+    var summary := "Time to extract   %.1f s" % elapsed if won else reason
+    _show_menu("Extraction complete" if won else "Run ended",summary+"\n"+accuracy_info,"Try again")
 
 func _unhandled_input(event: InputEvent) -> void:
     if event.is_action_pressed("ui_cancel"):
@@ -282,7 +287,7 @@ func _unhandled_input(event: InputEvent) -> void:
             player.active = false
             for e in enemies.get_children():
                 e.running = false
-            _show_menu("PAUSED", "The signal window is paused. Resume when ready.", "Resume")
+            _show_menu("Run paused", "Head to the extraction ring." if recovered == 3 else "Collect the remaining signal cells. The timer stops while you’re paused.", "Resume   ·   Esc")
         elif status == "paused":
             _resume()
 
@@ -297,9 +302,11 @@ func _resume() -> void:
 func _show_menu(title: String, description: String, button: String) -> void:
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
     menu_title.text = title
-    controls.bind_hint(menu_description,description)
+    menu_description.text = description
+    menu_stats.text = "%d / 3   CELLS           %03d s   LEFT           %d   HP" % [recovered,maxi(0,150-int(elapsed)),player.health]
+    overview.queue_redraw()
     menu_button.text = button
-    view_button.text = "Start in third person" if not player.third_person else "Start in first person"
+    view_button.text = "Camera     /     Third person" if player.third_person else "Camera     /     First person"
     view_button.visible = status != "paused"
     overlay.show()
     menu_button.grab_focus()
@@ -357,41 +364,66 @@ func _build_ui() -> void:
     notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     _font(notice, 22, Color("#ffe3a2"))
     hud.add_child(notice)
-    overlay = ColorRect.new()
-    overlay.color = Color(0.025, 0.055, 0.075, 0.94)
-    overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    overlay = Menu.new()
     hud.add_child(overlay)
-    var center := CenterContainer.new()
-    center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    overlay.add_child(center)
-    var column := VBoxContainer.new()
-    column.custom_minimum_size.x = 700
-    column.add_theme_constant_override("separation", 16)
-    center.add_child(column)
-    menu_title = Label.new()
-    menu_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    _font(menu_title, 54, Color("#93f0cf"))
-    column.add_child(menu_title)
-    menu_description = Label.new()
-    menu_description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    menu_title = overlay.heading("EXTRACTION","")
+    menu_title.add_theme_font_size_override("font_size",48)
+    menu_description = overlay.caption("",72,166,22,Menu.MUTED)
+    menu_description.size = Vector2(536,128)
     menu_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    _font(menu_description, 21, Color("#d9e8e9"))
-    column.add_child(menu_description)
-    menu_button = Button.new()
-    menu_button.custom_minimum_size.y = 60
-    menu_button.add_theme_font_size_override("font_size", 24)
-    column.add_child(menu_button)
-    menu_button.pressed.connect(func():
+    menu_stats = overlay.caption("",72,302,18,Menu.GOLD)
+    menu_button = overlay.button("",72,370,526,64,func():
         if status == "paused":
             _resume()
         else:
-            begin_run())
-    view_button = Button.new()
-    view_button.custom_minimum_size.y = 46
-    column.add_child(view_button)
-    view_button.pressed.connect(func():
+            begin_run(),true)
+    view_button = overlay.button("",72,452,526,50,func():
         player.set_view(not player.third_person)
-        view_button.text = "Start in third person" if not player.third_person else "Start in first person")
+        view_button.text = "Camera     /     Third person" if player.third_person else "Camera     /     First person")
+    controls.add_opener(overlay,72,520,526)
+    overlay.card(672,48,536,522)
+    overlay.caption("AREA MAP",700,69,16,Menu.MINT)
+    overlay.caption("NORTH   ↑",1096,69,15,Menu.MUTED)
+    var viewport_frame := Control.new()
+    overlay.add_child(viewport_frame)
+    viewport_frame.position = Vector2(748,115)
+    viewport_frame.size = Vector2(384,384)
+    viewport_frame.clip_contents = true
+    overview = Control.new()
+    viewport_frame.add_child(overview)
+    overview.position = viewport_frame.size/2
+    overview.draw.connect(_draw_map)
+    overlay.caption("●  You",756,524,17)
+    overlay.caption("◆  Signal cell",884,524,17,Menu.MINT)
+    overlay.caption("◎  Exit",1060,524,17,Menu.GOLD)
+    overlay.caption("QUICK CONTROLS",72,614,15,Menu.MINT)
+    controls.bind_hint(overlay.caption("",72,648,18,Menu.MUTED),
+        "WASD   Move      Shift   Sprint      Space   Jump      Q   Dash      LMB   Fire      R   Reload      V   View      Esc   Pause")
+
+func map_point(pos: Vector3) -> Vector2:
+    return Vector2(pos.x,pos.z)*8.5
+
+func _draw_map():
+    var bounds := Rect2(-191,-191,382,382)
+    overview.draw_rect(bounds,Menu.INK)
+    for i in range(-5,6):
+        overview.draw_line(Vector2(i*34,-191),Vector2(i*34,191),Color("#193441"))
+        overview.draw_line(Vector2(-191,i*34),Vector2(191,i*34),Color("#193441"))
+    overview.draw_rect(bounds,Color("#527383"),false,2)
+    for pos in CRATES:
+        overview.draw_rect(Rect2(map_point(pos)-Vector2(11.5,9),Vector2(23,18)),Color("#516877"))
+    for i in CELL_POSITIONS.size():
+        if status != "menu" and not is_instance_valid(cells[i]):
+            continue
+        var at := map_point(CELL_POSITIONS[i])
+        overview.draw_circle(at,18,Color("#183e40"))
+        overview.draw_colored_polygon([at+Vector2.UP*9,at+Vector2.RIGHT*9,at+Vector2.DOWN*9,at+Vector2.LEFT*9],Menu.MINT)
+    overview.draw_circle(map_point(EXIT_POS),14,Menu.GOLD,false,3,true)
+    overview.draw_circle(map_point(EXIT_POS),8,Menu.GOLD,false,1,true)
+    var here := map_point(player.position)
+    var forward := Vector2.UP.rotated(-player.rotation.y)
+    overview.draw_colored_polygon([here,here+forward.rotated(-.56)*55,here+forward.rotated(.56)*55],Color("#edf6fa28"))
+    overview.draw_circle(here,7,Menu.TEXT,true,-1,true)
 
 func _update_hud() -> void:
     if not is_instance_valid(stats):

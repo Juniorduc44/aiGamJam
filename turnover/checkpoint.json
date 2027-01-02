@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Add saved keyboard controls across range and extraction and preserve F8 action tracking",
-  "snapshot_sha256": "7037320f4072291da81b42689a477197b887beff1abf8d0702cca4272062501e",
-  "turnover_sha256": "2de6a51f8f00a3698b3c824e7db006169c4fdae2513c72b2cfdafead379a9ce4"
+  "reason": "Modernize game menus with keyboard navigation, drill selection and an extraction map",
+  "snapshot_sha256": "f94739ad52e08085685c1b2f0253a4f3e373799dbfe3982fb3d6498ac12da12c",
+  "turnover_sha256": "da6f2b7661e7cff172cf0ab79d1f22e623dfe02b3b999dcc79c8b240b8c29800"
 }

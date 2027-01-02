@@ -24,7 +24,9 @@ For updates, run `git pull --ff-only` and then `bash play.sh`. The launcher prin
 
 For extraction, select **Begin run**. Follow the distance and direction under your health bar. Walk into a cell to recover it and replenish health and ammo. Once you have all three, head for **EXTRACTION**.
 
-**Change keys** — Press **Esc → Keyboard controls** in either mode, or choose it on the extraction start screen. Click an action and press a key. Press an occupied key twice to swap assignments. Esc cancels a pending change. Both modes share the saved layout. **Restore defaults** resets all 18 actions.
+**Menus** — Use the mouse or navigate with Tab, arrow keys and Enter. Press Esc in the range to [choose a drill](experiments/e02-range/drill-menu.png). Selecting the active drill resumes your attempt. A different drill starts immediately. In extraction, Esc shows the [area map](experiments/e01-survival-loop/screenshots/area-map.png) with your position, remaining cells and exit.
+
+**[Change keys](experiments/e02-range/keyboard-menu.png)** — Press **Esc → Keyboard controls** in either mode, or choose it on the extraction start screen. Click an action and press a key. Press an occupied key twice to swap assignments. Esc cancels a pending change. Both modes share the saved layout. **Restore defaults** resets all 18 actions.
 
 | Action | Default controls |
 | --- | --- |

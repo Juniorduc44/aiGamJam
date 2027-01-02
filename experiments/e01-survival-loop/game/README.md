@@ -14,9 +14,13 @@ GODOT_BIN=/full/path/to/godot bash play.sh
 
 Diagnostics: `bash play.sh --diagnose`; headless extraction tests: `bash play.sh --test`; optional import: `bash play.sh --import`. On hybrid NVIDIA Linux, explicitly requesting `DEAD_SIGNAL_GPU=nvidia bash play.sh` enables PRIME offload environment variables; default leaves graphics settings alone. Scripted graphical runs passed. Human feedback is still open. You can still import project.godot in the editor and press F5.
 
+## Menus
+
+Use the mouse or Tab, arrows and Enter. Press Esc to pause. In the range, select a drill to start it immediately. Choose the active drill or Resume to keep your attempt. During extraction, check the map for your heading, remaining cells and exit. The camera button on the start and results screens shows the current perspective. Select it to switch.
+
 ## Keyboard controls
 
-Press **Esc** and click **Keyboard controls** at the top right. You can also open it before starting extraction. Click the key next to an action, then press a new key. For example, click **C** beside Crouch and press **Ctrl**. Press an occupied key a second time to swap, or Esc to cancel. **Back** returns to the menu. Esc resumes a paused game.
+Press **Esc** and select **Keyboard controls**. You can also open it before starting extraction. Click the key next to an action, then press a new key. For example, click **C** beside Crouch and press **Ctrl**. Press an occupied key a second time to swap, or Esc to cancel. **Back** returns to the menu. Esc resumes a paused game.
 
 Both modes share one local layout in Godot’s `user://keyboard.cfg`. Each change saves immediately. **Restore defaults** resets all 18 assignments. Esc, drill numbers 0–9, F8, F9 and mouse buttons stay fixed. The guide and prompts show your layout. F8 keeps the original action identifiers so the same checks work with custom keys. Written checklists use defaults. Run `bash play.sh --range-test` for isolated keyboard checks and range tests.
 

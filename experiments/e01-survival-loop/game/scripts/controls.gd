@@ -7,10 +7,11 @@ const DEFAULTS := {
     "crouch": KEY_C, "prone": KEY_Z, "interact": KEY_E, "swap_pistol": KEY_F, "drop": KEY_G,
     "toggle_gate": KEY_B, "call": KEY_N, "hit_regions": KEY_H, "reset_drill": KEY_T
 }
-const TIP := "Choose an action, then press a key.   Esc cancels.   Changes save automatically."
+const TIP := "Select a key to change it. Changes save automatically."
 var bindings := DEFAULTS.duplicate()
 var path := OS.get_environment("DEAD_SIGNAL_KEYS")
-var panel := ColorRect.new()
+const Menu = preload("res://scripts/menu.gd")
+var panel := Menu.new()
 var opener := Button.new()
 var restore := Button.new()
 var message: Label
@@ -77,7 +78,7 @@ func apply_layout():
     if movement != "W A S D":
         replacements["WASD"] = movement
     for item in get_tree().get_nodes_in_group("control_hints"):
-        item.text = hints(item.get_meta("template"))
+        update_hint(item)
 
 func hints(template: String) -> String:
     if replacements.is_empty():
@@ -94,7 +95,20 @@ func bind_hint(item, template: String):
     if not item.is_in_group("control_hints"):
         item.add_to_group("control_hints")
     item.set_meta("template",template)
-    item.text = hints(template)
+    if item is Label and (item.get_parent() is Menu or item.get_parent() is Button):
+        item.set_meta("base_size",item.get_theme_font_size("font_size"))
+    update_hint(item)
+
+func update_hint(item):
+    item.text = hints(item.get_meta("template"))
+    if item.has_meta("base_size"):
+        # Keep even long keyboard names inside the menu column.
+        var width = item.get_parent().size.x - item.position.x - (20 if item.get_parent() is Button else 72)
+        var px = item.get_meta("base_size")
+        var font = item.get_theme_font("font")
+        while px > 12 and font.get_string_size(item.text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x > width:
+            px -= 1
+        item.add_theme_font_size_override("font_size",px)
 
 func save_layout():
     apply_layout()
@@ -109,17 +123,21 @@ func save_layout():
 
 func listen(action: String):
     if listening != "":
+        Menu.skin(buttons[listening])
         buttons[listening].text = OS.get_keycode_string(bindings[listening])
     listening = action
     conflict = ""
     message.text = TIP
     if action != "":
+        Menu.skin(buttons[action],true)
         buttons[action].text = "Press key"
         message.text = "Assign " + action.capitalize() + "   /   Esc cancels"
 
 func _input(event):
     if not panel.visible or not event is InputEventKey:
         return
+    if listening == "" and event.keycode != KEY_ESCAPE:
+        return # Let Godot navigate buttons with arrows, Tab and Enter.
     get_viewport().set_input_as_handled()
     if not event.pressed or event.echo:
         return
@@ -144,54 +162,44 @@ func _input(event):
         bindings[listening] = code
         save_layout()
 
+func add_opener(menu,x,y,width):
+    menu.button("Keyboard controls",x,y,width,50,open_menu,false,opener)
+
+func open_menu():
+    listen("")
+    opener.get_parent().hide()
+    panel.show()
+    buttons.move_forward.grab_focus()
+
 func close_menu():
     listen("")
     panel.hide()
-
-func _process(_delta):
-    opener.visible = get_parent().status in ["menu","paused","won","lost"] and not panel.visible
-
-func label_at(title, x, y, font_size, color):
-    var item := Label.new()
-    panel.add_child(item)
-    item.position = Vector2(x,y)
-    item.text = title
-    item.add_theme_font_size_override("font_size",font_size)
-    item.add_theme_color_override("font_color",Color(color))
-    return item
-
-func button_at(parent, button, title, x, y, callback):
-    parent.add_child(button)
-    button.text = title
-    button.position = Vector2(x,y)
-    button.size = Vector2(194,39)
-    button.focus_mode = Control.FOCUS_NONE
-    button.add_theme_font_size_override("font_size",18)
-    button.pressed.connect(callback)
-    return button
+    opener.get_parent().show()
+    opener.grab_focus()
 
 func build_menu():
-    button_at(self,opener,"Keyboard controls",965,35,func():
-        listen("")
-        panel.show())
-    opener.hide()
     add_child(panel)
-    panel.color = Color("#0b141b")
-    panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     panel.hide()
-    label_at("KEYBOARD",142,33,32,"#93f0cf")
-    message = label_at(TIP,142,85,20,"#ffe1a9")
-    label_at("MOVEMENT  /  COMBAT",142,144,17,"#a1c1d5")
-    label_at("RANGE",689,144,17,"#a1c1d5")
-    var i := 0
-    for action in DEFAULTS:
-        var x := 142 if i < 9 else 689
-        var y := 178 + 47 * (i % 9)
-        label_at(action.capitalize(),x,y+6,20,"#ffffff")
-        buttons[action] = button_at(panel,Button.new(),"",x+250,y,listen.bind(action))
-        i += 1
-    button_at(panel,restore,"Restore defaults",142,638,func():
+    panel.heading("SETTINGS","Keyboard controls")
+    panel.button("Restore defaults",820,62,200,50,func():
         bindings = DEFAULTS.duplicate()
-        save_layout())
-    button_at(panel,Button.new(),"Back   /   Esc",939,638,close_menu)
-    label_at("LMB  Fire      RMB  Aim      0–9  Drills      F8 / F9  Logs",407,646,18,"#a1c1d5")
+        save_layout(),false,restore)
+    panel.button("Back   ·   Esc",1036,62,172,50,close_menu,true)
+    message = panel.caption(TIP,72,134,18,Menu.GOLD)
+    for col in 2:
+        var left := 72 + col * 580
+        panel.card(left,182,556,392)
+        panel.caption("MOVEMENT & COMBAT" if col == 0 else "RANGE ACTIONS",left+22,195,15,Menu.MINT)
+        for row in 9:
+            var action = DEFAULTS.keys()[col*9+row]
+            var y := 226 + 38*row
+            panel.caption(action.capitalize(),left+22,y+3,18)
+            var item = panel.button("",left+333,y,201,31,listen.bind(action))
+            item.add_theme_font_size_override("font_size",16)
+            buttons[action] = item
+            if col == 1:
+                var peer = buttons[DEFAULTS.keys()[row]]
+                peer.focus_neighbor_right = peer.get_path_to(item)
+                item.focus_neighbor_left = item.get_path_to(peer)
+    panel.caption("FIXED CONTROLS",72,616,15,Menu.MINT)
+    panel.caption("Left click   Fire       Right click   Aim       0–9   Drills       Esc   Menu       F8   Save report       F9   Open logs",72,647,18,Menu.MUTED)
