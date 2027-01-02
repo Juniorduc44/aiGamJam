@@ -1,4 +1,6 @@
 # Experiments — discover fun
+For an asset created or revised within an experiment, follow [asset refinement](../quality/asset-refinement.md).
+
 ## Inputs
 - Reference: `../project/profile.md`
 - Reference: `../_templates/experiment.md`

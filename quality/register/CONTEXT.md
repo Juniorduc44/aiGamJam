@@ -1,5 +1,5 @@
-# QA register — approved baseline 0.2.1
-Load only the category relevant to the assessment. Stable IDs are not renumbered. Sources [R001](../../research/source-001.md), [R002](../../research/sources/R002.md), and [owner refinements O001](../../research/approval-002.md), [O002](../../research/approval-003.md). Approved requirements are not proof of PASS. R IDs preserve transcript origin; O IDs identify owner-driven additions.
+# QA register — approved baseline 0.2.2
+Load only the category relevant to the assessment. Stable IDs are not renumbered. Sources [R001](../../research/source-001.md), [R002](../../research/sources/R002.md), and [owner refinements O001](../../research/approval-002.md), [O002](../../research/approval-003.md), [R008](../../research/sources/R008.md), and [R009](../../research/sources/R009.md). Approved requirements are not proof of PASS. R IDs preserve transcript origin; O IDs identify owner-driven additions.
 
 | Category | Questions |
 |---|---:|
@@ -22,6 +22,6 @@ Load only the category relevant to the assessment. Stable IDs are not renumbered
 | [U17 — Deployment / portability](u17.md) | 10 |
 | [U18 — Deployment / access and separation](u18.md) | 5 |
 | [U19 — AI / orchestration](u19.md) | 7 |
-| [U20 — Media / artifact production](u20.md) | 5 |
+| [U20 — Media / artifact production](u20.md) | 7 |
 | [U21 — Product / validated needs](u21.md) | 4 |
 | [U22 — Deployment / interface](u22.md) | 4 |
