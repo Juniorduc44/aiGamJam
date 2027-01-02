@@ -12,3 +12,9 @@ builds/
 # Local run evidence (publish only deliberately reviewed summaries)
 /.workstreams/
 /.verification/
+
+# Experimental engine and local compiler output
+.godot/
+*.csv.import
+/experiments/blood-zombie/blood/.blood/
+/experiments/blood-zombie/blood/target/

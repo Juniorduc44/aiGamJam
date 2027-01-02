@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Isolate Blood zombie experiment and document plan before implementation",
-  "snapshot_sha256": "762f7e5f69f4899ec71e5112ffcf940b2400afac31c9902bfa3ffd177723c6be",
-  "turnover_sha256": "8b93036d06a1d7162295f5749e331675ea0196e783aefc8b9a11c46568097773"
+  "reason": "Playable stationary observation lab, Blood VM evidence and actual rendered views",
+  "snapshot_sha256": "fac06a81796b0444f6ad5b974c7256ca413f0e2ab246ea30e635fa9859c0d99d",
+  "turnover_sha256": "6f025b6cb387a4a63c0ce86184916928d5125b32bf847984070d340cb9293c89"
 }

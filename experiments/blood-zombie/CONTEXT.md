@@ -37,3 +37,13 @@ Boundary — this work does not replace the game engine or main gameplay. Blood 
 
 ## Entry
 [Branch routing](../../START_HERE.md) · [Project state](../../project/current-state.md) · [Turnover](../../turnover/current.md).
+
+## BZ01 checkpoint 002 — 2027-01-02
+
+- BZ01a: Blood 0.0.30 installed in a disposable home; version, type check and lint verified.
+- BZ01b: Godot 4.8 procedural rig and range rendered; 19 collision region IDs, head motion, fixed feet and root, cycle and rejected invalid data tested. Controls implemented; human gameplay observation still pending.
+- BZ01c: four VM tests pass including all 120 reference rows. Native tests/build refused because Clang 16+ is absent. CSV is a Python-generated reference verified by Blood VM, not native executable output. Remaining native step: install Clang/lld in an isolated toolchain and run the rebuild script. Do not change the source label until byte equality is proven.
+- Visual evidence: [front](screenshots/front.png), [side](screenshots/side.png), [anatomy](screenshots/anatomy.png). 1280×720 Godot X11 OpenGL software-rendered frames, not an assessment of physical hardware performance or realism.
+- Next: owner visual inspection, native Blood validation, then BZ02 skinned character/motion. Fun/visual acceptance is **not tested by owner**.
+
+[Launch](../../play.sh) · [Rebuild](../../rebuild-blood.sh) · [Godot checks](game/tests/check.gd) · [Blood source](blood/main.blood)

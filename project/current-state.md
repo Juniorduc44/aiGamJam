@@ -1,3 +1,5 @@
 # Current state
-Status — BZ01 plan initiated on experimental, from the reusable skeleton. Main is independent.
-Next — build and test the original stationary character preview; verify Blood toolchain and versioned pose data. See [plan](../experiments/blood-zombie/CONTEXT.md). No game or compiler test passed yet.
+Status — BZ01 stationary observation range playable on experimental. Main is independent.
+Evidence — Godot 4.8 headless checks pass, three rendered screenshots, Blood 0.0.30 check/lint and four VM tests pass. Native Blood build blocked by absent Clang; reference CSV explicitly labeled.
+Next — human visual review, test native toolchain, BZ02 continuous skinned mesh and more organic motion. See [plan](../experiments/blood-zombie/CONTEXT.md).
+Run from branch root: `bash play.sh`. No main merge.

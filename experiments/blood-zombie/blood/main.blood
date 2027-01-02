@@ -1,0 +1,48 @@
+namespace zombie_pose
+
+// Integer millidegrees. One 120-frame, four-second loop at 30 Hz.
+// Bounded symmetrical wave avoids platform float differences in the interchange.
+pub fn wave(t: u64) -> i64 {
+    let p = (t % 120).to_i64()
+    if p < 30 { p * 100 }
+    else if p < 90 { (60 - p) * 100 }
+    else { (p - 120) * 100 }
+}
+
+pub fn row(t: u64) -> str {
+    let chest = wave(t)
+    let head = wave(t + 20) * 3
+    let left = wave(t + 9) * 2
+    let right = wave(t + 44) * 2
+    let elbow = wave(t + 16)
+    "$t,$chest,$head,$left,$right,$elbow\n"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("frame,chest_roll,head_yaw,left_arm,right_arm,elbow\n")?
+    for i in 0..120 {
+        std.sys.Stdio.write_out(row(i))?
+    }
+}
+
+test "phase wraps exactly" {
+    for i in 0..120 {
+        assert wave(i) == wave(i + 120)
+    }
+}
+
+test "pose angle bounded" {
+    for i in 0..120 {
+        assert wave(i) >= -3000
+        assert wave(i) <= 3000
+        assert wave(i + 20) * 3 >= -9000
+        assert wave(i + 20) * 3 <= 9000
+    }
+}
+
+test "idle known positions" {
+    assert wave(0) == 0
+    assert wave(30) == 3000
+    assert wave(60) == 0
+    assert wave(90) == -3000
+}
