@@ -1,9 +1,11 @@
-# Browser Edition · 2027-01-02 · Planning checkpoint
+# Browser Edition · 2027-01-02 · Design handoff
 
-Branch `browser-edition` was created and checked on GitHub at `skeleton` commit `ad08b88348fce9145ca38fa77d0dcf321244204bed5ea05f97c01f33c8ba80ca`. This is the previous verified remote revision.
+**Branch** · `browser-edition` from `skeleton` at `ad08b88348fce9145ca38fa77d0dcf321244204bed5ea05f97c01f33c8ba80ca`. Previous verified remote checkpoint `f6bf1eb84e92db9992025f67a4c5aa97a9f4fa33a836a4545e3c624f9bd8d854`.
 
-The branch now has a [project profile](../project/profile.md), [decision record](../project/decisions.md), [walkthrough](../project/walkthrough.md) and [environment assessment](../setup/environment.md). The original 102-file tree matched GitHub. Its staged checkpoint, workspace checks and 23 unit tests passed.
+**Resume** · Read the [current state](../project/current-state.md) and [walkthrough](../project/walkthrough.md). Start with “Imagine the best ten seconds of a run. What does the player actually do?” The owner wants discussion before implementation. No model change is required. Keep the current branch.
 
-Next technical step is a reproducible browser quality check. Next conversation starts at walkthrough question 1. Hold gameplay until the owner explains the first experiment. No renderer selected, no game build, no release and no laptop benchmark. The remote browser could not run WebGL 2 on the reference page.
+**Prepared** · [Machine and export assessment](../setup/environment.md), [timing targets](../setup/browser-target.json), [measurement procedure](../setup/browser-quality.md), [local analyzer](../_tools/browser_report.py) and [private deployment steps](../release/browser-demo.md). GitHub tracks source. The assistant will use ChatGPT Sites for future playable links. No automatic GitHub deployment was configured.
 
-Resume via [Start here](../START_HERE.md) and [current state](../project/current-state.md). Keep the QA register and existing branches unchanged.
+**Evidence** · The initial 102-file tree matched the source branch. The 23 inherited unit tests and six new [synthetic timing tests](../_tools/test_browser_report.py) passed in the development shell. CLI fixtures returned the four documented statuses. Run the [checkpoint procedure](../_tools/CONTEXT.md) after changes.
+
+**Open** · Gameplay, engine and export feasibility, browser graphics and sound, laptop measurements, human playtest and hosted verification. The cloud browser lacked WebGL 2 on the reference page. There is no demo or Site URL yet. Verify the actual browser GPU and collect fresh data before treating any proposed target as achieved.

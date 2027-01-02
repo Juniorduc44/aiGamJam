@@ -78,6 +78,19 @@
       "level": "V3",
       "evidence": "fresh clone and stale/material/partial/handoff synthetic tests; local check",
       "limitations": "semantic judgment, authorization and abrupt termination cannot be proven; Git index content must be staged"
+    },
+    {
+      "id": "browser-report",
+      "path": "_tools/browser_report.py",
+      "capability": "Summarize a local capture against the proposed Browser Edition frame timing target",
+      "source": "this branch, Python standard library only",
+      "license": "review repository terms before redistribution",
+      "requirements": "Python 3.10+ and setup/browser-target.json",
+      "cost": "local only",
+      "execution": "python3 _tools/browser_report.py .verification/run.json",
+      "level": "V3",
+      "evidence": "Python 3.12.16 on Debian 13, six synthetic test cases plus CLI exit codes 0, 1, 2 and 3. Repeat after runtime, schema or target changes.",
+      "limitations": "Reads a supplied JSON capture. Does not collect frames, attest hardware, measure input latency or grant release approval."
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "status": "proposed",
+  "width": 2560,
+  "height": 1440,
+  "target_fps": 60,
+  "average_fps_tolerance": 1,
+  "min_capture_seconds": 60,
+  "min_warmup_seconds": 15,
+  "p95_ms": 18,
+  "p99_ms": 25,
+  "max_frame_ms": 50
+}

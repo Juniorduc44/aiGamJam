@@ -1,5 +1,5 @@
 # Current state · 2027-01-02
 
-**Planning only.** The [browser profile](profile.md), [setup assessment](../setup/environment.md) and [decision log](decisions.md) are in place. No gameplay, engine selection, assets, runtime performance claims or deployment.
+**Design discussion next.** The [browser profile](profile.md), [hardware assessment](../setup/environment.md), [frame timing procedure](../setup/browser-quality.md) and [private demo delivery route](../release/browser-demo.md) are in place. No gameplay, engine selection, assets, runtime benchmark or deployment yet.
 
-Next conversation starts with [walkthrough question 1](walkthrough.md). Independent setup work can define repeatable frame measurements. Keep all target hardware results untested until a real run. See the [handoff](../turnover/current.md).
+Begin with [walkthrough question 1](walkthrough.md). Capture the owner's answer before proposing mechanics. Keep 1440p at 60 fps provisional until tested in the actual browser. See [decisions](decisions.md) and [turnover](../turnover/current.md).

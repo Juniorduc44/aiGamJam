@@ -6,7 +6,7 @@
 |---|---|
 | Branch | `browser-edition` from `skeleton`. Keep this profile and game work on this branch. |
 | Working label | Browser Edition. The game title, camera, controls, setting and rules are open. |
-| Delivery | Run in a desktop browser on Linux. A private ChatGPT Site is a possible later delivery channel. No deployment requested. |
+| Delivery | Run in a desktop browser on Linux. Deliver future demos through a [private ChatGPT Site](../release/browser-demo.md). No build exists yet. |
 | Priority | Maximize visible detail, responsiveness, motion and sound throughout play, including the busiest moment. |
 | Evaluation machine | Pop!_OS laptop with RTX 4090 Laptop GPU. See [target and environment](../setup/environment.md). |
 | Renderer | Open. Compare a browser-native JavaScript candidate with a small control before selecting an engine. |

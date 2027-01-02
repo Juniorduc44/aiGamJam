@@ -11,3 +11,5 @@
 - environment.md (create from observations, not guesses)
 ## Check
 Human reviews evidence that the chosen toolchain can build and test the required target. If not tested or infeasible, return to assessment.
+
+For Browser Edition, read the [environment assessment](environment.md) and [quality procedure](browser-quality.md).

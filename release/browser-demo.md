@@ -1,0 +1,11 @@
+# Private browser demo delivery
+
+The owner wants a playable link when a demo is ready. The assistant handles the build and ChatGPT Sites deployment. GitHub remains the source history. A push to aiGamJam alone does not deploy a Site. No running workspace server or GitHub deployment workflow is required after publication.
+
+1. **Identify the build.** Verify the source revision on `browser-edition`, the exact scope of the demo and the last known good Site version, if any. Record the build ID and unfinished checks. Check available disk before exporting and keep earlier accepted originals intact.
+2. **Package runtime files only.** Build in a separate delivery folder. Include the entry page, scripts, licensed runtime assets and notices. Exclude source masters, Git history, local machine details, raw captures, research, credentials and unrelated projects. Record artifact size and identity. Check asset URLs from a clean web root.
+3. **Verify the candidate.** Check cold launch, graphics capability and fallback, focus and control release, audio unlock, resizing and restart where applicable. Use [quality checks](../setup/browser-quality.md) for representative trials. Record unavailable checks precisely. A private measurement preview may be the first opportunity to test the target GPU. Mark it accordingly.
+4. **Deploy directly.** When delivering the requested demo, use ChatGPT Sites with owner-private access. For the first demo create one Site. Later verify the existing Site identity and audience and deploy the new version there. Keep public access and unrelated Sites unchanged. Confirm deployment status and the returned URL before claiming success.
+5. **Hand off the link.** Check the hosted result where supported, including the displayed build ID, assets and input. Distinguish deployment success from playtesting on the laptop. Return the verified URL, controls, revision and open limitations. If deployment fails, retain the prior working version and troubleshoot the failed candidate. Record the result in [turnover](../turnover/current.md).
+
+Use the [release contract](CONTEXT.md) for any broader release. Keep private demo delivery separate from public sharing. [ChatGPT Sites access and versions](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites).

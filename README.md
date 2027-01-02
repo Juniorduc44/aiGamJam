@@ -4,6 +4,8 @@
 
 An original browser game for a high-end Linux laptop. First decide what should feel great to play. Then prove the smallest version runs well in a browser. There is no game build or public URL yet.
 
+Measure a future demo with [browser quality checks](setup/browser-quality.md). Use [private demo delivery](release/browser-demo.md) to provide the playable link.
+
 ## Inherited workspace
 Start at [START_HERE.md](START_HERE.md). This engine-neutral skeleton uses ICM principles with research-derived, evidence-gated QA.
 The original upstream skill is preserved under [vendor/icm-architect](vendor/icm-architect/README.md), including its MIT notice. [Upstream provenance](vendor/UPSTREAM.md).

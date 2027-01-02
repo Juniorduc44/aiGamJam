@@ -8,3 +8,5 @@ Define release target, test clean target environment, validate packaging and cap
 Build and verification report, and release metadata.
 ## Check
 Human verifies launch, playability, target constraints, and readiness; failures return to relevant stage.
+
+For the requested browser preview, follow [private demo delivery](browser-demo.md).

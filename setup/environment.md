@@ -28,3 +28,5 @@ With repository access and a shell, run `python3 _tools/workspace_check.py` and 
 Use a clean export folder containing only the entry page and its runtime dependencies. Serve it over loopback, then test in a clean browser profile with no developer server assumptions. Verify relative URLs, first frame, input, resize, tab return, audio unlock and helpful graphics failure messages. Record cold and warm load times, bytes, errors and frame timings for each candidate. No engine has passed this comparison yet. Revisit candidates if the agreed mechanic changes the workload.
 
 Follow [setup](CONTEXT.md), [asset review](../quality/asset-refinement.md) and [release approval](../release/CONTEXT.md). Keep source, diagnostic records and private files outside any future site upload.
+
+Follow the [measurement procedure](browser-quality.md) for target runs and [private demo delivery](../release/browser-demo.md) when a build exists.
