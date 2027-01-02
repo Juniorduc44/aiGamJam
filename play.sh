@@ -20,9 +20,10 @@ case "${1:-}" in
         case "${2:-}" in
             "") exec "$engine" --path "$studio" ;;
             --frame) exec "$engine" --path "$studio" --script res://open_frame.gd ;;
+            --motion) exec "$engine" --path "$studio" --script res://motion_view.gd ;;
             --check) unset STUDIO_CAPTURE
                      exec "$engine" --headless --path "$studio" --script res://check.gd ;;
-            *) echo "Usage: bash preview-glock.sh [--frame|--check]" >&2; exit 2 ;;
+            *) echo "Usage: bash preview-glock.sh [--frame|--motion|--check]" >&2; exit 2 ;;
         esac ;;
     "") exec "$engine" --path "$project" ;;
     --test)

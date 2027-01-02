@@ -1,5 +1,7 @@
 # Start here
 
+**2027-01-02 · Parts review 02 · experimental only.** Use `bash preview-glock.sh --motion` for the separate review model. [Controls, evidence and per-piece ledger](experiments/inspection/parts02.md). Default and fitted frame views stay unchanged. Headless tests passed. Live window and visual acceptance remain open. The fitted frame sets the minimum standard. Next, review the slide finish against that standard before promotion.
+
 **Frame 19 · 2027-01-02 · experimental only.** Open the fitted display with `bash preview-glock.sh --frame` or the full assembly with `bash preview-glock.sh`. [Fit procedure, render and checks](experiments/inspection/frame19.md). The 16,400-triangle Frame retains both texture maps. Headless Godot checks passed, including focus, F8, spread and return. The other 41 pieces match the prior audit. The new renders use Blender. Live X11 and GPU appearance remain unverified here. Next is owner review in both modes. R2 remains open.
 
 **Archived Trial 01.** [Earlier 19,000-triangle study](experiments/inspection/trial-01.md) and [historical replay](experiments/inspection/frame-sop.md). Its Godot screenshots and live test results apply to that revision only.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Fitted Frame 19 to the existing viewer, checked both launch paths and documented Blender reviews. Owner review in the live viewer remains open.",
-  "snapshot_sha256": "0daf874b118a1ddb3a5670318c0c269e2d8e4497e7597f722deb4278c880579b",
-  "turnover_sha256": "66f1d777e6a1e8ae872259760b6eb35222818cc71dcbc79c617727d5129300e3"
+  "reason": "Isolate higher-detail review art and animation from the fitted baseline. Record first-pass defects, replay and pending acceptance.",
+  "snapshot_sha256": "a738700cbd7f7822a85d5334f20bd269d0e4bc3476550914d445008b427b4ddb",
+  "turnover_sha256": "909d9c25ecadd88667414299e71dfe64db4b659b2f45c3a2a9c25502f28af600"
 }

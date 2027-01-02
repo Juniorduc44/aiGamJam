@@ -36,15 +36,44 @@ func check_frame(s) -> bool:
 func _initialize():
     call_deferred("run")
 func run():
+    var base=await exercise(false)
+    var candidate=await exercise(true)
+    quit(0 if base and candidate else 1)
+
+func exercise(review:bool):
     var s=load("res://studio.tscn").instantiate()
+    if review:
+        s.model.free()
+        s.model=preload("res://candidate.gd").new()
     root.add_child(s)
     s.set_process(false)
     var out:=OS.get_environment("STUDIO_CAPTURE")
     var ok:bool=s.samples.size()==101 and s.model.pieces.size()==42
+    ok=ok and s.model.tri==(919148 if review else 700188)
     if not check_frame(s):
         push_error("Frame fit, focus or material regression")
-        quit(1)
-        return
+        s.free()
+        return false
+    var motion=preload("res://feedback.gd").new()
+    s.add_child(motion)
+    motion.set_process(false)
+    var rest=s.model.pieces[0].transform
+    for clip in ["pulse","swap"]:
+        for rate in [30,60,144]:
+            ok=motion.play(clip) and not motion.play(clip) and ok
+            for tick in range(rate*2):
+                s.redraw()
+                motion._process(1.0/rate)
+                for piece in s.model.pieces:
+                    if piece.visible and not piece.transform.is_finite(): ok=false
+                if tick==rate/10: ok=ok and not rest.is_equal_approx(s.model.pieces[0].transform)
+            ok=ok and motion.active=="" and rest.is_equal_approx(s.model.pieces[0].transform)
+    motion.play("swap")
+    s.inspect(4)
+    motion._process(.1)
+    ok=ok and motion.active=="" and not motion.play("pulse")
+    s.inspect(-1)
+    motion.free()
     for i in 101:
         ok=ok and is_equal_approx(s.samples[i],i*i*(300-2*i)/1000000.0)
     for view in ["assembled","spread","detail"]:
@@ -59,7 +88,7 @@ func run():
                 for j in s.cells.size(): ok=ok and s.model.pieces[j].visible==(j==i)
                 s.flip()
             s.inspect(0)
-        if out!="":
+        if out!="" and not review:
             for j in 3: await RenderingServer.frame_post_draw
             ok=ok and root.get_texture().get_image().save_png(out+"/"+view+".png")==OK
     s.flip()
@@ -67,4 +96,5 @@ func run():
     s._process(1.0)
     ok=ok and s.phase==0 and s.selected==-1
     print("Studio checks ",ok)
-    quit(0 if ok else 1)
+    s.free()
+    return ok

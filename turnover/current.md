@@ -1,10 +1,12 @@
-# Experimental turnover 012
+# Experimental turnover 013
+
+**2027-01-02 · Parts review 02 · experimental only.** Use `bash preview-glock.sh --motion` for the separate review model. [Controls, evidence and per-piece ledger](../experiments/inspection/parts02.md). Default and fitted frame views stay unchanged. Headless tests passed. Live window and visual acceptance remain open. The fitted frame sets the minimum standard. Next, review the slide finish against that standard before promotion. Previous public revision 7970ff8f0ede15db3d2dea2a502f298d5d6c31ae432f7b2d94212c1569db80c4.
 
 **Frame 19 · 2027-01-02 · experimental only.** Open the fitted display with `bash preview-glock.sh --frame` or the full assembly with `bash preview-glock.sh`. [Fit procedure, render and checks](../experiments/inspection/frame19.md). The 16,400-triangle Frame retains both texture maps. Headless Godot checks passed, including focus, F8, spread and return. The other 41 pieces match the prior audit. The new renders use Blender. Live X11 and GPU appearance remain unverified here. Next is owner review in both modes. R2 remains open.
 
 **Archived Trial 01.** [Earlier 19,000-triangle study](../experiments/inspection/trial-01.md) and [historical replay](../experiments/inspection/frame-sop.md). Its Godot screenshots and live test results apply to that revision only.
 
-Previous public [checkpoint](https://github.com/Juniorduc44/aiGamJam/commit/4745ad50b8afee082df9c5c7cc6142b6c5371b712ccde8dd200352218a022395). Branch scope remains experimental only. The other 41 display pieces and the archived Trial 01 camera, lighting and replay stay unchanged.
+Earlier [checkpoint](https://github.com/Juniorduc44/aiGamJam/commit/4745ad50b8afee082df9c5c7cc6142b6c5371b712ccde8dd200352218a022395). Branch scope remains experimental only. The other 41 display pieces and the archived Trial 01 camera, lighting and replay stay unchanged.
 
 Read [START_HERE](../START_HERE.md). [Plan](../experiments/blood-zombie/CONTEXT.md) · [Identity contract](../experiments/blood-zombie/character-records.md) · [state](../project/current-state.md) · [README](../README.md).
 
