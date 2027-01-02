@@ -80,6 +80,11 @@ func exercise(review:bool):
     var out:=OS.get_environment("STUDIO_CAPTURE")
     var ok:bool=s.samples.size()==101 and s.model.pieces.size()==42
     ok=ok and s.model.tri==(919148 if review else 700188)
+    var coating = s.model.pieces[0].get_child(0).material_override
+    if review:
+        ok = ok and coating is ShaderMaterial and coating.shader == preload("res://satin.gdshader")
+    else:
+        ok = ok and coating == s.model.steel
     if not check_frame(s):
         push_error("Frame fit, focus or material regression")
         s.free()

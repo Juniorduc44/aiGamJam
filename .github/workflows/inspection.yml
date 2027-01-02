@@ -6,6 +6,7 @@ on:
       - 'experiments/inspection/game/**'
       - 'experiments/inspection/art/*.glb'
       - '.github/workflows/inspection.yml'
+      - '_tools/inspection_delta.py'
 permissions:
   contents: read
 jobs:
@@ -15,7 +16,8 @@ jobs:
     steps:
       - name: Clone public experimental and verify the triggering revision
         run: |
-          git clone --branch experimental --depth 1 --single-branch "https://github.com/$GITHUB_REPOSITORY.git" .
+          git clone --branch experimental --single-branch "https://github.com/$GITHUB_REPOSITORY.git" .
+          git checkout --detach "$GITHUB_SHA"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Verify Godot 4.8 and install virtual display
         run: |
@@ -72,3 +74,7 @@ jobs:
             ${{ runner.temp }}/shots/
             ${{ runner.temp }}/review.log
           retention-days: 14
+      - name: Check declared changes against 103 archived views
+        run: |
+          set -o pipefail
+          python3 _tools/inspection_delta.py "$RUNNER_TEMP/shots" "$RUNNER_TEMP/finish" --pieces 0 | tee -a "$GITHUB_STEP_SUMMARY"

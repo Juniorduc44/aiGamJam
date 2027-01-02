@@ -108,6 +108,12 @@ func build():
     mark.modulate=Color("9fa8af")
     mark.position=Vector3(-1.36,.046,.535)
     part.add_child(mark)
+    # Only the broad faces in the optional preview use this finish.
+    var satin := ShaderMaterial.new()
+    satin.shader = preload("res://satin.gdshader")
+    for surface in part.get_children():
+        if surface is MeshInstance3D and surface.material_override == steel:
+            surface.material_override = satin
     start("Barrel",Vector3(-1.27,2.05,0))
     rod(-.32,0,0,.24,3.55,steel)
     block(1.37,0,0,1.27,.58,.65,edge,.07)

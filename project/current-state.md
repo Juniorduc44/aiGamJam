@@ -1,5 +1,11 @@
 # Current state
 
+**2 January 2027 · experimental** · [Previous revision 6cf53164](https://github.com/Juniorduc44/aiGamJam/commit/6cf53164d344a54521726c768c4ac1e6a7d2b67963d164969771cd7b75d04583) · [Iteration log and plan](../experiments/inspection/review03.md)
+
+S1 introduces an optional satin finish and an automated 103-view comparison. The original images correctly failed the no-change test. The Godot headless suite passed. Next verify actual renders under both lights before making a visual decision. Device timing and owner acceptance remain open.
+
+## Skeleton sync record
+
 **2 January 2027 · experimental · Skeleton sync** · [Prior checkpoint 9b30ef6](https://github.com/Juniorduc44/aiGamJam/commit/9b30ef62e1a4006ced779829a1932590124b28d2ba9cc8e12febc298fbf6fe4d) · [Skeleton 0d6b29c](https://github.com/Juniorduc44/aiGamJam/commit/0d6b29c51740ba18e6fcb07afb20e6e486c1c96244f36982301a3783805976af)
 
 Integrated four skeleton commits. Use the [asset workflow](../quality/asset-refinement.md) and [iteration record](../_templates/asset-iteration.md) alongside the [existing comparison procedure](../quality/visual-comparison.md). The [browser workflow](../quality/browser-games.md) applies to browser builds. Preserved project tools, game files and evidence. Workspace validation passed with 141 registered QA questions, 32 Python tests and 10 Node tests. The questions remain unevaluated by this sync.
