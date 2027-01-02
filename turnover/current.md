@@ -1,8 +1,8 @@
-# Experimental turnover 023
+# Experimental turnover 024
 
-**2 January 2027 · experimental** · [Previous revision 6cf53164](https://github.com/Juniorduc44/aiGamJam/commit/6cf53164d344a54521726c768c4ac1e6a7d2b67963d164969771cd7b75d04583) · [Iteration log and plan](../experiments/inspection/review03.md)
+**2 January 2027 · experimental** · [Previous revision 9ef8eb33](https://github.com/Juniorduc44/aiGamJam/commit/9ef8eb330e44a90a786ade6cfa10fc34aee4d958e990e3e59597ca80cb359f33) · [Iteration log and plan](../experiments/inspection/review03.md)
 
-S1 introduces an optional satin finish and an automated 103-view comparison. The original images correctly failed the no-change test. The Godot headless suite passed. Next verify actual renders under both lights before making a visual decision. Device timing and owner acceptance remain open.
+P1 caches stationary poses. Headless tests passed at all three rates and the stationary script timings fell below half of baseline. Compare the P1 Godot captures with S1 and inspect the slide before any visual decision. Physical GPU performance and independent review remain open.
 
 ## Skeleton sync record
 

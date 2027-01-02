@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Add isolated slide finish and check 103 captures for unintended changes",
-  "snapshot_sha256": "92a398411a7b54da58ea74a9147c1353575ab425369c8f159df85fe10e22d8ed",
-  "turnover_sha256": "32de7a16d5ad039ecbe396ea90379a09f3a8f22fbf8bc2d3d994c272149b942d"
+  "reason": "Cache stationary inspection layouts and measure script time without reducing detail",
+  "snapshot_sha256": "8e65d7eb56d37134b71c65f799c77b0ef3c2288503ab72744ff5c89321426521",
+  "turnover_sha256": "58d3d3f2a2a3d4a098d86a73442e77a46b9b865cf71d341db3b286f82d445e39"
 }

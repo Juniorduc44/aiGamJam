@@ -4,6 +4,9 @@ var model=Model.new()
 var camera:=Camera3D.new()
 var samples: Array[float]=[]
 var phase:=0.0
+var layout_dirty := true
+var last_layout := Vector4.ZERO
+var layout_count := 0
 var spread:=false
 var selected:=-1
 var yaw:=.46
@@ -150,9 +153,15 @@ func flip():
 
 func _process(dt):
     if selected<0: phase=move_toward(phase,1.0 if spread else 0.0,dt*1.45)
-    redraw()
+    # Selection and spread transitions call redraw directly. Continuous
+    # rotation, zoom and animation also invalidate the cached resting pose.
+    if layout_dirty or last_layout != Vector4(yaw, pitch, zoom, phase):
+        redraw()
 
 func redraw():
+    layout_dirty = false
+    layout_count += 1
+    last_layout = Vector4(yaw, pitch, zoom, phase)
     var k:=mini(99,int(phase*100))
     var f:=lerpf(samples[k],samples[k+1],phase*100-k)
     var grid:=selected<0 and phase==1.0

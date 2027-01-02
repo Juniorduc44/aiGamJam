@@ -97,12 +97,23 @@ func exercise(review:bool):
     var motion=preload("res://feedback.gd").new()
     s.add_child(motion)
     motion.set_process(false)
+    s.inspect(-1)
+    s._process(1.)
+    var count = s.layout_count
+    for tick in 20:
+        s._process(1./60.)
+    ok = ok and count == s.layout_count
+    s.yaw += .11
+    s._process(.016)
+    ok = ok and count + 1 == s.layout_count
+    s.reset_view()
+    s._process(.016)
     var rest=s.model.pieces[0].transform
     for clip in ["pulse","swap"]:
         for rate in [30,60,144]:
             ok=motion.play(clip) and not motion.play(clip) and ok
             for tick in range(rate*2):
-                s.redraw()
+                s._process(1.0/rate)
                 motion._process(1.0/rate)
                 if s.model.get_node("Grip panels").visible: ok=false
                 for piece in s.model.pieces:

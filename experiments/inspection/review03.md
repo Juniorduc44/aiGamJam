@@ -23,3 +23,16 @@ The [upper and lower views](finish.md) show a broad upper panel and a distinct h
 4. Exercise the optional motion clips and profile assembly, grid and selection. Keep gameplay integration separate from the inspection experiment.
 
 Use [asset refinement](../../quality/asset-refinement.md), [the iteration template](../../_templates/asset-iteration.md) and [comparison rules](../../quality/visual-comparison.md) for each pass.
+
+## Iteration record · P1
+
+[9ef8eb3](https://github.com/Juniorduc44/aiGamJam/commit/9ef8eb330e44a90a786ade6cfa10fc34aee4d958e990e3e59597ca80cb359f33) is the rollback point for a script-only optimization. The viewer rebuilds the layout for all 42 cards every idle tick. Avoid that work. Target at least half the original median script cost for stationary assembly, grid and isolation without altering the render, mesh, controls or animation. Verify all 103 captures against S1. Exercise moving cameras and return after both clips. Run [the profiler](game/profile_studio.gd) headless on both versions with Godot 4.8. Each mode uses one warm-up batch, then ten batches of 300 simulated ticks at 60 Hz. These timings cover the studio and motion scripts only.
+
+| Script time in microseconds per tick | Original | Cached |
+|---|---:|---:|
+| Assembly at rest | 45.46 | 0.98 |
+| Continuous orbit | 50.27 | 51.85 |
+| Grid at rest | 98.79 | 0.79 |
+| Selection at rest | 58.16 | 0.65 |
+
+Run `godot --headless --path experiments/inspection/game --script res://profile_studio.gd`. For the original, use the same profiling script in a clean checkout of S1. The stationary cases cleared the target. Continuous orbit still recalculates positions. These figures describe one CPU run. They do not measure graphics performance. The regression now checks both static and moving ticks through the production update path.
