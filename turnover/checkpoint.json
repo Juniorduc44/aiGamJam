@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Playable stationary observation lab, Blood VM evidence and actual rendered views",
-  "snapshot_sha256": "fac06a81796b0444f6ad5b974c7256ca413f0e2ab246ea30e635fa9859c0d99d",
-  "turnover_sha256": "6f025b6cb387a4a63c0ce86184916928d5125b32bf847984070d340cb9293c89"
+  "reason": "BZ01d character editor, unique identity and immutable verified local revisions",
+  "snapshot_sha256": "80572f61edb64cd4133f0b0b034c2ea756823edfb761fc788b88b39d15d7998c",
+  "turnover_sha256": "1798a281ae89e87e09ca2955017a392abf90594593cd31075561ca42e0ed6505"
 }

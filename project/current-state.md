@@ -1,5 +1,5 @@
 # Current state
-Status — BZ01 stationary observation range playable on experimental. Main is independent.
-Evidence — Godot 4.8 headless checks pass, three rendered screenshots, Blood 0.0.30 check/lint and four VM tests pass. Native Blood build blocked by absent Clang; reference CSV explicitly labeled.
-Next — human visual review, test native toolchain, BZ02 continuous skinned mesh and more organic motion. See [plan](../experiments/blood-zombie/CONTEXT.md).
-Run from branch root: `bash play.sh`. No main merge.
+Status — BZ01d character creator playable on experimental, building on the owner-approved stationary BZ01 preview. Main is independent.
+Evidence — Godot 4.8 rig and character tests pass; separate-process restoration of exact record; independently cross-checked SHA-256; four real editor screenshots. 14 base swatches plus custom RGB, complexion, facial/body proportions, hair/eyes/clothing, immutable local saved revisions and stable region IDs. Existing Blood 0.0.30 check/lint and four VM tests passed; native build blocked by absent Clang. Idle data remains explicitly reference labeled.
+Next — owner tests visual and saved builds on their PC; then native Blood validation and BZ02 continuous skinned mesh/more organic motion. See [plan](../experiments/blood-zombie/CONTEXT.md) and [record contract](../experiments/blood-zombie/character-records.md).
+Run from experimental root: `bash play.sh`. No main merge.

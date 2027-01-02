@@ -47,3 +47,13 @@ Boundary — this work does not replace the game engine or main gameplay. Blood 
 - Next: owner visual inspection, native Blood validation, then BZ02 skinned character/motion. Fun/visual acceptance is **not tested by owner**.
 
 [Launch](../../play.sh) · [Rebuild](../../rebuild-blood.sh) · [Godot checks](game/tests/check.gd) · [Blood source](blood/main.blood)
+
+## BZ01d checkpoint 003 — 2027-01-02 — character creation and identity
+
+Owner reported liking BZ01 and requested character customization and saved unique builds. Added an independent appearance editor on top of the existing 19-region rig before moving to BZ02.
+
+- Scope: live skin tone and continuous custom color, relative pallor plus three undertones, four hair styles, custom hair/eye and clothing colors, height, body and facial widths/eye spacing, camera views, preserved observation mode.
+- Identity: [versioned record/persistence contract](character-records.md). Stable per-character SHA-256, canonical appearance hash, immutable revision hash, and 19 derived anatomical IDs. New and Duplicate mint independent identities; load restores precisely the saved appearance and ID.
+- Automated acceptance: dimensions and collision region size follow approved inputs; every appearance field changes its hash; key order unchanged; exact save and read-back, old revisions retained, corrupt input refused; region IDs stable across edits and distinct on duplication; separate Godot process restores saved build. Test runner uses disposable profile.
+- Visual acceptance: [deep ash](screenshots/character_ash.png), [pallid](screenshots/character_pallid.png), [shape and gear](screenshots/character_shape.png), [saved library](screenshots/character_library.png) from actual X11 frames. New editor human evaluation pending.
+- Blood status unchanged: VM-verified reference idle, native compiler unavailable. Existing original procedural rig remains stylized; true continuous skinned mesh and native Blood validation remain next phases. No merging into main.

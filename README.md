@@ -1,20 +1,34 @@
 # Experimental — Blood zombie lab
 
-An isolated Godot 4.8 observation range for developing our own zombie. This branch starts from the reusable ICM skeleton and contains no main-game extraction or firing-range content. Do not merge it into main.
+An isolated Godot 4.8 observation range for developing our own characters and zombies. The branch starts from the reusable ICM skeleton and contains no main-game extraction or firing-range content. Do not merge it into main.
 
-[Start here](START_HERE.md) · [Experiment plan](experiments/blood-zombie/CONTEXT.md) · [Turnover](turnover/current.md)
+[Start here](START_HERE.md) · [Experiment plan](experiments/blood-zombie/CONTEXT.md) · [Identity contract](experiments/blood-zombie/character-records.md) · [Turnover](turnover/current.md)
 
-## BZ01 — Stationary anatomical study
+## BZ01d — Character creation lab
 
-![Front view of the original stationary infected in the observation room](experiments/blood-zombie/screenshots/front.png)
+![Deep brown base skin tone with adjustable cool-ash pallor, short textured hair and live anatomical rig](experiments/blood-zombie/screenshots/character_ash.png)
 
-The current prototype is an original segmented rig with 19 individually addressable anatomical regions. The planted feet remain in place while its chest, head, shoulders and elbows cycle through a four-second idle pose. It has collision regions, not a damage model yet.
+Choose from 14 base skin-tone swatches spanning deep brown through pale, or use the full custom RGB color picker. Set living, pallid or infected complexion independently of base color. Adjustable pallor and neutral, cool ash or olive undertones preserve distinct skin tones.
 
-![Side view of the zombie demonstrating arm posture](experiments/blood-zombie/screenshots/side.png)
+![Light pallid complexion with bald hairstyle, custom eye and clothing color in close-up](experiments/blood-zombie/screenshots/character_pallid.png)
 
-![Anatomy overlay in the observation range](experiments/blood-zombie/screenshots/anatomy.png)
+Inspect head and face proportions, body width and height, select four hair styles, choose hair and eye colors and customize shirt, pants and boots. The rig retains 19 anatomical regions and its four-second stationary idle.
 
-Screenshots captured from the running Godot project via a software-rendered X11 display. They represent the actual prototype rather than concept art.
+![Shape and gear tab showing height, body width, facial proportions and clothing colors](experiments/blood-zombie/screenshots/character_shape.png)
+
+### Save a unique character
+
+Name a character and choose **Save build**. **Saved builds** lists verified local revisions; select one to restore its exact appearance and identity. **Duplicate** makes a new identity with the same appearance. **New** starts from the default appearance. Save and load are available even if native Blood is not installed.
+
+![Verified saved-build library with identities, build hashes and copy controls](experiments/blood-zombie/screenshots/character_library.png)
+
+- Character ID: SHA-256 of a random identity nonce; stable across changes.
+- Build hash: SHA-256 of canonical normalized appearance data; identical builds match.
+- Revision hash: SHA-256 of the complete record; different edits generate new revisions.
+- Anatomical regions: stable derived identifiers for each character, ready for future telemetry.
+- The library stores immutable JSON revisions in Godot's local application data directory. Use Folder to see them and copy the full hashes from the library. No network/account service or authentication is claimed.
+
+The screenshots are actual 1280×720 Godot frames rendered on a software X11 display. Current geometry is a procedural segmented rig; realistic continuous skin/mesh, detailed surface textures and gameplay/damage integration are not implemented yet. The prior [BZ01 front](experiments/blood-zombie/screenshots/front.png), [side](experiments/blood-zombie/screenshots/side.png) and [anatomy](experiments/blood-zombie/screenshots/anatomy.png) frames are historical.
 
 ## Run
 
@@ -28,16 +42,17 @@ Godot 4.8 is required. The launcher discovers the existing portable installation
 
 | Control | Function |
 |---|---|
+| Appearance / Shape & gear / Saved builds | Character editor tabs |
+| Observation mode | Hide the editor, inspect existing rig |
+| Front / Side / Back / Face close-up | Camera views |
 | A / D | Orbit the character |
 | Mouse wheel | Zoom |
 | Space | Pause idle |
 | H | Toggle anatomical labels |
 | R | Reset camera and animation |
-| Esc | Quit |
+| Esc | Quit (prompts about unsaved changes) |
 
-## Blood experiment
-
-Blood 0.0.30 is pinned. Its pose generator type-checks and passes four VM tests, including exact comparison of every reference CSV row. Native executable generation requires Clang 16+ and remains blocked in the test environment. The playback uses the independently generated, VM-verified reference fixture and labels it accordingly. No runtime Blood integration or state proof is claimed.
+## Verification
 
 ```bash
 bash play.sh --test
@@ -46,8 +61,10 @@ bash rebuild-blood.sh --vm
 bash rebuild-blood.sh
 ```
 
-The native rebuild first checks the fixture, tests and compiles the Blood program, then compares its output byte-for-byte against the reference. Only a successful comparison changes the preview's source label to native verified.
+The launcher runs anatomy, pose, appearance, all hash fields, duplicate identity, per-region IDs, save/load, tamper rejection and separate-process persistence checks using an isolated temporary profile. Independent Python SHA-256 cross-check also passed on a generated fixture. The X11 capture run saved two characters and restored a verified record via the library.
+
+Blood 0.0.30 is pinned. The existing idle pose generator type-checks and passed four VM tests, including comparison of every reference CSV row. Native generation requires Clang 16+ and remains unverified/blocked in this environment. Playback uses the VM-verified reference fixture and labels it accordingly. Editor and identity hashing use Godot; no runtime Blood integration or state proof is claimed.
 
 ## Next iteration
 
-Human observation and feedback, native Blood toolchain verification, a continuous skinned mesh and more organic idle behavior. The later plan includes Blood state invariants and comparison with GDScript. No integration into main is authorized.
+Owner visual evaluation of the editor and local save/load, native Blood toolchain verification, a continuous skinned mesh and more organic movement. Later phases explore Blood state invariants and comparison with GDScript. No integration into main is authorized.

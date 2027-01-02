@@ -8,7 +8,6 @@ var arms := {}
 var elbows := {}
 var root_rig: Node3D
 var cam: Camera3D
-var status: Label
 var data: Array[PackedInt32Array] = []
 var source := "POSE TABLE INVALID"
 var seconds := 0.0
@@ -17,13 +16,25 @@ var zoom := 3.25
 var freeze := false
 var overlay := false
 var markers := []
-var bones := {}
 var skin := Color("#929b79")
 var cloth := Color("#394c4b")
 var denim := Color("#4b4a53")
 var sole := Color("#222a2b")
 var dark := Color("#4a5444")
 var rust := Color("#986c4b")
+const Record = preload("res://character_record.gd")
+const Editor = preload("res://character_editor.gd")
+var character_editor: Control
+var appearance: Dictionary = Record.defaults()
+var model_materials: Array[Dictionary] = []
+var building_character := false
+var hair_nodes := {}
+var hips := {}
+var region_baselines := {}
+var face_parts := {}
+var editor_visible := true
+var focus_head := false
+
 
 func pivot(parent: Node3D, at: Vector3) -> Node3D:
     var n := Node3D.new()
@@ -49,6 +60,23 @@ func mesh(parent: Node3D, shape: Mesh, at: Vector3, size: Vector3, color: Color,
     parent.add_child(m)
     m.position = at
     m.scale = size
+    if building_character:
+        # The original material shades are mapped to configurable color roles.
+        var palette := [
+            [skin,"skin",0.0],[skin.darkened(.08),"skin",-.08],
+            [skin.darkened(.12),"skin",-.12],[skin.darkened(.16),"skin",-.16],
+            [skin.darkened(.1),"skin",-.1],[skin.darkened(.06),"skin",-.06],
+            [cloth,"shirt",0.0],[cloth.lightened(.09),"shirt",.09],
+            [denim,"pants",0.0],[denim.darkened(.12),"pants",-.12],
+            [sole,"boots",0.0],[Color("#555952"),"boots",.21],
+            [Color("#4b5046"),"hair",0.0]
+        ]
+        for entry in palette:
+            if entry[1]=="boots" and not str(parent.name).ends_with("_foot"):
+                continue
+            if color==entry[0]:
+                tint_role(m,entry[1],entry[2])
+                break
     return m
 
 func ball(parent: Node3D, at: Vector3, size: Vector3, tint: Color) -> MeshInstance3D:
@@ -81,6 +109,7 @@ func register_region(key: String, parent: Node3D, pos: Vector3, size: Vector3, t
     area.collision_layer = 2
     area.collision_mask = 0
     var col := CollisionShape3D.new()
+    col.name="CollisionShape3D"
     var shape := BoxShape3D.new()
     shape.size = size
     col.shape = shape
@@ -102,7 +131,16 @@ func register_region(key: String, parent: Node3D, pos: Vector3, size: Vector3, t
     markers.append(marker)
     return n
 
+func tint_role(m: MeshInstance3D, role: String, shade: float=0.0):
+    for entry in model_materials:
+        if entry.mesh==m:
+            entry.role=role
+            entry.shade=shade
+            return
+    model_materials.append({"mesh":m,"role":role,"shade":shade})
+
 func build_zombie():
+    building_character=true
     root_rig = pivot(self,Vector3.ZERO)
     root_rig.name = "Infected_01"
     var pelvis := register_region("pelvis",root_rig,Vector3(0,.91,0),Vector3(.365,.22,.275),denim)
@@ -121,23 +159,41 @@ func build_zombie():
     var neck := register_region("neck",torso,Vector3(0,.548,0),Vector3(.133,.15,.133),skin,false)
     head = pivot(neck,Vector3(0,.165,.014))
     var skull := register_region("head",head,Vector3(0,0,0),Vector3(.245,.285,.226),skin)
-    ball(skull,Vector3(0,-.086,.025),Vector3(.18,.12,.19),skin.darkened(.08))
-    ball(skull,Vector3(0,.127,-.024),Vector3(.23,.065,.185),Color("#4b5046"))
-    ball(skull,Vector3(.106,.072,-.014),Vector3(.05,.128,.13),dark)
+    face_parts.jaw=ball(skull,Vector3(0,-.086,.025),Vector3(.18,.12,.19),skin.darkened(.08))
+    var patchy := pivot(skull,Vector3.ZERO)
+    hair_nodes.patchy=patchy
+    ball(patchy,Vector3(0,.127,-.024),Vector3(.23,.065,.185),Color("#4b5046"))
+    tint_role(ball(patchy,Vector3(.106,.072,-.014),Vector3(.05,.128,.13),dark),"hair",-.1)
+    var buzz := pivot(skull,Vector3.ZERO)
+    hair_nodes.buzz=buzz
+    tint_role(ball(buzz,Vector3(0,.098,-.025),Vector3(.239,.12,.207),dark),"hair",0.0)
+    var short := pivot(skull,Vector3.ZERO)
+    hair_nodes.short=short
+    tint_role(ball(short,Vector3(0,.105,-.027),Vector3(.244,.135,.215),dark),"hair",0.0)
+    for ix in range(-2,3):
+        for iz in range(-1,2):
+            var top: float = .145-.006*abs(ix)-.006*abs(iz)
+            tint_role(ball(short,Vector3(ix*.042,top,iz*.049-.025),Vector3(.065,.063,.066),dark),"hair",.025*float((ix+iz+5)%3))
+
     ball(skull,Vector3(-.12,-.005,-.01),Vector3(.038,.075,.046),skin.darkened(.12))
     ball(skull,Vector3(.12,-.008,-.006),Vector3(.034,.074,.05),skin.darkened(.12))
+    face_parts.eyes=[]
     for s in [-1,1]:
-        ball(skull,Vector3(s*.051,.028,.095),Vector3(.077,.052,.04),dark.darkened(.32))
-        ball(skull,Vector3(s*.051,.031,.121),Vector3(.034,.025,.015),Color("#dacda0"))
-        ball(skull,Vector3(s*.051,.031,.13),Vector3(.011,.012,.006),Color("#363b32"))
-        ball(skull,Vector3(s*.052,.061,.096),Vector3(.089,.029,.052),skin.darkened(.16)).rotation.z=s*.2
-    ball(skull,Vector3(0,-.015,.124),Vector3(.043,.078,.057),skin.darkened(.1))
+        var eye := pivot(skull,Vector3(s*.051,0,0))
+        face_parts.eyes.append(eye)
+        tint_role(ball(eye,Vector3(0,.028,.095),Vector3(.077,.052,.04),dark.darkened(.32)),"skin",-.52)
+        ball(eye,Vector3(0,.031,.121),Vector3(.034,.025,.015),Color("#dacda0"))
+        tint_role(ball(eye,Vector3(0,.031,.131),Vector3(.018,.019,.008),Color("#796e47")),"eyes")
+        ball(eye,Vector3(0,.031,.136),Vector3(.009,.010,.004),Color("#222627"))
+        ball(eye,Vector3(0,.061,.096),Vector3(.089,.029,.052),skin.darkened(.16)).rotation.z=s*.2
+    face_parts.nose=ball(skull,Vector3(0,-.015,.124),Vector3(.043,.078,.057),skin.darkened(.1))
     ball(skull,Vector3(.004,-.072,.101),Vector3(.102,.036,.037),Color("#44453a"))
     for i in 5:
         box(skull,Vector3(-.029+.015*i,-.063,.123),Vector3(.012,.015,.01),Color("#b9b199"))
     for label in ["left","right"]:
         var s := 1 if label=="left" else -1
         var hip := pivot(root_rig,Vector3(s*.103,.83,0))
+        hips[label]=hip
         register_region(label+"_thigh",hip,Vector3(0,-.16,0),Vector3(.178,.374,.23),denim,false)
         var shin := register_region(label+"_shin",hip,Vector3(0,-.556,0),Vector3(.145,.414,.178),denim.darkened(.12),false)
         box(shin,Vector3(.004,-.135,.085),Vector3(.105,.055,.014),skin.darkened(.08)).rotation.z=s*.25
@@ -159,6 +215,63 @@ func build_zombie():
         for i in 4:
             ball(hand,Vector3(-.031+i*.021,-.073,.007),Vector3(.019,.075,.026),skin.darkened(.1))
         ball(hand,Vector3(-s*.056,-.005,.023),Vector3(.03,.069,.03),skin.darkened(.06))
+
+    building_character=false
+    for key in regions:
+        var node: Node3D=regions[key]
+        var baseline := {"shape":node.get_node("HitRegion/CollisionShape3D").shape.size,"visuals":[]}
+        for child in node.get_children():
+            if child is MeshInstance3D or child is Label3D or (key=="head" and child is Node3D and not child is Area3D):
+                baseline.visuals.append({"node":child,"position":child.position,"scale":child.scale})
+        region_baselines[key]=baseline
+
+func shape_region(key: String, factor: Vector3):
+    var base: Dictionary=region_baselines[key]
+    for entry in base.visuals:
+        entry.node.position=entry.position*factor
+        entry.node.scale=entry.scale*factor
+    var shape: BoxShape3D=regions[key].get_node("HitRegion/CollisionShape3D").shape
+    shape.size=base.shape*factor
+
+func apply_appearance(raw: Variant) -> bool:
+    var normalized:=Record.normalize(raw)
+    if normalized.is_empty(): return false
+    appearance=normalized
+    var colors: Dictionary={"skin":Record.finished_skin(appearance)}
+    for key in Record.COLOR_FIELDS:
+        if key!="skin": colors[key]=Color.html(appearance[key])
+    for entry in model_materials:
+        var c: Color=colors[entry.role]
+        var shade: float=entry.shade
+        entry.mesh.material_override.albedo_color=c.lightened(shade) if shade>=0 else c.darkened(-shade)
+    for key in hair_nodes:
+        hair_nodes[key].visible=appearance.hair_style==key
+    root_rig.scale=Vector3.ONE*float(appearance.height)/100.0
+    var width:=float(appearance.build)/100.0
+    var factor:=Vector3(width,1.0,lerpf(1.0,width,.7))
+    for name in regions:
+        if name!="head" and name!="neck":
+            shape_region(name,factor)
+    for side in ["left","right"]:
+        var sign_x:=1.0 if side=="left" else -1.0
+        arms[side].position.x=sign_x*.244*width
+        hips[side].position.x=sign_x*.103*width
+        regions[side+"_foot"].position.x=sign_x*.105*width
+    var head_width:=float(appearance.head_width)/100.0
+    shape_region("head",Vector3(head_width,1.0,1.0))
+    face_parts.jaw.scale.x*=float(appearance.jaw_width)/100.0
+    face_parts.nose.scale.x*=float(appearance.nose_width)/100.0
+    for eye in face_parts.eyes:
+        eye.position.x*=float(appearance.eye_spacing)/100.0
+    return true
+
+func set_character_identity(id: String):
+    if not Record.is_hex(id,64): return
+    root_rig.set_meta("character_id",id)
+    for key in regions:
+        var area: Area3D=regions[key].get_node("HitRegion")
+        area.set_meta("character_id",id)
+        area.set_meta("region_id",Record.region_id(id,key))
 
 func label_world(msg: String, pos: Vector3, size: float, color: Color):
     var n := Label3D.new()
@@ -186,8 +299,8 @@ func build_room():
     env.background_mode = Environment.BG_COLOR
     env.background_color = Color("#172021")
     env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-    env.ambient_light_color = Color("#b8c3bd")
-    env.ambient_light_energy = .56
+    env.ambient_light_color = Color("#c4cac7")
+    env.ambient_light_energy = .45
     world.environment = env
     box(self,Vector3(0,-.13,0),Vector3(22,.25,24),Color("#444d4c"))
     for i in range(-6,7):
@@ -217,9 +330,9 @@ func build_room():
     box(self,Vector3(3,1.05,-4.5),Vector3(.9,1.8,.65),Color("#293b3a"))
     for i in 5:
         box(self,Vector3(3,.57+.15*i,-4.15),Vector3(.15,.045,.02),Color("#9ba57e"),true)
-    lamp(Vector3(-2.3,3.1,2.5),Color("#ffe1ae"),3.0)
-    lamp(Vector3(2.5,2.6,1.3),Color("#b4d9ed"),1.7)
-    lamp(Vector3(0,2.8,-2.0),Color("#e6b483"),2.6)
+    lamp(Vector3(-2.3,3.1,2.5),Color("#fff1dc"),1.0)
+    lamp(Vector3(2.5,2.6,1.3),Color("#e3f0f6"),.6)
+    lamp(Vector3(0,2.8,-2.0),Color("#f2d9c0"),.85)
 
 func read_pose(path: String = "res://idle.csv") -> bool:
     data.clear()
@@ -270,36 +383,41 @@ func animate_at(t: float):
     elbows.right.rotation.x=-.38-values[4]
 
 func camera_update():
-    cam.position=Vector3(sin(yaw)*zoom,1.28+zoom*.12,cos(yaw)*zoom)
-    cam.look_at(Vector3(0,1.04,0),Vector3.UP)
-
-func label_ui(parent: Node, pos: Vector2, msg: String, size: int, color: Color) -> Label:
-    var l := Label.new()
-    parent.add_child(l)
-    l.position=pos
-    l.text=msg
-    l.add_theme_font_size_override("font_size",size)
-    l.add_theme_color_override("font_color",color)
-    return l
+    var height:=float(appearance.height)/100.0
+    var target:=Vector3(0,1.04*height if not focus_head else 1.71*height,0)
+    var distance:=zoom*height
+    if focus_head: distance*=.46
+    cam.position=target+Vector3(sin(yaw)*distance,.30*distance if not focus_head else .08*distance,cos(yaw)*distance)
+    cam.look_at(target,Vector3.UP)
+    # Shift the character to the center of the unobstructed viewport.
+    cam.h_offset=distance*.26 if editor_visible else 0.0
 
 func build_ui():
     var layer := CanvasLayer.new()
     add_child(layer)
-    for row in [Vector2(0,0),Vector2(0,645)]:
-        var panel := ColorRect.new()
-        layer.add_child(panel)
-        panel.position=row
-        panel.size=Vector2(1280,75)
-        panel.color=Color("#101a1bea")
-        panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
-    label_ui(layer,Vector2(26,8),"BZ01   /   INFECTED STUDY",24,Color("#f5c77e"))
-    status=label_ui(layer,Vector2(26,40),"",17,Color("#b7d2cd"))
-    label_ui(layer,Vector2(26,658),"A / D orbit     Wheel zoom     Space pause     H anatomy     R reset     Esc quit",19,Color("#f0dfc7"))
-    label_ui(layer,Vector2(970,12),"19 REGIONS  /  IDLE",18,Color("#d3e1dc"))
+    character_editor=Editor.new()
+    layer.add_child(character_editor)
+    character_editor.setup(self)
+
+func set_editor_visible(value: bool):
+    editor_visible=value
+    character_editor.set_editor_mode(value)
+    camera_update()
+
+func set_anatomy(value: bool):
+    overlay=value
+    for m in markers:
+        m.visible=overlay
+    character_editor.refresh_view_controls()
+
+func text_input_active() -> bool:
+    var focused:=get_viewport().gui_get_focus_owner()
+    return focused is LineEdit or focused is TextEdit
 
 func _ready():
     build_room()
     build_zombie()
+    apply_appearance(appearance)
     cam=Camera3D.new()
     add_child(cam)
     cam.fov=48
@@ -313,31 +431,31 @@ func _ready():
     animate_at(0)
 
 func _process(dt):
-    if Input.is_physical_key_pressed(KEY_A):
+    if not text_input_active() and Input.is_physical_key_pressed(KEY_A):
         yaw-=dt*1.4
-    if Input.is_physical_key_pressed(KEY_D):
+    if not text_input_active() and Input.is_physical_key_pressed(KEY_D):
         yaw+=dt*1.4
     if not freeze:
         seconds+=dt
     animate_at(seconds)
     camera_update()
-    status.text=source+"   |   "+("PAUSED" if freeze else "OBSERVING")
+    character_editor.refresh_view_controls()
 
 func _unhandled_input(event):
     if event is InputEventMouseButton and event.pressed:
+        if event.button_index==MOUSE_BUTTON_LEFT and text_input_active():
+            get_viewport().gui_get_focus_owner().release_focus()
         if event.button_index==MOUSE_BUTTON_WHEEL_UP:
             zoom=maxf(1.55,zoom-.25)
         elif event.button_index==MOUSE_BUTTON_WHEEL_DOWN:
             zoom=minf(5.3,zoom+.25)
-    if event is InputEventKey and event.pressed and not event.echo:
+    if event is InputEventKey and event.pressed and not event.echo and not text_input_active():
         match event.keycode:
             KEY_SPACE: freeze=not freeze
-            KEY_H:
-                overlay=not overlay
-                for m in markers:
-                    m.visible=overlay
+            KEY_H: set_anatomy(not overlay)
             KEY_R:
                 yaw=.33
                 zoom=3.25
                 seconds=0
-            KEY_ESCAPE: get_tree().quit()
+                focus_head=false
+            KEY_ESCAPE: character_editor.request_quit()

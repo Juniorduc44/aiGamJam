@@ -15,6 +15,13 @@ fi
 project="$PWD/experiments/blood-zombie/game"
 case "${1:-}" in
     "") exec "$engine" --path "$project" ;;
-    --test) exec "$engine" --headless --path "$project" --script res://tests/check.gd ;;
+    --test)
+        profile="$(mktemp -d)"
+        trap 'rm -rf -- "$profile"' EXIT
+        export BZ_TEST_PROFILE=1 XDG_DATA_HOME="$profile/data" XDG_CONFIG_HOME="$profile/config" XDG_CACHE_HOME="$profile/cache"
+        "$engine" --headless --path "$project" --script res://tests/check.gd
+        "$engine" --headless --path "$project" --script res://tests/character_check.gd
+        "$engine" --headless --path "$project" --script res://tests/persistence_check.gd -- write
+        "$engine" --headless --path "$project" --script res://tests/persistence_check.gd -- read ;;
     *) echo "Usage: bash play.sh [--test]" >&2; exit 2 ;;
 esac
