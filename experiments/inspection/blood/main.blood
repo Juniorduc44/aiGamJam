@@ -1,0 +1,20 @@
+namespace spread
+
+// Cubic interpolation, in millionths. Time samples 0 through 100.
+pub fn ease(t: u64) -> u64 {
+    t * t * (300 - 2 * t)
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    for i in 0..101 {
+        let n = ease(i)
+        std.sys.Stdio.write_out("$n\n")?
+    }
+}
+
+test "reversible monotonic display motion" {
+    for t in 0..100 {
+        assert ease(t) < ease(t + 1)
+        assert ease(t) + ease(100 - t) == 1000000
+    }
+}

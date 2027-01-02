@@ -1,8 +1,15 @@
-# Experimental — Blood zombie lab
+# Experimental — Character lab and parts studio
 
 An isolated Godot 4.8 observation range for developing our own characters and zombies. The branch starts from the reusable ICM skeleton and contains no main-game extraction or firing-range content. Do not merge it into main.
 
 [Start here](START_HERE.md) · [Experiment plan](experiments/blood-zombie/CONTEXT.md) · [Identity contract](experiments/blood-zombie/character-records.md) · [Turnover](turnover/current.md)
+
+## G01 — Glock parts studio
+
+Run `bash preview-glock.sh` to inspect the new procedural display model. Click **Disperse all**, select any of the 42 cells, then drag and zoom to inspect it. **All pieces** and **Reassemble** restore the full model. Press **F8** for a local snapshot. The [studio notes](experiments/inspection/CONTEXT.md) cover the Blood animation tests, model scope and controls.
+
+![Glock visual study](experiments/inspection/views/assembled.png)
+![42 individual pieces](experiments/inspection/views/spread.png)
 
 ## BZ01d — Character creation lab
 

@@ -1,4 +1,7 @@
 # Experiments — discover fun
+
+G01 · 2027-01-02 · experimental only. [Parts studio](../experiments/inspection/CONTEXT.md) runs with `bash preview-glock.sh`. Character lab remains the default. Godot checks, studio F8 capture, X11 renders and Blood VM curve checks passed. Original GLB unavailable, simplified display internals, native Blood and hardware performance unverified. Next step is owner visual review.
+
 ## Inputs
 - Reference: `../project/profile.md`
 - Reference: `../_templates/experiment.md`

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "BZ01d character editor, unique identity and immutable verified local revisions",
-  "snapshot_sha256": "80572f61edb64cd4133f0b0b034c2ea756823edfb761fc788b88b39d15d7998c",
-  "turnover_sha256": "1798a281ae89e87e09ca2955017a392abf90594593cd31075561ca42e0ed6505"
+  "reason": "G01 procedural parts studio, Blood motion checks and rendered evidence",
+  "snapshot_sha256": "d0d65b5ec7401df0639b8bbd5291eb62303241a491debc6181140ce6542353fd",
+  "turnover_sha256": "98ca8b396a25498dc03cc801825582b18016a55ce80a8080c48a18359df123fd"
 }

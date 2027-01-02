@@ -1,0 +1,5 @@
+Package {
+    name: "spread"
+    version: "0.1.0"
+    entry: "spread.main"
+}
