@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "kind": "material",
-  "reason": "Frame-only visual trial and byte-identical clean replay verified. SOP follows.",
-  "snapshot_sha256": "ef343dec2fc0054fe37949bb96e7e3d6b6da47eff6700f7146c1955a6459f2e2",
-  "turnover_sha256": "2cecae08ac2de69f11693ba0c848533472b933b601817f174c2630cf2f8b1029"
+  "kind": "handoff",
+  "reason": "Trial 01 finished with owner review pending. Clean-clone replay command verified GLB, eight PNGs and live test procedures.",
+  "snapshot_sha256": "10bcb02d10b32c6706971aafb38480fac8e84ef8799a9082f0e538ef5ee8ec85",
+  "turnover_sha256": "c3be9c71e111135f62654f3cc95f100620b6a6c6684e1112655a3abaa6a3ddc1"
 }

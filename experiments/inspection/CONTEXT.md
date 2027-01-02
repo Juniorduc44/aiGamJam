@@ -8,7 +8,7 @@ Run `bash preview-glock.sh`, then choose **Frame** from the menu. In the assembl
 
 ![Original on left, revised frame on right. Same camera and light.](views/astra01/comparison.jpg)
 
-[Full views, overlays and test results](trial-01.md) · [Original assignment](astra-frame.md)
+[Rebuild SOP](frame-sop.md) · [Full views, overlays and test results](trial-01.md) · [Original assignment](astra-frame.md)
 
 ### G01.3 — Historical visual progress plan
 

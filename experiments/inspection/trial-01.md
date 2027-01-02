@@ -46,3 +46,7 @@ Top row shows the side, bottom row the angle. Each row uses an identical crop fo
 | Limits | Separate grip panels cover the sculpt when assembled. No edits to those pieces. Software OpenGL, no physical GPU or audio evaluation. X11 lacked VSync and the interactive preview fell back to dummy audio. |
 
 2027-01-02 07:35:27 UTC ended the build and viewer tests, 6 min 42 s elapsed before packaging and publication. Timed captures for local control / first / corrected / replay control / replay candidate took 22.3 / 15.1 / 14.7 / 22.2 / 14.9 seconds. The successful live interaction probe took 73.8 seconds. These jobs overlapped other work. Exclusive active time, credits and token deltas are unavailable. Two art passes. No matched lower-effort run. The cost advantage remains unknown.
+
+### Reproduction follow-up
+
+The [SOP](frame-sop.md) and [one-command replay](art/replay.sh) reproduce the selected art revision. During automation a stale X display prevented launch. An inherited STUDIO_CAPTURE variable also caused a headless test to wait for drawing. The replay now clears unrelated capture settings and bounds test duration. A fresh authenticated display and corrected runner passed in 44.4 seconds including display startup. The regenerated comparison JPEG also matched byte for byte. Verification of the packaged replay completed at 07:40:04 UTC.

@@ -10,7 +10,7 @@ Run `bash preview-glock.sh`, then choose **Frame** from the menu. In the assembl
 
 ![Original on left, revised frame on right. Same camera and light.](experiments/inspection/views/astra01/comparison.jpg)
 
-[Full views, overlays and test results](experiments/inspection/trial-01.md) · [Original assignment](experiments/inspection/astra-frame.md)
+[Rebuild SOP](experiments/inspection/frame-sop.md) · [Full views, overlays and test results](experiments/inspection/trial-01.md) · [Original assignment](experiments/inspection/astra-frame.md)
 
 ## BZ02 · Infected worker
 

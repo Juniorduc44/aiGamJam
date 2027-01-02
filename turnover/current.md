@@ -1,8 +1,8 @@
-# Experimental turnover 010
+# Experimental turnover 011
 
-**Trial 01 · 2027-01-02 · experimental only.** [Frame results](../experiments/inspection/trial-01.md) include the corrected 19,000-triangle display sculpt, two-view comparison and clean replay. Godot checks, live selection, F8 and reassembly passed. Remaining handoff task is the detailed reproduction SOP. R2 awaits owner review. Leave all other pieces, main and skeleton unchanged.
+**Trial 01 · 2027-01-02 · experimental only.** [Frame results](../experiments/inspection/trial-01.md) and [rebuild SOP](../experiments/inspection/frame-sop.md). Clean source replay matched the 19,000-triangle GLB and all eight PNGs. Godot checks, live selection, F8 and reassembly passed. Next is owner review of Frame via `bash preview-glock.sh`. R2 remains open. No matched lower-effort comparison or credit telemetry. Leave other pieces, main and skeleton unchanged.
 
-Date — 2027-01-02. Branch experimental. Prior published checkpoint 46df51da05a0e27f8be2021dcb7a206faf5e9ae012f330e577adce86d15130fb. Skeleton baseline 3622d5e23c65f0eb2c65b60b7c7a53e24c8dd03753371b0b2c7aac4195d1f0ec.
+Date — 2027-01-02. Branch experimental. Prior published checkpoint 53ff121e9522140e897b6bbdded1bfc4ca32b94d0af693c00768068d01383a45. Skeleton baseline 3622d5e23c65f0eb2c65b60b7c7a53e24c8dd03753371b0b2c7aac4195d1f0ec.
 
 Read [START_HERE](../START_HERE.md). [Plan](../experiments/blood-zombie/CONTEXT.md) · [Identity contract](../experiments/blood-zombie/character-records.md) · [state](../project/current-state.md) · [README](../README.md).
 

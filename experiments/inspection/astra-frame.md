@@ -1,6 +1,8 @@
 # Astra trial 01 · Frame only
 
-**Start instruction for the next session**
+**Trial executed.** See the [reproduction SOP](frame-sop.md) and [visual evidence](trial-01.md). The following is the preserved assignment.
+
+**Original start instruction**
 Read [START_HERE](../../START_HERE.md). Execute this trial on experimental. Produce a visible R2 improvement to the exterior of the existing nonfunctional Frame game prop, compare it to control, test it, and deliver a replayable final SOP. Stop after the frame. The owner decides visual acceptance.
 
 ## Scope and trial design
@@ -72,7 +74,7 @@ Record a row for each independent run. Use the same initial SHA, task, harness, 
 
 | Mode and SHA | Time / usage | Attempts | Side and angle gain | Regression / replay | Owner preference |
 |---|---|---|---|---|---|
-| Extra High | pending | pending | pending | pending | pending |
+| Requested Extra High · 53ff121e | 6m42 build and viewer checks / effort and credits unavailable | 2 | Border removed in both views | Passed / byte match | Pending |
 | Matched lower-effort run | pending | pending | pending | pending | pending |
 
 A single run can demonstrate improvement and reproducibility. Claims about the extra cost require comparable usage data and a second run. Stop here and report the evidence. No automatic expansion to the other pieces.
