@@ -53,6 +53,11 @@ GROUPS = {
         "leg": "Slow one infected with leg hits", "fall": "Land a lethal shot",
         "retry": "Retry after taking a wound",
     },
+    "8 or 9 · F12 · Low follow-up": {
+        "duck": "Go prone during a high warning and avoid the swing",
+        "low_hit": "Receive a low sweep while prone",
+        "low_escape": "Move clear of a low sweep while prone",
+    },
     "9 · F14 · Pair": {
         "both": "Draw both listeners with one shot", "wound9": "Receive a strike",
         "dodge9": "Dash during a warning and escape that strike", "counter": "Hit the warning actor during windup",
@@ -168,6 +173,7 @@ def trial(rows, found):
     if drill not in (0, 6, 7, 8, 9):
         return
     done, warnings, drops = set(), {}, {}
+    commitments = {}
     listeners = defaultdict(set)
     shots = 0
     for e in rows:
@@ -243,10 +249,20 @@ def trial(rows, found):
                 mark("counter")
         if kind == "windup":
             warnings[d["strike"]] = False
+            commitments[d["strike"]] = d
         if kind == "dash" and d["allowed"]:
             for strike in d.get("warnings", []):
                 if strike in warnings:
                     warnings[strike] = True
+        if drill in (8,9) and kind in ("incoming", "evaded") and d.get("prone"):
+            warning = commitments.get(d["strike"], {})
+            if warning.get("low") and d.get("low"):
+                if kind == "incoming":
+                    mark("low_hit")
+                elif warning.get("prone") and d.get("moved", 0) >= .5:
+                    mark("low_escape")
+            elif kind == "evaded" and warning.get("prone") is False and not d.get("low"):
+                mark("duck")
         if kind == "incoming" and drill in (8, 9):
             mark(f"wound{drill}")
         if kind == "evaded" and warnings.get(d["strike"]) and d.get("moved", 0) >= .5:

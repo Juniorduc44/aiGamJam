@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Track verified player actions across out-of-order F8 exports and exclude lab runs",
-  "snapshot_sha256": "2f3087fd4e2320cf8c5a9ea92b255aa3e4a0149d8834d7b3dd85c8627a4ce334",
-  "turnover_sha256": "2608cc0ce73b67719e80988019ba0c7fc0d108e4da2cd2ebe640063debb87d1d"
+  "reason": "Test low follow-up attacks in Solo and Pair and track prone outcomes in F8",
+  "snapshot_sha256": "389b74c1b297958eb22e1cbdc7482618b25348f52b94ed97990ea19c9e1f19ae",
+  "turnover_sha256": "3ed66d50ec82445d56863dbff811d36d92b91e37461e78686f8003d5040a1b3a"
 }

@@ -323,6 +323,9 @@ func lie_down():
 
 func set_view(third: bool) -> void:
     super(third)
+    # Leave space to read a close low warning from the prone body.
+    if prone and not third:
+        pivot.position.z = -.18
     if body:
         show_body()
         weapon.visible = true

@@ -1,12 +1,12 @@
-# Turnover 028
-Date: 2027-01-02 UTC · main · previous local checkpoint a298d9d.
+# Turnover 029
+Date: 2027-01-02 UTC · main · previous local checkpoint 94115b3.
 
-The range now covers F00–15. Run bash play.sh and press Esc for the guide. [Compact prop](../experiments/compact-prop-plan.md) G00–05 first pass built. The supplied GLB loads privately. Headless checks passed, 753 compact and 728 trainer, plus 23 extraction, six launcher and 34 tool checks. NVIDIA verified 18 matched circuit routes at 30/60/120 caps, live controls, 115 prop checks, seven audio output windows and both extraction wins.
+The range now covers F00–15. Run bash play.sh and press Esc for the guide. [Compact prop](../experiments/compact-prop-plan.md) G00–05 first pass built. The supplied GLB loads privately. Headless checks passed, 817 compact and 792 trainer, plus 23 extraction, six launcher and 41 tool checks. Earlier NVIDIA runs verified 18 matched circuit routes at 30/60/120 caps, live controls, 115 prop checks, seven audio output windows and both extraction wins.
 
-**[Player checklist](../analysis/player-progress.md).** Root launcher F8 refreshes the private logs/playtest-progress.md. Five owner sessions supplied 31/88 actions. Both circuit branches in a separate test, an isolated two-export X11 launch, 38 Python tests, six launcher checks, 23 E01 and 753 compact checks passed.
+**[Player checklist](../analysis/player-progress.md).** Root launcher F8 automatically refreshes `logs/playtest-progress.md`. Five player sessions validated, 31 of 91 actions recorded. The [low sweep trial](../experiments/e02-range/foundation.md#f12-follow-up--prone-and-repeated-attacks) passed 64 headless and 67 NVIDIA checks. The marker remains separate from QA approval.
 
-**Next.** Continue the prone vulnerability experiment in the range. Accept player exports in any order with `python3 _tools/evaluate_logs.py --progress`. G06 and F15 need human feedback.
+**Next.** Review player logs in any order with `python3 _tools/evaluate_logs.py --progress`. Check new action evidence and collect G06 and F15 feedback, including low warning readability and prone camera comfort. Accept older builds where the event evidence is sufficient.
 
-**Open.** The fixed high swing misses prone indefinitely. The glove and bodies remain proxies. No authored off-hand motion. The hall routing is specific to these fixtures. Desktop listening and player review remain open. Owner accepted partial F01. Owner F02 12/14, direct Z rises open. Local binaries and logs remain private. Human feel, physical audio and competition eligibility pending. OpenGL via the [graphics lab](../setup/graphics.md) works. Vulkan presentation remains blocked on this virtual display. No release or extraction design decision.
+**Open.** Solo and Pair now test a low follow-up after a high miss. Listeners remains the high-only control. The glove and bodies remain proxies. No authored off-hand motion. The hall routing is specific to these fixtures. Desktop listening and player review remain open. Owner accepted partial F01. Owner F02 12/14, direct Z rises open. Local binaries and logs remain private. Human feel, physical audio and competition eligibility pending. OpenGL via the [graphics lab](../setup/graphics.md) works. Vulkan presentation remains blocked on this virtual display. No release or extraction design decision.
 
 [Start](../START_HERE.md) · [Current state](../project/current-state.md) · [Foundation plan](../experiments/foundation-plan.md) · [Playtest evaluation](../analysis/CONTEXT.md) · [Freshness gate](CONTEXT.md)

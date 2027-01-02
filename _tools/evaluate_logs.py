@@ -181,10 +181,10 @@ def check_trials(events, lives, metrics):
         if kind == "windup":
             require(d["target"] == lives[run] and d["strike"] not in threats,
                     "Wrong life or duplicate windup")
-            threats[d["strike"]] = (run, d["source"])
+            threats[d["strike"]] = (run, d["source"], d.get("low",False))
         if kind in ("evaded", "incoming"):
             key = d["strike"]
-            require(threats.get(key) == (run, d["source"]) and key not in finished,
+            require(threats.get(key) == (run, d["source"], d.get("low",False)) and key not in finished,
                     "Unmatched or repeated strike")
             finished.add(key)
             if kind == "incoming":

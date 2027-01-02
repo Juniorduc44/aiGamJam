@@ -89,6 +89,7 @@ Use the same private lab and Godot 4.8. Run these separately from root. Each ope
 | controls | X11 RMB aim and fire, swap during reload, C and Z, V, H, E and G, gate, one complete incoming strike and F8 across six drill IDs. The log confirms the aim, one interrupted reload, posture requests, a drop, a gate change and one wound. |
 | prop | Fixed-step state and visual comparisons, shot/click counters, grip and centre projection, lock, cancellation and fresh report. Inspect saved frames separately. |
 | mix | Capture the game output bus for a live shot and six feedback cues. Check signal, peaks and dropped frames. |
+| sweep | Check the high miss and low follow-up in both views. Save two warning frames and validate the private report. Automated attempts do not count toward player progress. |
 | circuit | 18 routes over three render caps with 60 Hz physics, two variants per cap, matched positions and outcomes, three F8 reports. Allow about three minutes. |
 
 [Field sheet and pacing](../experiments/e02-range/foundation.md) · [Compact prop evidence](../experiments/compact-prop-plan.md) · [Player review](../experiments/e02-range/foundation.md#player-pass). Physical audio, relative motion through a remote viewer and player judgment remain separate.

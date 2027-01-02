@@ -58,7 +58,7 @@ func _ready():
 5   Crawl           Try Z and C under the roof, then Z in the open
 6   Course         Left lane passes, right lane stops. Try each stance.
 7   Bench          V to see over cover. Sidestep and aim again. E take, G drop.
-8   Solo             B gate, N call. Watch the last cue and dodge on WINDUP.
+8   Solo             B gate, N call. Z ducks high. Crawl sideways on LOW SWEEP.
 9   Pair              Break sight, compare reactions, then try one loud shot.
 0   Circuit         Crawl under gold. Rise, take the tag, switch view, evade.
 
@@ -190,7 +190,7 @@ func wound(actor, region: String):
     player.damage(15)
     var lost: int = before-player.health
     impacts.append({"drill":drill_id,"strike":actor.strike_id,"source":actor.actor_id,"victim":player.body.actor_id,
-        "region":region,"damage":lost,"before":before,"after":player.health})
+        "region":region,"low":actor.low_swing,"prone":player.prone,"damage":lost,"before":before,"after":player.health})
     report.record("incoming",impacts.back())
     player.last = "%s struck your %s   /   -%d HP" % [actor.actor_id.left(4),region,lost]
 
@@ -235,9 +235,12 @@ func _process(_dt):
     if drill in [3,8,9]:
         prompt.text = "B gate   N sound   C/Z low   Q evade   T reset" if drill!=3 else "Q evade   T reset"
         for a in subjects:
-            prompt.text += "    %s %s / %s" % [a.actor_id.left(4),a.state.to_upper(),a.cue]
+            prompt.text += "    %s %s / %s" % [a.actor_id.left(4),("LOW" if a.low_swing else a.state.to_upper()),a.cue]
     for actor in subjects:
         if actor.state=="windup":
+            if actor.low_swing:
+                result_panel.text = "LOW SWEEP   /   "+actor.actor_id.left(4)+"    %.2f s   /   Hold A or D to crawl sideways"%actor.phase
+                break
             result_panel.text = "WINDUP   /   "+actor.actor_id.left(4)+"    %.2f s   /   Move sideways or dash now"%actor.phase
     if lane:
         info_panel.text = "F01    /    CLEARANCE       %s       %s PERSON       %02d / 19" % ["CROUCHED" if player.crouched else "STANDING","THIRD" if player.third_person else "FIRST",lane.step]

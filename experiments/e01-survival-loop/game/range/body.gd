@@ -23,6 +23,9 @@ var retry := 0.0
 var plans := 0
 var strike_id := ""
 var warning_position := Vector3.ZERO
+var expects_low := false
+var low_swing := false
+const LOW_WARNING := 1.15
 var swings := 0
 var fall := 0.0
 var seen_part := ""
@@ -151,13 +154,18 @@ func animate(distance: float, dt: float):
     joints["right leg"].rotation.x = -wave
     joints["left arm"].rotation.x = -wave
     joints["right arm"].rotation.x = -2.45 if state == "windup" else -1.32 if state == "swing" else wave
+    if low_swing:
+        bend_knees()
+        var stroke := clampf(1-phase/.23,0,1)
+        joints["right arm"].rotation.x = -1.85 if state=="windup" else -.48
+        joints["right arm"].rotation.y = -.5 if state=="windup" else lerpf(-.5,.5,stroke)
     if last_part:
         blink -= dt
         if blink <= 0:
             last_part.material_override.emission_enabled = false
             last_part = null
     if badge:
-        badge.text = (lane if kind == "trainer" else state.to_upper())+"  "+actor_id.left(4)+"  ·  "+str(snappedf(hp,.01))+" HP"
+        badge.text = (lane if kind == "trainer" else "LOW" if low_swing else state.to_upper())+"  "+actor_id.left(4)+"  ·  "+str(snappedf(hp,.01))+" HP"
         badge.modulate = Color("#ffac64") if state in ["alert","windup","swing"] else Color.WHITE
 
 func impact(zone: StaticBody3D) -> Dictionary:
@@ -174,6 +182,8 @@ func impact(zone: StaticBody3D) -> Dictionary:
     blink = .18
     var lethal := hp == 0 and applied > 0 and kind == "infected"
     if lethal:
+        low_swing = false
+        expects_low = false
         state = "down"
         phase = 0
         fall = 0
@@ -260,6 +270,14 @@ func pursue(dt: float):
     if clear_path(position,next+direction*.36):
         position = next
 
+func recover():
+    if low_swing:
+        set_low(false)
+        joints["right arm"].rotation.y = 0
+    low_swing = false
+    state = "recovery"
+    phase = 1.5
+
 func step(player, dt: float):
     if hp <= 0:
         fall = minf(fall+dt/.55,1)
@@ -274,6 +292,8 @@ func step(player, dt: float):
     var dist := delta_pos.length()
     var sees := dist <= 18 and (dist < 1.25 or basis.z.dot(delta_pos.normalized()) >= .5)
     seen_part = visible_part(player) if sees else ""
+    if seen_part.is_empty() or not player.prone or dist>1.65:
+        expects_low = false
     if not seen_part.is_empty():
         evidence = minf(1,evidence+dt*2.3)
         if evidence >= 1 or state not in ["quiet","suspicious"]:
@@ -292,18 +312,19 @@ func step(player, dt: float):
             phase = .23
     elif state == "swing":
         # Sweep a short contact ray through the anatomical player rig once.
-        var hand := position+Vector3.UP*1.36
-        var reach := hand+basis.z.rotated(Vector3.UP,lerpf(-.72,.72,clampf(1-phase/.23,0,1)))*1.65
+        var hand := position+Vector3.UP*(.265 if low_swing else 1.36)
+        var arc := .38 if low_swing else .72
+        var reach := hand+basis.z.rotated(Vector3.UP,lerpf(-arc,arc,clampf(1-phase/.23,0,1)))*1.65
         var strike := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(hand,reach,1|16))
         if strike and strike.collider.has_meta("part"):
             player.get_parent().wound(self,strike.collider.get_meta("part"))
-            state = "recovery"
-            phase = 1.5
+            recover()
         elif phase <= 0:
             var offset: Vector3 = player.position-warning_position
-            get_parent().report.record("evaded",{"strike":strike_id,"source":actor_id,"moved":Vector2(offset.x,offset.z).length()})
-            state = "recovery"
-            phase = 1.5
+            # Only the next visible, close follow-up can change height.
+            expects_low = get_parent().drill in [8,9] and player.prone and not seen_part.is_empty() and dist<=1.65
+            get_parent().report.record("evaded",{"strike":strike_id,"source":actor_id,"low":low_swing,"prone":player.prone,"moved":Vector2(offset.x,offset.z).length()})
+            recover()
     elif state == "recovery":
         if phase <= 0:
             state = "alert"
@@ -325,13 +346,17 @@ func step(player, dt: float):
         else:
             rotation.y = atan2(gap.x,gap.z)
             if state == "alert" and gap.length() < 1.22 and cue == "sight" and not seen_part.is_empty():
+                low_swing = expects_low and player.prone
+                expects_low = false
+                if low_swing:
+                    set_low(true)
                 warning_position = player.position
                 swings += 1
                 strike_id = actor_id+"-"+str(swings)
-                get_parent().report.record("windup",{"strike":strike_id,"source":actor_id,"target":player.body.actor_id})
+                get_parent().report.record("windup",{"strike":strike_id,"source":actor_id,"target":player.body.actor_id,"low":low_swing,"prone":player.prone})
                 get_parent().report.audio.cue("warning")
                 state = "windup"
-                phase = .65
+                phase = LOW_WARNING if low_swing else .65
             else:
                 pursue(dt)
     animate(position.distance_to(start),dt)

@@ -134,3 +134,9 @@ class LogChecks(unittest.TestCase):
         self.assertEqual(run(0)["archives"], 1)
         self.fixture(2, seq=4)
         self.assertEqual(len(run(1)["failures"]), 1)
+
+    def test_strike_cannot_change_height(self):
+        rows = [dict(type="windup", drill_id="one", data=dict(source="a", strike="a-1", target="p", low=False)),
+                dict(type="evaded", drill_id="one", data=dict(source="a", strike="a-1", low=True))]
+        with self.assertRaises(logs.Invalid):
+            logs.check_trials(rows, {"one":"p"}, {})

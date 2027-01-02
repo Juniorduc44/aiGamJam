@@ -34,7 +34,7 @@ Run `bash play.sh`. Esc shows the field guide. Resume with Esc before choosing a
 
 ## Observer evidence
 
-Working tree from 839c561. The [suite](../e01-survival-loop/game/range/foundation_test.gd) now passes 484 checks. Added reverse and diagonal doorway crossings, landings, a held trigger and airborne region checks. Moving the course to the outer lanes removed a divider overlap in the original backward start. F10–14 cover near/far, an exposed limb, both legs, expiry, gate retry, blocked and missed strikes, simultaneous contacts, interrupted attacks, retirement and fresh lives. Moving sideways from a cramped booth was insufficient to dodge. In open space an 18-tick sidestep evades the warning. A standing hit landed on the left upper arm. Crouching took a head hit. **REVIEW** going prone avoids the high swing indefinitely. There is no low swing in this experiment. Route planning uses measured hall corners, with no general navigation or crowd solver. Contact and fall state are checked independently.
+Working tree from 839c561. The [suite](../e01-survival-loop/game/range/foundation_test.gd) now passes 484 checks. Added reverse and diagonal doorway crossings, landings, a held trigger and airborne region checks. Moving the course to the outer lanes removed a divider overlap in the original backward start. F10–14 cover near/far, an exposed limb, both legs, expiry, gate retry, blocked and missed strikes, simultaneous contacts, interrupted attacks, retirement and fresh lives. Moving sideways from a cramped booth was insufficient to dodge. In open space an 18-tick sidestep evades the warning. A standing hit landed on the left upper arm. Crouching took a head hit. **REVIEW** going prone avoids the high swing indefinitely. The later F12 follow-up adds a low swing to Solo and Pair. Route planning uses measured hall corners, with no general navigation or crowd solver. Contact and fall state are checked independently.
 
 Use `bash _tools/gpu_lab.sh circuit` on the [private display](../../setup/graphics.md) to reproduce the [matched route](../e01-survival-loop/game/range/circuit.gd). Wall time from script initialization to first frame excludes engine startup. Per-run timing uses rendered frame intervals. These include virtual display overhead. The unfired route still produces footsteps. Neither route asserts a stealth win.
 
@@ -69,7 +69,7 @@ Playable revision fb1593c, followed by test and documentation changes only. Godo
 
 - F03–06 cover representative directions, legal and rejected actions, region centres and camera positions. No continuous guarantee at every seam or extreme joint angle. H shows collision boxes against approximate visible shapes. Repeat posture and turning near the side walls.
 - F07–09 cover the trainer, local compact, interrupted reloads, partial reserve and single-item transfers. Judge the hand, sight and reload by playing. Pickup focus selects the nearest unobstructed item. This is a two-token experiment with no inventory persistence.
-- F10–14 exercise sight, hearing, expiry, impairment, strikes, fresh lives and the shared doorway. Simulated high attacks cannot threaten a prone player. The simple turn-and-fall animation has no collision response. No general navigation guarantee outside this hall.
+- F10–14 exercise sight, hearing, expiry, impairment, strikes, fresh lives and the shared doorway. A high attack cannot threaten a prone player. Solo and Pair add the low follow-up below. The simple turn-and-fall animation has no collision response. No general navigation guarantee outside this hall.
 - F15 still needs the player to predict a warning and intentionally repeat the escape. A scripted win cannot answer that question.
 
 ### Final F15 repeat
@@ -81,3 +81,13 @@ All 18 routes matched the earlier outcomes on the same 1280×720 NVIDIA setup. T
 | 30 | 487 | 30.03–30.08 | 33.21–33.32 | 36.13–37.62 |
 | 60 | 492 | 60.06–60.15 | 16.65–16.69 | 17.76–19.47 |
 | 120 | 497 | 119.82–120.19 | 8.24–8.34 | 10.78–11.66 |
+
+## F12 follow-up · prone and repeated attacks
+
+Prediction for X12 and X13 on 94115b3. A player who drops under a committed high strike should avoid it. Remaining prone and visible throughout recovery should invite a clearly signaled low follow-up on 8 and 9. Preserve Listeners as the high-only comparison. Keep this experiment local to the range. Use a provisional 1.15 second warning so a sideways crawl can clear a narrower sweep. Require exactly one 15 HP wound when stationary and zero after moving clear, placing cover, interrupting or resetting. Verify in both views. No change to extraction.
+
+**Player trial, any time.** In **8 Solo**, step forward out of the starting booth so there is space on either side. Wait for WINDUP, then tap Z. Stay prone for the next warning. On one attempt wait for contact. On another, hold A or D immediately on LOW SWEEP. Press F8 whenever convenient. The three observations also count in **9 Pair**. Keep **3 Listeners** as the original high-only control.
+
+**2027-01-02 result.** Baseline 94115b3, 290 physics ticks after the first warning. Standing fell to 70 HP while staying prone left 100 HP. With the follow-up in Solo the stationary prone player reached 85 HP. The high attack still passes above a player who goes prone in time. Each infected separately tracks a visible prone miss within 1.65 m. Losing sight, standing up or leaving that range before commitment clears the follow-up. The next low attack has a 1.15 s tell, a narrower arc and the original 1.5 s recovery. Once committed, its height and heading stay fixed. No changes to the combined circuit attack or extraction rules.
+
+[Checks](../e01-survival-loop/game/range/sweep_test.gd) passed 64 headless assertions and 67 on the virtual NVIDIA display after adding retirement checks in both views. They cover both cameras, left and right escapes, one wound, cover, lethal interruption, reset, independent actors and the high-only control. The first prone view was crowded against the attacker's knees. Moving the first-person prone camera back 0.54 m in the range made the nearby pose and pistol visible. The overlay calls out the sweep in both views. The F8 report matched all three action types, with lab credit excluded. The arm pose and sweep are approximations. Review warning clarity and camera feel before any larger adoption.

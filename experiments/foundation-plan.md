@@ -41,7 +41,7 @@ The arrows show the normal order. Use the prerequisites below to run independent
 | F09 | Reach, use and release a test object | F04, F08 | X22 | [Reach and ownership · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
 | F10 | Isolate sight, hearing and memory | F04, F06 | X10, X11, X18 | [Cue and expiry · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
 | F11 | Follow a remembered point around obstacles | F10 | X13, X19 | [Gate and impaired movement · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
-| F12 | Receive, evade and block one strike | F06, F11 | X12, X13 | [Strike and evasion · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
+| F12 | Receive, evade and block one strike | F06, F11 | X12, X13 | [High and low evasion · REVIEW](e02-range/foundation.md#f12-follow-up--prone-and-repeated-attacks) |
 | F13 | Interrupt an attack, retire and reset | F08, F12 | X01, X07–X09, X15 | [Injury and fresh lives · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
 | F14 | Keep two infected independent | F13 | X01, X10–X13 | [Two actors and strikes · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
 | F15 | Repeat a combined course across views and timing | F09, F14 | X16, X27, X29 | [18 matched graphical routes · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |

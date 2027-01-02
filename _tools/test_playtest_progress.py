@@ -71,3 +71,20 @@ class ProgressTests(unittest.TestCase):
         rows[1]["data"]["id"] = "1"
         rows += events(("presentation", dict(compact=True)), drill=7)
         self.assertTrue({"recover", "prone_3", "aimed"} <= checklist.actions(rows, {}).keys())
+
+    def test_low_warning_is_not_an_escape(self):
+        rows = events(("windup", dict(strike="a", prone=False, low=False)),
+                      ("evaded", dict(strike="a", prone=True, low=False, moved=0)),
+                      ("windup", dict(strike="b", prone=True, low=True)), drill=8)
+        self.assertEqual(set(checklist.actions(rows, {})), {"duck"})
+        rows += events(("evaded", dict(strike="b", prone=True, low=True, moved=1)), drill=8)
+        self.assertEqual(set(checklist.actions(rows, {})), {"duck","low_escape"})
+        rows[-1]["data"]["moved"] = 0
+        self.assertNotIn("low_escape", checklist.actions(rows, {}))
+
+    def test_earlier_pose_evidence_is_scoped_to_one_life(self):
+        rows = events(("presentation", dict(compact=True)), ("pose", dict(prone=False, low=True)), drill=3)
+        shot = events(("shot", dict(view=3)), drill=3, attempt="b")
+        self.assertNotIn("crouched_3", checklist.actions(rows + shot, {}))
+        shot[0]["drill_id"] = "a"
+        self.assertIn("crouched_3", checklist.actions(rows + shot, {}))
