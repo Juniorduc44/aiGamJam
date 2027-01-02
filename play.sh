@@ -21,9 +21,10 @@ case "${1:-}" in
             "") exec "$engine" --path "$studio" ;;
             --frame) exec "$engine" --path "$studio" --script res://open_frame.gd ;;
             --motion) exec "$engine" --path "$studio" --script res://motion_view.gd ;;
+            --graphics) exec bash experiments/inspection/graphics.sh "$engine" ;;
             --check) unset STUDIO_CAPTURE
                      exec "$engine" --headless --path "$studio" --script res://check.gd ;;
-            *) echo "Usage: bash preview-glock.sh [--frame|--motion|--check]" >&2; exit 2 ;;
+            *) echo "Usage: bash preview-glock.sh [--frame|--motion|--graphics|--check]" >&2; exit 2 ;;
         esac ;;
     "") exec "$engine" --path "$project" ;;
     --test)
@@ -31,6 +32,7 @@ case "${1:-}" in
         trap 'rm -rf -- "$profile"' EXIT
         export BZ_TEST_PROFILE=1 XDG_DATA_HOME="$profile/data" XDG_CONFIG_HOME="$profile/config" XDG_CACHE_HOME="$profile/cache"
         "$engine" --headless --path "$PWD/experiments/inspection/game" --script res://check.gd
+        env -u REVIEW_IMAGES "$engine" --headless --fixed-fps 60 --path "$PWD/experiments/inspection/game" --script res://review_test.gd
         "$engine" --headless --path "$project" --script res://tests/check.gd
         "$engine" --headless --path "$project" --script res://tests/worker.gd
         "$engine" --headless --path "$project" --script res://tests/character_check.gd

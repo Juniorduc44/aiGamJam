@@ -87,3 +87,13 @@ Read the contact sheets left to right, seven cells per row. Counts exclude the i
 | 42 | Base insert | 3660 | 4232 | Rounded cap highlights|Inspect simple proxy silhouette |
 
 **Reproduction check.** A repeated Godot export and Blender render of all four boards matched the original pixels (ImageMagick AE = 0 per board). Metadata can differ. [Original image digests](views/parts02/originals.sha256). The first rerun caught a duplicate model reset that left the candidate board empty. Removing the redundant reset restored all 42 entries. The script checks for all entries before rendering.
+
+## Validation 03 · 2027-01-02
+
+**Hold promotion.** [Alternate Blender lighting](views/parts02/second_light.jpg) leaves the slide face dark and several proxies visibly blocky. Cycles used the candidate oblique board at 2380 pixels wide, 12 samples and area lamp positions (6, −4, 5), (−5, 1, 3), (−1, −4, −3). This is a material review, separate from the Godot graphics test.
+
+The new [Godot event test](game/review_test.gd) failed once because the controls immediately overwrote the F8 notice. The two-second hold fixed that. The repeat passed at fixed 60 Hz with both speed states, kick, overlap rejection, grid interruption, all 42 isolations, reassembly, swap, visible pose restoration and F8 feedback. Full project regressions and 23 workspace unit tests passed.
+
+For a desktop run, use `bash preview-glock.sh --graphics`. It automatically captures the review assembly, two motion states, the grid and 42 parts twice. The local archive includes screenshots and a log. Inspect it for private paths before sharing. Image counts cannot establish visual acceptance. [CI](../../.github/workflows/inspection.yml) requests the same test on a virtual X11 server and checks crop variation.
+
+The virtual Linux worker exposed Godot 4.8 and Blender 4.3.2. Xorg failed to create listening sockets. No display, VNC, GPU device, Docker, Xvfb or Wayland session was found. The tool registry provided no connected graphical runner. Checked [Godot display behavior](https://docs.godotengine.org/en/4.6/classes/class_displayserver.html) and [Ubuntu virtual X server support](https://manpages.ubuntu.com/manpages/jammy/man1/xvfb-run.1.html). Headless Godot uses the dummy renderer. Verify a successful graphics job or desktop archive before recording a rendered pass.

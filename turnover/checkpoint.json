@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Isolate higher-detail review art and animation from the fitted baseline. Record first-pass defects, replay and pending acceptance.",
-  "snapshot_sha256": "a738700cbd7f7822a85d5334f20bd269d0e4bc3476550914d445008b427b4ddb",
-  "turnover_sha256": "909d9c25ecadd88667414299e71dfe64db4b659b2f45c3a2a9c25502f28af600"
+  "reason": "Run event regression, repair snapshot feedback and add graphical evidence capture. Keep promotion blocked on actual visual evidence.",
+  "snapshot_sha256": "c92947030f25cbb4ef1d0d37ae5e70937b8c383084902fcec2a5ca9e80ad4aff",
+  "turnover_sha256": "9b5a2d6ac511669c2bf54804169df64b5d332b409eb4b708ac171e58304a95e3"
 }

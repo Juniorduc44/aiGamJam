@@ -4,6 +4,7 @@ signal finished(clip: String)
 var active := ""
 var elapsed := 0.0
 var slow := false
+var notice_left := 0.0
 const DURATIONS = {"pulse":0.38, "swap":1.14}
 const TOP = [&"Slide", &"Front sight", &"Rear sight", &"Cover plate"]
 const LOWER = [&"Magazine body", &"Floorplate"]
@@ -25,17 +26,19 @@ func play(clip: String) -> bool:
 func _unhandled_key_input(event):
     if event.pressed and not event.echo:
         match event.keycode:
+            KEY_F8: notice_left = 2.0
             KEY_F: play("pulse")
             KEY_M: play("swap")
             KEY_T: slow = not slow
 
 func _process(delta):
     var s = get_parent()
+    notice_left = maxf(0, notice_left-delta)
     if not available():
-        s.notice.text = "Drag to rotate   /   Wheel to zoom   /   Space to return   /   Esc back"
+        if notice_left == 0: s.notice.text = "Drag to rotate   /   Wheel to zoom   /   Space to return   /   Esc back"
         active = ""
         return
-    s.notice.text = "F   Kick     /     M   Swap     /     T   Speed ×" + ("0.25" if slow else "1") + "     /     Space   Inspect"
+    if notice_left == 0: s.notice.text = "F   Kick     /     M   Swap     /     T   Speed ×" + ("0.25" if slow else "1") + "     /     Space   Inspect"
     if active == "":
         return
     elapsed += delta * (.25 if slow else 1.0)

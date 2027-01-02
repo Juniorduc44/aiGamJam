@@ -1,4 +1,6 @@
-# Experimental turnover 013
+# Experimental turnover 014
+
+**2027-01-02 · Inspection validation 03.** [Test results and display limits](../experiments/inspection/parts02.md). Godot event routing exposed a lost F8 message, fixed and retested. Run `bash preview-glock.sh --graphics` on a desktop or verify the graphics CI result. Keep review art isolated. Prior experimental head 7a3d787a6cd7ca6d720b319f1598fb78bc8897726683e4573a10f6679322b37c.
 
 **2027-01-02 · Parts review 02 · experimental only.** Use `bash preview-glock.sh --motion` for the separate review model. [Controls, evidence and per-piece ledger](../experiments/inspection/parts02.md). Default and fitted frame views stay unchanged. Headless tests passed. Live window and visual acceptance remain open. The fitted frame sets the minimum standard. Next, review the slide finish against that standard before promotion. Previous public revision 7970ff8f0ede15db3d2dea2a502f298d5d6c31ae432f7b2d94212c1569db80c4.
 

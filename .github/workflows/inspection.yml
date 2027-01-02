@@ -1,0 +1,53 @@
+name: Inspection graphics
+on:
+  push:
+    branches: [experimental]
+    paths:
+      - 'experiments/inspection/game/**'
+      - 'experiments/inspection/art/*.glb'
+      - '.github/workflows/inspection.yml'
+permissions:
+  contents: read
+jobs:
+  studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify Godot 4.8 and install virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri imagemagick
+          cd "$RUNNER_TEMP"
+          bin=Godot_v4.8-stable_linux.x86_64
+          curl -fsSL --retry 3 "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/$bin.zip" -o godot.zip
+          unzip -q godot.zip
+          echo "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  $bin" | sha256sum -c
+          chmod +x "$bin"
+          echo "GODOT_BIN=$RUNNER_TEMP/$bin" >> "$GITHUB_ENV"
+      - name: Run studio regression and capture both light setups
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          bash preview-glock.sh --check
+          export REVIEW_IMAGES="$RUNNER_TEMP/shots"
+          mkdir "$REVIEW_IMAGES"
+          timeout 600 xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT_BIN" --display-driver x11 --rendering-driver opengl3 --audio-driver Dummy --fixed-fps 60 --path experiments/inspection/game --script res://review_test.gd 2>&1 | tee "$RUNNER_TEMP/review.log"
+          grep -qx 'REVIEW_FAILURES=0' "$RUNNER_TEMP/review.log"
+          ! grep -q 'ERROR:' "$RUNNER_TEMP/review.log" || exit 1
+          cd "$REVIEW_IMAGES"
+          test "$(find . -name '*.png' | wc -l)" -eq 88
+          for img in *.png; do
+            test "$(convert "$img" -crop 980x540+150+85 -format '%[fx:standard_deviation>0.005]' info:)" = 1
+          done
+          sha256sum *.png > manifest.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inspection-graphics
+          path: |
+            ${{ runner.temp }}/shots/
+            ${{ runner.temp }}/review.log
+          retention-days: 14
