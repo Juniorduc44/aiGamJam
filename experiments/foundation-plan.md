@@ -32,19 +32,19 @@ The arrows show the normal order. Use the prerequisites below to run independent
 | F00 | Reconstruct a baseline input and result | E02 | X03, X04, X27 | [PASS for F00](../setup/graphics.md#f00-input-and-replay-evidence) |
 | F01 | Stand and crouch in a clearance lane | F00 | X17, X26 | [19/19 replay, owner trial partial](e02-range/clearance.md) |
 | F02 | Go prone, crawl and rise safely | F01 | X17, X26 | [14 of 14 replay, owner 12 of 14](e02-range/crawl.md) |
-| F03 | Combine movement, transitions and interruptions | F02 | X26 | [Automated subset, REVIEW](e02-range/foundation.md) |
-| F04 | Traverse a measured obstacle course | F03 | X19, X26 | [Automated subset, REVIEW](e02-range/foundation.md) |
-| F05 | Aim and change view against cover | F02 | X06, X25 | [Automated subset, REVIEW](e02-range/foundation.md) |
-| F06 | Verify pose and region hits on both bodies | F03, F05 | X05, X07, X17 | [Automated subset, REVIEW](e02-range/foundation.md) |
-| F07 | Fit and operate a weapon in both views | F05, F06 | X02, X20 | [Automated subset, REVIEW](e02-range/foundation.md) |
-| F08 | Exercise weapon decisions and ammunition | F07 | X03, X04, X06, X21 | [Automated subset, REVIEW](e02-range/foundation.md) |
-| F09 | Reach, use and release a test object | F04, F08 | X22 | [Automated subset, REVIEW](e02-range/foundation.md) |
-| F10 | Isolate sight, hearing and memory | F04, F06 | X10, X11, X18 | [Automated subset, REVIEW](e02-range/foundation.md) |
-| F11 | Follow a remembered point around obstacles | F10 | X13, X19 | [Automated subset, REVIEW](e02-range/foundation.md) |
-| F12 | Receive, evade and block one strike | F06, F11 | X12, X13 | [Automated subset, REVIEW](e02-range/foundation.md) |
-| F13 | Interrupt an attack, retire and reset | F08, F12 | X01, X07–X09, X15 | [Automated subset, REVIEW](e02-range/foundation.md) |
-| F14 | Keep two infected independent | F13 | X01, X10–X13 | [Automated subset, REVIEW](e02-range/foundation.md) |
-| F15 | Repeat a combined course across views and timing | F09, F14 | X16, X27, X29 | [Automated subset, REVIEW](e02-range/foundation.md) |
+| F03 | Combine movement, transitions and interruptions | F02 | X26 | [Eight directions and interruptions · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
+| F04 | Traverse a measured obstacle course | F03 | X19, X26 | [Paired course and landings · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
+| F05 | Aim and change view against cover | F02 | X06, X25 | [Cover and camera · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
+| F06 | Verify pose and region hits on both bodies | F03, F05 | X05, X07, X17 | [19 regions per rig · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
+| F07 | Fit and operate a weapon in both views | F05, F06 | X02, X20 | [Two visuals and six poses · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
+| F08 | Exercise weapon decisions and ammunition | F07 | X03, X04, X06, X21 | [Magazine and cancellation · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
+| F09 | Reach, use and release a test object | F04, F08 | X22 | [Reach and ownership · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
+| F10 | Isolate sight, hearing and memory | F04, F06 | X10, X11, X18 | [Cue and expiry · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
+| F11 | Follow a remembered point around obstacles | F10 | X13, X19 | [Gate and impaired movement · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
+| F12 | Receive, evade and block one strike | F06, F11 | X12, X13 | [Strike and evasion · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
+| F13 | Interrupt an attack, retire and reset | F08, F12 | X01, X07–X09, X15 | [Injury and fresh lives · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
+| F14 | Keep two infected independent | F13 | X01, X10–X13 | [Two actors and strikes · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
+| F15 | Repeat a combined course across views and timing | F09, F14 | X16, X27, X29 | [18 matched graphical routes · REVIEW](e02-range/foundation.md#final-automated-review--2027-01-02) |
 
 ## Character and environment
 

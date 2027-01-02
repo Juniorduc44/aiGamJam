@@ -52,3 +52,31 @@ Human review is pending for all new drills. Machine coverage does not exhaust ev
 On 4e87540 plus local corrections the graphical E01 fight replay reached only two cells. The shared controller's new vector acceleration changed the route. Restored E01 axis acceleration, kept vector acceleration in the range and retried the same replay. Combat won all three cells in 13.18 simulation seconds with two shots, evasion won in 12.38 with none. E01 capture and all 23 smoke checks passed.
 
 Added camera probes near the side wall and under both roofs. The rear spring arm now gets a lateral clearance check for its pivot. The N test sound reaches 22 m before the cover multiplier so it can be heard from spawn through the closed gate. A remembered coordinate at the origin is now a valid goal. The [range suite](../e01-survival-loop/game/play.sh) passed with both visuals. Each run included 502 foundation and 11 circuit checks, plus 78 range and 79 prop checks for the trainer or 79 range and 97 prop checks for the supplied GLB. Both headless variants reproduced the earlier circuit ticks and endpoints. The [NVIDIA replay](../../setup/graphics.md#foundation-and-compact-prop-replay--2027-01-02) covered mouse aim, reload cancellation, a pickup, a drop, a gate change and an incoming strike in one report. Six launcher and 34 tool tests passed. Four newly generated reports across two sessions and four earlier owner sessions passed consistency checks. No additional owner trial inferred.
+
+## Final automated review · 2027-01-02
+
+Playable revision fb1593c, followed by test and documentation changes only. Godot 4.8 Linux. The [expanded tests](../e01-survival-loop/game/range/foundation_test.gd) include 1.99 m versus 2.01 m reach, a blocked drop, mid-dash reset, low ceiling actions and an empty-lock and reload sequence in all six pose and camera combinations. Explicit test fixtures set initial magazine contents. Run from root.
+
+| Command | Observed result |
+|---|---|
+| `bash play.sh --range-test` | Trainer 78 range, 560 foundation, 79 presentation, 11 circuit. 728 total. |
+| `GLOCK_GLB="$PWD/experiments/compact-prop_38.glb" bash play.sh --range-test` | Local compact 79 range, 566 foundation, 97 presentation, 11 circuit. 753 total. |
+| `bash _tools/gpu_lab.sh input`, then clearance, crawl, controls and prop separately | X11 baseline, 19/19, 14/14, physical key bindings on the virtual display, 115 prop checks. Valid F8 exports. |
+| `bash play.sh --test`, then GPU lab fight and evade | 23 passed and both three-cell wins. |
+
+### Remaining observations
+
+- F03–06 cover representative directions, legal and rejected actions, region centres and camera positions. No continuous guarantee at every seam or extreme joint angle. H shows collision boxes against approximate visible shapes. Repeat posture and turning near the side walls.
+- F07–09 cover the trainer, local compact, interrupted reloads, partial reserve and single-item transfers. Judge the hand, sight and reload by playing. Pickup focus selects the nearest unobstructed item. This is a two-token experiment with no inventory persistence.
+- F10–14 exercise sight, hearing, expiry, impairment, strikes, fresh lives and the shared doorway. Simulated high attacks cannot threaten a prone player. The simple turn-and-fall animation has no collision response. No general navigation guarantee outside this hall.
+- F15 still needs the player to predict a warning and intentionally repeat the escape. A scripted win cannot answer that question.
+
+### Final F15 repeat
+
+All 18 routes matched the earlier outcomes on the same 1280×720 NVIDIA setup. Three runs per branch per cap, 60 Hz physics. Each cap passed 38 checks and one F8 evaluation. The launcher returned success. Timings include the virtual display and normal local workload. These are observed ranges across six runs per cap.
+
+| Cap | First frame ms | FPS | Median ms | p95 ms |
+|---|---|---|---|---|
+| 30 | 487 | 30.03–30.08 | 33.21–33.32 | 36.13–37.62 |
+| 60 | 492 | 60.06–60.15 | 16.65–16.69 | 17.76–19.47 |
+| 120 | 497 | 119.82–120.19 | 8.24–8.34 | 10.78–11.66 |

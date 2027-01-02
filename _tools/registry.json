@@ -4,7 +4,7 @@
     {
       "id": "gpu-lab",
       "path": "_tools/gpu_lab.sh",
-      "capability": "Isolated graphical replay, F00–02 input, multi-drill controls, circuit comparisons, prop checks, rendered frames and frame intervals",
+      "capability": "Isolated graphical replay, F00–02 input, multi-drill controls, circuit comparisons, prop checks, audio bus capture, rendered frames and frame intervals",
       "source": "Local scripts, Debian trixie Xvfb, VirtualGL 3.1.5 and NVIDIA 620.85.02. See setup/graphics.md.",
       "license": "Separate upstream terms. Local use only. No vendor packages in Git.",
       "requirements": "Debian 13 amd64, matching NVIDIA device, Godot 4.8 and private runtime",

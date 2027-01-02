@@ -39,6 +39,8 @@ func run():
     await observers()
     await strikes()
     await paired()
+    await more_controls()
+    await prop_matrix()
     print("Foundation checks: ",total,"   failures: ",failures)
     quit(1 if failures else 0)
 
@@ -451,3 +453,84 @@ func camera_clearance():
             p.set_view(third)
             await frames(5)
             verify(p.camera.global_position.y<(1.5 if drill==4 else .78),"low roof camera")
+
+func more_controls():
+    bay.reset_drill(7)
+    await frames(12)
+    var c = bay.course
+    var tag = c.tokens[0]
+    var p0: Vector3 = p.position
+    tag.node.position = p0+Vector3(0,.28,2.01)
+    verify(c.focus().item.kind=="ammo","nearer safe second token")
+    c.tokens[1].node.position.z = 11
+    verify(not c.focus().has("item"),"2.01 outside")
+    tag.node.position.z = p0.z+1.99
+    c.use(false)
+    verify(c.held==tag,"1.99 inside")
+    await place(0,6.92)
+    c.use(true)
+    verify(c.held==tag,"drop cannot cross lip")
+    key(KEY_T)
+    verify(bay.course.held==null,"reset ownership")
+    bay.reset_drill(6)
+    await place(0,2)
+    Input.action_press("move_left")
+    await frames(4)
+    action("dash")
+    key(KEY_Z)
+    verify(p.dash_direction.x<-.99 and not p.prone,"moving dash and posture refusal")
+    var remaining: float = p.dash_cooldown
+    action("dash")
+    verify(p.dash_cooldown==remaining,"rejected dash retains timer")
+    Input.action_release("move_left")
+    key(KEY_T)
+    await frames(5)
+    verify(p.velocity.x==0 and p.dash_cooldown==0,"reset mid dash")
+    for drill in [4,5]:
+        bay.reset_drill(drill)
+        await frames(12)
+        key(KEY_C if drill==4 else KEY_Z)
+        await place(0,3)
+        Input.action_press("sprint")
+        action("dash")
+        await walk("jump",3)
+        verify(not p.fast() and p.dash_cooldown==0 and p.is_on_floor(),"low ceiling actions")
+        Input.action_release("sprint")
+
+func prop_matrix():
+    key(KEY_E)
+    for code in [0,KEY_C,KEY_Z]:
+        for third in [false,true]:
+            bay.reset_drill(1)
+            p.set_view(third)
+            await frames(12)
+            if code:
+                key(code)
+            await frames(6)
+            var other: int = p.copies[1-p.slot].mag
+            var reserve: int = p.reserve
+            p.ammo = 1
+            p.copies[p.slot].mag = 1
+            var shot: int = p.shots
+            verify(fire(),"matrix shot")
+            await frames(15)
+            var v = p.visual
+            verify(v.locked and v.travel==1 and not fire() and p.shots==shot+1,"matrix lock")
+            verify(p.begin_reload(),"matrix reload")
+            await frames(35)
+            key(KEY_ESCAPE)
+            var left: float = p.reload_left
+            await frames(5)
+            verify(p.reload_left==left and p.reserve==reserve,"paused reload")
+            key(KEY_ESCAPE)
+            p.swap()
+            verify(p.ammo==other and p.reserve==reserve and p.reload_left==0,"matrix swap")
+            p.swap()
+            verify(p.ammo==0 and p.begin_reload(),"matrix retained")
+            await frames(90)
+            verify(p.ammo==12 and p.reserve==reserve-12 and not v.locked and v.travel==0,"matrix transfer")
+            if v.upper:
+                verify(v.upper.transform==v.home[v.upper],"matrix upper rest")
+            if v.compact:
+                verify(v.trigger.transform==v.home[v.trigger] and v.magazine.transform==v.home[v.magazine],"matrix parts rest")
+            key(KEY_E)

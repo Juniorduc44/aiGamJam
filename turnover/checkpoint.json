@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Isolate range acceleration and verify live controls, shoulder clearance and prop reports",
-  "snapshot_sha256": "239f81d32a7181aa5ef4b14a9219d3381de3bf5818ac9a220a22c33ef3be7e39",
-  "turnover_sha256": "3f81c8f1c9be49826c479567ef4b0ae0e743d458720ac6301a82765bf47c2acf"
+  "reason": "Verify all stance and camera reload combinations, audio output and final graphical repeats",
+  "snapshot_sha256": "d7d4b72a2ec8b44669b5e71214936d95e78aa3903c772ac41b723749b3e6f175",
+  "turnover_sha256": "36c5d571e8c3bb0b2d2b3661c7827bde9b2616bb4cbb8d5b914fa232285397b4"
 }
