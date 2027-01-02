@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Record F02 owner evidence and two missing direct rise checks",
-  "snapshot_sha256": "f214c016cf349d9c175d97ec94c928fb885c50740fb0f8ca6d4e81ae588b3d15",
-  "turnover_sha256": "f7283f4fe85f7e1dc92e707ed655aa1aa87139ba364b1681ae941e031907cbe7"
+  "reason": "Add measured movement, cover, region and pickup trials with regression checks",
+  "snapshot_sha256": "fd710e3162acf9465203334dd2130af85c20da129407b0c18a17093a01403c3e",
+  "turnover_sha256": "c59d92534cad64a3e240174c3ebac5cf04e30f5c747c65010d7cff7d2077e1e6"
 }

@@ -115,6 +115,24 @@ func build(role: String):
         badge.billboard = BaseMaterial3D.BILLBOARD_ENABLED
         badge.outline_size = 8
 
+func overlay(enabled: bool):
+    for key in parts:
+        var zone = parts[key]
+        var box = zone.get_node_or_null("Overlay")
+        if enabled and not box:
+            box = MeshInstance3D.new()
+            box.name = "Overlay"
+            box.mesh = BoxMesh.new()
+            box.mesh.size = zone.get_child(0).shape.size
+            var mat := StandardMaterial3D.new()
+            mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+            mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+            mat.albedo_color = Color("#58c7ff66" if key.begins_with("left") else "#ff954e66" if key.begins_with("right") else "#a0ffbf55")
+            box.material_override = mat
+            zone.add_child(box)
+        if box:
+            box.visible = enabled
+
 func speed() -> float:
     return 1.755 if maxf(legs.left,legs.right) >= 25 else 2.7
 

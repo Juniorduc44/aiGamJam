@@ -106,16 +106,18 @@ func begin_reload() -> bool:
 func finish_reload():
     var before := ammo
     super()
-    standing_shape = movement_shape.shape
-    crawl_box.size = Vector3(.86,.54,2.06)
     copies[slot].mag = ammo
     get_parent().report.record("reload_finish",{"loaded":ammo-before})
     get_parent().report.audio.cue("lock")
     last = "Loaded %d rounds" % (ammo-before)
 
 func _unhandled_input(event):
-    if (crouched or prone) and event.is_action_pressed("dash"):
-        return
+    if active and event.is_action_pressed("dash"):
+        var allow := free_to_move() and dash_cooldown<=0
+        get_parent().report.record("dash",{"allowed":allow,"cooldown":dash_cooldown,"pose":pose()})
+        if not allow:
+            last = "Dash needs standing, grounded and ready"
+            return
     var old_yaw := yaw
     super(event)
     if prone and yaw != old_yaw:
@@ -125,7 +127,9 @@ func _unhandled_input(event):
             if not fits_flat(old_yaw+angle*i/count):
                 yaw = old_yaw
                 rotation.y = yaw
-                get_parent().crawl.note = "Turn blocked   /   Move away from the wall"
+                last = "Turn blocked   /   Move away from the wall"
+                if get_parent().crawl:
+                    get_parent().crawl.note = last
                 break
     if active and event.is_action_pressed("fire"):
         pending = true
@@ -134,6 +138,8 @@ func _physics_process(dt):
     if not active:
         pending = false
         return
+    if Input.is_action_just_pressed("jump"):
+        get_parent().report.record("jump",{"allowed":jump_requested() and is_on_floor(),"pose":pose()})
     var start := position
     super(dt)
     if pending:
@@ -144,7 +150,11 @@ func _physics_process(dt):
         body.crawl_pose(dist)
     elif crouched:
         body.bend_knees()
-    if not third_person:
+    if third_person:
+        body.joints["right arm"].rotation.x = 0 if prone else -1.36-pitch
+        weapon.global_basis = pivot.global_basis.scaled(Vector3.ONE*.58)
+        weapon.global_position = body.parts["right hand"].global_position + pivot.global_basis*Vector3(.04,.07,-.13)
+    else:
         camera.fov = 54 if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) else 82
     if fallback_slide:
         fallback_slide.position.z = .056 if shot_left>.15 or ammo==0 else 0.0
@@ -239,6 +249,28 @@ func pose() -> Dictionary:
         "shot_y":shot_height(),"yaw":yaw,"ammo":ammo}
 
 # Pause forward travel at the two measurements so a held W cannot skip a prompt.
+func free_to_move() -> bool:
+    return is_on_floor() and not prone and not crouched and dash_left<=0
+
+func fast() -> bool:
+    return super() and free_to_move()
+
+func jump_requested() -> bool:
+    return super() and free_to_move()
+
+func request_pose(key: int):
+    var before := pose()
+    var flat := key==KEY_Z and not prone
+    var low := key==KEY_C and not crouched
+    var allowed := is_on_floor() and dash_left<=0 and (fits_flat(yaw) if flat else can_rise(low))
+    if allowed:
+        if flat:
+            lie_down()
+        else:
+            apply_pose(low)
+    last = ("Prone" if prone else "Crouched" if crouched else "Standing") if allowed else "Blocked   /   Check space, ground and dash"
+    get_parent().report.record("posture",{"allowed":allowed,"before":before,"after":pose()})
+
 func guide_stop() -> bool:
     var lane = get_parent().lane
     return lane != null and lane.step in [4,5,15,17] and Input.is_action_pressed("move_forward")
@@ -259,3 +291,16 @@ func lie_down():
     model.position = Vector3(0,.265,.94)
     body.crawl_pose(0)
     set_view(third_person)
+
+func set_view(third: bool) -> void:
+    super(third)
+    if body:
+        show_body()
+        weapon.visible = true
+        weapon.reparent(self if third else camera,false)
+        weapon.transform = Transform3D(Basis.IDENTITY,Vector3(.27,-.26,-.58))
+
+func show_body():
+    model.visible = third_person or get_parent().regions_visible
+    for zone in body.parts.values():
+        zone.get_child(1).visible = third_person

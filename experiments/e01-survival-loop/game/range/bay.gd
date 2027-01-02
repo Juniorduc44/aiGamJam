@@ -10,7 +10,10 @@ var clock := 0.0
 var info_panel: Label
 var result_panel: Label
 var prompt: Label
-var drill_name := ["","ANATOMY","CROSSING","LISTENERS","CLEARANCE","CRAWL"]
+var drill_name := ["CIRCUIT","ANATOMY","CROSSING","LISTENERS","CLEARANCE","CRAWL","COURSE","BENCH","SOLO","PAIR"]
+var course
+var pack_left := 6
+var regions_visible := false
 var crawl
 var lane
 
@@ -50,6 +53,9 @@ func caption(layer: CanvasLayer, y: int, size_px: int, tint: Color) -> Label:
 
 func reset_drill(number: int, retry := false):
     var halfway: bool = retry and drill==4 and lane != null and lane.step==9 and player.crouched and player.third_person
+    if course:
+        course.free()
+        course = null
     if lane and not halfway:
         lane.free()
         lane = null
@@ -75,11 +81,25 @@ func reset_drill(number: int, retry := false):
     player.reset_player()
     player.ammo = mag
     player.reserve = reserve
+    player.body.actor_id = Crypto.new().generate_random_bytes(16).hex_encode()
+    report.record("life",{"id":player.body.actor_id})
+    if drill in [0,6,7,8,9]:
+        course = preload("res://range/course.gd").new()
+        add_child(course)
+        course.build(self)
     previous = player.position
     metres = 0
     player.pending = false
-    player.last = "Fire once and watch both listeners" if drill==3 else "Aim for a named region    /    T resets targets    /    E refills reserve"
+    player.last = "Fire once and watch both listeners" if drill==3 else "C crouch   Z prone   H regions   /   T reset   /   E supply outside Bench and Circuit"
     var spots := [Vector3(0,0,3)]
+    if drill == 6:
+        spots.clear()
+    if drill == 7:
+        spots = [Vector3(0,0,1)]
+    if drill in [8,9,0]:
+        spots = [Vector3(0,0,-6)]
+        if drill==9:
+            spots.append(Vector3(4,0,-2))
     if drill == 1:
         spots.append_array([Vector3(-2.6,0,2),Vector3(2.6,0,1),Vector3(-1.85,0,-2),Vector3(1.85,0,-3),Vector3(2.05,0,-10)])
     if drill == 3:
@@ -107,11 +127,18 @@ func reset_drill(number: int, retry := false):
         var target = preload("res://range/body.gd").new()
         add_child(target)
         target.position = pos
-        target.build("infected" if drill==3 else "trainer")
+        target.build("infected" if drill in [0,3,8,9] else "trainer")
         target.lane = "T%02d" % (subjects.size()+1)
         subjects.append(target)
+    show_regions()
     status = "running"
     Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func show_regions():
+    player.body.overlay(regions_visible)
+    player.show_body()
+    for actor in subjects:
+        actor.overlay(regions_visible)
 
 func noise(at: Vector3, radius: float, reason: String):
     for actor in subjects:
@@ -139,11 +166,12 @@ func _physics_process(dt):
     if player.is_on_floor():
         metres += Vector2(diff.x,diff.z).length()
     if metres >= .75:
+        report.record("footfall",{"metres":metres,"at":report.point(player.position)})
         report.audio.cue("step")
-        noise(player.position,14 if Input.is_action_pressed("sprint") or player.dash_left > 0 else 7,"steps")
+        noise(player.position,14 if player.fast() or player.dash_left > 0 else 7,"steps")
         metres = fmod(metres,.75)
     for actor in subjects:
-        if drill == 3:
+        if actor.kind=="infected":
             actor.step(player,dt)
         else:
             var old: float = actor.position.x
@@ -154,8 +182,15 @@ func _physics_process(dt):
 func _process(_dt):
     info_panel.text = "RANGE   /   %s       HP %d       P%d   %02d / %02d       PRESSES %d    SHOTS %d    HITS %d    KILLS %d" % [drill_name[drill],player.health,player.slot+1,player.ammo,player.reserve,player.presses,player.shots,player.contacts,player.kills]
     result_panel.text = player.art+"   "+player.copies[player.slot].id.left(6)+"     |     "+player.last
-    prompt.text = "1   Anatomy       2   Crossing       3   Listeners       4   Clearance      5   Crawl     E   Refill reserve       T   Fresh targets"
-    if drill==3:
+    prompt.text = "1 Anatomy   2 Crossing   3 Listen   4 Low   5 Crawl   6 Course   7 Bench   8 Solo   9 Pair   0 Circuit   H Regions   T Reset"
+    if drill==6:
+        prompt.text = "C crouch   Z prone   Space jump   /   Teal pass   Gold stop   /   Steps and ramps at outer walls   T reset"
+    if drill==7:
+        prompt.text = "V shoulder   /   Clear the lip   /   "+course.hint()+"   /   F swap   T reset"
+    if drill==0:
+        prompt.text = "Z crawl   /   "+course.hint()+"   /   V shoulder   /   Fire or sneak   /   Q evade   T reset"
+    if drill in [3,8,9]:
+        prompt.text = "B gate   N sound   C/Z low   Q evade   T reset" if drill!=3 else "Q evade   T reset"
         for a in subjects:
             prompt.text += "     %s / %s" % [a.state,a.cue]
     if lane:
@@ -179,12 +214,33 @@ func _unhandled_input(event):
             Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if player.active else Input.MOUSE_MODE_VISIBLE
         elif status!="paused":
             match event.keycode:
-                KEY_1, KEY_2, KEY_3, KEY_4, KEY_5: reset_drill(event.keycode-KEY_0)
+                KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0: reset_drill(event.keycode-KEY_0)
                 KEY_C, KEY_Z:
                     if crawl:
                         crawl.request(event.keycode)
+                    elif not lane and player.active:
+                        player.request_pose(event.keycode)
+                KEY_H:
+                    regions_visible = not regions_visible
+                    show_regions()
+                KEY_B:
+                    if drill in [8,9] and player.active:
+                        course.toggle_gate()
+                KEY_N:
+                    if drill in [8,9] and player.active:
+                        noise(player.position,14,"call")
                 KEY_T: reset_drill(drill,true)
                 KEY_E:
+                    if not player.active:
+                        return
+                    if course and course.tokens:
+                        course.use(false)
+                        return
                     report.record("restock",{"added":72-player.reserve})
                     player.reserve = 72
-                KEY_F: player.swap()
+                KEY_G:
+                    if course and course.tokens and player.active:
+                        course.use(true)
+                KEY_F:
+                    if player.active:
+                        player.swap()

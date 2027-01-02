@@ -4,7 +4,7 @@
 
 **Purpose.** Use the range as a repeatable place to prove that movement, equipment, surroundings and infected behave consistently. A player should be able to predict what will happen, explain what happened and repeat it deliberately. Keep the setting, story, win conditions and final balance open.
 
-**Resume here.** Owner accepts the partial F01 trial. Check supplemental F02 direct rises next. The long hold remains unverified by the owner. Reuse F00 as a regression control. See the table for recorded status. No implementation is implied. Use the table as the single progress record. On a run, replace its status with a link to the dated evidence and name the next unresolved step. Earlier [Glock and Crossing observations](../analysis/foundation-review.md) inform the controls. They do not close any row.
+**Resume here.** [Field sheet and results](e02-range/foundation.md). Continue at F10. Keep F00–02 as controls. Owner accepted partial F01. Direct Z rises remain open for owner review.
 
 ## Choose the next playable change
 
@@ -32,13 +32,13 @@ The arrows show the normal order. Use the prerequisites below to run independent
 | F00 | Reconstruct a baseline input and result | E02 | X03, X04, X27 | [PASS for F00](../setup/graphics.md#f00-input-and-replay-evidence) |
 | F01 | Stand and crouch in a clearance lane | F00 | X17, X26 | [19/19 replay, owner trial partial](e02-range/clearance.md) |
 | F02 | Go prone, crawl and rise safely | F01 | X17, X26 | [14 of 14 replay, owner 12 of 14](e02-range/crawl.md) |
-| F03 | Combine movement, transitions and interruptions | F02 | X26 | NOT_TESTED |
-| F04 | Traverse a measured obstacle course | F03 | X19, X26 | NOT_TESTED |
-| F05 | Aim and change view against cover | F02 | X06, X25 | NOT_TESTED |
-| F06 | Verify pose and region hits on both bodies | F03, F05 | X05, X07, X17 | NOT_TESTED |
-| F07 | Fit and operate a weapon in both views | F05, F06 | X02, X20 | NOT_TESTED |
-| F08 | Exercise weapon decisions and ammunition | F07 | X03, X04, X06, X21 | NOT_TESTED |
-| F09 | Reach, use and release a test object | F04, F08 | X22 | NOT_TESTED |
+| F03 | Combine movement, transitions and interruptions | F02 | X26 | [Automated subset, REVIEW](e02-range/foundation.md) |
+| F04 | Traverse a measured obstacle course | F03 | X19, X26 | [Automated subset, REVIEW](e02-range/foundation.md) |
+| F05 | Aim and change view against cover | F02 | X06, X25 | [Automated subset, REVIEW](e02-range/foundation.md) |
+| F06 | Verify pose and region hits on both bodies | F03, F05 | X05, X07, X17 | [Automated subset, REVIEW](e02-range/foundation.md) |
+| F07 | Fit and operate a weapon in both views | F05, F06 | X02, X20 | [Automated subset, REVIEW](e02-range/foundation.md) |
+| F08 | Exercise weapon decisions and ammunition | F07 | X03, X04, X06, X21 | [Automated subset, REVIEW](e02-range/foundation.md) |
+| F09 | Reach, use and release a test object | F04, F08 | X22 | [Automated subset, REVIEW](e02-range/foundation.md) |
 | F10 | Isolate sight, hearing and memory | F04, F06 | X10, X11, X18 | NOT_TESTED |
 | F11 | Follow a remembered point around obstacles | F10 | X13, X19 | NOT_TESTED |
 | F12 | Receive, evade and block one strike | F06, F11 | X12, X13 | NOT_TESTED |

@@ -98,7 +98,9 @@ engine="$(cd -- "$(dirname -- "$engine")" && pwd -P)/$(basename -- "$engine")"
 printf 'Godot: %s\nVersion: %s\nProject: %s\n' "$engine" "$("$engine" --version)" "$project"
 case "$mode" in
     --diagnose) exit 0 ;;
-    --range-test) exec "$engine" --headless --fixed-fps 60 --path "$project" --script res://range/check.gd ;;
+    --range-test)
+        "$engine" --headless --fixed-fps 60 --path "$project" --script res://range/check.gd
+        exec "$engine" --headless --fixed-fps 60 --path "$project" --script res://range/foundation_test.gd ;;
     --test) exec "$engine" --headless --path "$project" --script res://tests/smoke.gd ;;
     --import) exec "$engine" --headless --path "$project" --editor --import --quit ;;
 esac

@@ -20,3 +20,7 @@ builds/
 # Private local F8 reports
 logs/
 .local-assets/
+
+# Owner-supplied private range sources
+/experiments/compact-prop_38.blend*
+/experiments/compact-prop_38.glb

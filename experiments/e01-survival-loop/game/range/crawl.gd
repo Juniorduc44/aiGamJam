@@ -101,6 +101,12 @@ func show_progress():
     bay_ref.info_panel.text = "F02   /   CRAWL       %s       %s PERSON       %02d / %d" % [pose_name,"THIRD" if p.third_person else "FIRST",done.size(),TASKS.size()]
     bay_ref.result_panel.text = note+"     |     Any order   /   T keeps checks"
     bay_ref.prompt.text = "Complete   /   F8 to save your test"
+    if inside() and p.prone and not done.has("deny_up"):
+        bay_ref.prompt.text = "Stay under the roof   /   Tap Z to try standing, then C to try crouching"
+        return
+    if entered and p.prone and done.has("exit") and not done.has("stand"):
+        bay_ref.prompt.text = "Tap Z now to stand directly from prone"
+        return
     for task in TASKS:
         if not done.has(task):
             bay_ref.prompt.text = TASKS[task]

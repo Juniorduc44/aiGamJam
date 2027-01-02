@@ -1,0 +1,142 @@
+extends Node3D
+
+const TEAL := Color("#38d4c6")
+const GOLD := Color("#ffb44f")
+const SLATE := Color("#374856")
+var bay
+var tokens := []
+var held = null
+var gate
+var lip
+
+func solid(at: Vector3, size: Vector3, tint := SLATE):
+    var wall = bay._solid(at,size,tint)
+    wall.reparent(self)
+    return wall
+
+func label(text: String, at: Vector3, tint := TEAL):
+    var sign_node = bay._label3d(self,text,at,tint)
+    sign_node.pixel_size = .004
+    return sign_node
+
+func build(scene):
+    bay = scene
+    match bay.drill:
+        6:
+            bay.player.position.z = 2
+            for i in 8:
+                var spoke = bay._mesh_box(self,Vector3(0,.022,-1.25).rotated(Vector3.UP,i*PI/4)+Vector3.BACK*2,Vector3(.04,.012,2.5),TEAL)
+                spoke.rotation.y = i*PI/4
+            for i in 2:
+                var x := 3.0 if i else -3.0
+                var gap := .50 if i else 1.4
+                var tint := GOLD if i else TEAL
+                for side in [-1,1]:
+                    solid(Vector3(x+side*(.5+gap/2),1,-1.5),Vector3(1,2,.4))
+                label("%.2f m"%gap,Vector3(x,2.3,-1.5),tint)
+                x = 7.5 if i else -7.5
+                var h := 1.2 if i else .18
+                solid(Vector3(x,h/2,-8),Vector3(3,h,2),tint)
+                if not i:
+                    ramp(x,-6.70,20,.74,tint)
+                label("%.2f m"%h,Vector3(x,h+.4,-7),tint)
+                ramp(x,-13,65 if i else 20,3,tint)
+                label("65°" if i else "20°",Vector3(x,3,-13),tint)
+        7:
+            lip = solid(Vector3(0,.74,6.3),Vector3(1.25,1.48,.34))
+            token("tag",Vector3(-1,.28,6.85))
+            token("ammo",Vector3(1,.28,6.85))
+            for side in [-1,1]:
+                solid(Vector3(side*2.25,1,4.5),Vector3(1.8,2,.32))
+        8,9:
+            for side in [-1,1]:
+                solid(Vector3(side*6.45,1.3,1),Vector3(11,2.6,.4))
+            gate = solid(Vector3(0,1.3,1),Vector3(1.9,2.6,.4),GOLD)
+            gate.position.y = 4.2
+            label("B   /   GATE",Vector3(0,2.8,1.25),GOLD)
+        0:
+            solid(Vector3(0,.8,4.7),Vector3(3,.24,2),GOLD)
+            for side in [-1,1]:
+                solid(Vector3(side*1.55,.4,4.7),Vector3(.12,.8,2))
+            token("tag",Vector3(-.55,.25,1.35))
+            lip = solid(Vector3(0,.74,-.45),Vector3(1.25,1.48,.34))
+
+func ramp(x: float, z: float, angle: float, length_m: float, tint: Color):
+    var a := deg_to_rad(angle)
+    var block = solid(Vector3(x,sin(a)*length_m/2-.085,z),Vector3(3,.12,length_m),tint)
+    block.rotation.x = a
+
+func token(kind: String, at: Vector3):
+    var obj = bay._mesh_box(self,at,Vector3(.32,.34,.32),TEAL if kind=="tag" else GOLD)
+    var sign_node = label(kind.to_upper(),at+Vector3.UP*.41)
+    sign_node.reparent(obj)
+    tokens.append({"id":Crypto.new().generate_random_bytes(8).hex_encode(),"kind":kind,"node":obj})
+
+func focus() -> Dictionary:
+    var p = bay.player
+    var eye: Vector3 = p.position+Vector3.UP*p.shot_height()
+    var best := 2.001
+    var result := {"reason":"out of reach"}
+    for item in tokens:
+        var delta: Vector3 = item.node.position-p.position
+        var distance := Vector2(delta.x,delta.z).length()
+        if distance > 2 or distance >= best:
+            continue
+        if p.body.blocked(eye,item.node.position):
+            if not result.has("item"):
+                result.reason = "blocked"
+            continue
+        result = {"item":item,"reason":"ready"}
+        best = distance
+    return result
+
+func use(drop: bool):
+    var p = bay.player
+    var found := focus()
+    var result := {"action":"drop" if drop else "take","added":0,"accepted":false,"before":p.reserve}
+    if drop:
+        var at: Vector3 = p.position-p.basis.z*.85+Vector3.UP*.28
+        if not held:
+            result.reason = "empty hands"
+        elif p.body.blocked(p.position+Vector3.UP*.28,at-p.basis.z*.18):
+            result.reason = "blocked"
+        else:
+            held.node.position = at
+            held.node.show()
+            result.id = held.id
+            result.accepted = true
+            result.reason = "dropped "+held.kind
+            held = null
+    elif held:
+        result.reason = "already carrying"
+    elif found.has("item"):
+        held = found.item
+        held.node.hide()
+        result.id = held.id
+        result.accepted = true
+        result.reason = "took "+held.kind
+        if held.kind=="ammo":
+            result.added = mini(bay.pack_left,72-p.reserve)
+            bay.pack_left -= result.added
+            p.reserve += result.added
+    else:
+        result.reason = found.reason
+    result.after = p.reserve
+    p.last = result.reason+"   /   +%d rounds"%result.added
+    bay.report.record("object",result)
+
+func hint() -> String:
+    if held:
+        return "G   drop "+held.kind
+    var found := focus()
+    return "E   take "+found.item.kind if found.has("item") else found.reason
+
+func toggle_gate():
+    var closing: bool = gate.position.y>3
+    if closing:
+        for actor in [bay.player]+bay.subjects:
+            if absf(actor.position.z-1)<1.4 and absf(actor.position.x)<2:
+                bay.player.last = "Gate occupied"
+                return
+    gate.position.y = 1.3 if closing else 4.2
+    bay.report.record("gate",{"closed":closing})

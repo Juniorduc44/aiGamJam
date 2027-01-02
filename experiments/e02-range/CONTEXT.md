@@ -4,11 +4,13 @@
 
 [Foundation plan](../foundation-plan.md) · [Review F8 exports](../../analysis/CONTEXT.md) · [First session findings](../../analysis/range-review.md)
 
-## Try five drills
+## Range drills
+
+[Foundation field sheet](foundation.md) · 6 movement course · 7 cover and pickups · H diagnostic regions · C crouch · Z prone outside the guided clearance lesson.
 
 **5 · Crawl.** [Prone movement and clearance](crawl.md). Tap Z to lie down or stand, C to crouch.
 
-**4 · Clearance.** [Playable crouch checklist and results](clearance.md). C toggles posture here only.
+**4 · Clearance.** [Playable crouch checklist and results](clearance.md). C toggles crouch.
 
 Run `bash play.sh` (or `bash play.sh --range`) from the repo or ZIP. These are independent of the [first extraction run](../e01-survival-loop/playtest.md). A new drill restores health and replaces targets. Rounds spent stay spent. T repeats the current drill. E restores reserve only.
 
@@ -35,7 +37,7 @@ The supplied *Zombie Survival | Mechanics, character builds and Competitive Dive
 
 ## Verification · 2027-01-02
 
-Run `bash play.sh --range-test`. [Checks](../e01-survival-loop/game/range/check.gd) passed 64 assertions with the default proxy. These include 38 region-centre rays from opposite directions, one actual reticle chest hit, a lethal head hit, dry fire, separate magazines, reload interruption, cover, memory, route around a divider, disengagement and a dodge. Centre rays isolate the boxes. Manual aiming at every moving part remains a human test. A generated single-mesh GLB fixture passed the extra import assertion. The actual Glock binary was unavailable here.
+Run `bash play.sh --range-test`. [Checks](../e01-survival-loop/game/range/check.gd) passed 64 assertions with the default proxy. These include 38 region-centre rays from opposite directions, one actual reticle chest hit, a lethal head hit, dry fire, separate magazines, reload interruption, cover, memory, route around a divider, disengagement and a dodge. Centre rays isolate the boxes. Manual aiming at every moving part remains a human test. A generated single-mesh GLB fixture passed the extra import assertion. These historical checks preceded the private preview.
 
 [Scene](../e01-survival-loop/game/range/bay.tscn) · [Drill controller](../e01-survival-loop/game/range/bay.gd) · [Shared body and sensing](../e01-survival-loop/game/range/body.gd) · [Pistol and traces](../e01-survival-loop/game/range/sidearm.gd) · [Local model preview](../e01-survival-loop/game/preview-glock.sh) · [Capture script](../e01-survival-loop/game/range/capture.gd)
 

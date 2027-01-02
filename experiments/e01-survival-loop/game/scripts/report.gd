@@ -72,7 +72,7 @@ func observe(force := false):
             positions[str(a.get_instance_id())] = point(a.position)
     if sample and (force or scene.status=="running"):
         last_sample = now
-        if ranged and scene.drill in [4,5]:
+        if ranged:
             record("pose",p.pose())
         record("movement",{"at":point(p.position),"velocity":point(p.velocity),"aim":point(-p.camera.global_basis.z),"actors":positions,"fps":Engine.get_frames_per_second()})
 
@@ -98,7 +98,7 @@ func _input(event):
             if DirAccess.make_dir_recursive_absolute(folder)!=OK or OS.shell_open(folder)!=OK:
                 note("Open logs/ beside play.sh manually")
             return
-        if event.keycode in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_F,KEY_T,KEY_E,KEY_ESCAPE]:
+        if event.keycode in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_6,KEY_7,KEY_8,KEY_9,KEY_0,KEY_H,KEY_B,KEY_N,KEY_G,KEY_C,KEY_Z,KEY_F,KEY_T,KEY_E,KEY_ESCAPE]:
             record("control",{"key":OS.get_keycode_string(event.keycode),"status":scene.status})
     if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_RIGHT:
         record("zoom",{"held":event.pressed})

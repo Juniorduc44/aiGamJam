@@ -157,7 +157,7 @@ func _physics_process(delta: float) -> void:
             finish_reload()
     var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
     var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-    var speed := 8.0 if Input.is_action_pressed("sprint") else 5.3
+    var speed := 8.0 if fast() else 5.3
     if prone:
         speed = 1.45
     elif crouched:
@@ -167,17 +167,24 @@ func _physics_process(delta: float) -> void:
         speed = 18.0
     if guide_stop():
         speed = 0
-    velocity.x = move_toward(velocity.x, direction.x * speed, delta * 42.0)
-    velocity.z = move_toward(velocity.z, direction.z * speed, delta * 42.0)
+    var horizontal := Vector2(velocity.x,velocity.z).move_toward(Vector2(direction.x,direction.z)*speed,delta*42)
+    velocity.x = horizontal.x
+    velocity.z = horizontal.y
     if not is_on_floor():
         velocity.y -= 19.0 * delta
-    elif not prone and not crouched and Input.is_action_just_pressed("jump"):
+    elif jump_requested():
         velocity.y = 5.7
     else:
         velocity.y = -0.15
     move_and_slide()
     if Input.is_action_pressed("fire") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
         try_fire()
+
+func fast() -> bool:
+    return Input.is_action_pressed("sprint")
+
+func jump_requested() -> bool:
+    return Input.is_action_just_pressed("jump")
 
 func guide_stop() -> bool:
     return false

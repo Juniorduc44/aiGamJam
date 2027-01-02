@@ -155,6 +155,7 @@ def check_crawl(events, metrics, findings):
             entered = True
     if started:
         metrics["F02_checks"] = f"{len(done)}/{len(CRAWL)}"
+        metrics["F02_observed"] = sorted(done)
         missing = [name for name in CRAWL if name not in done]
         findings.append("NOT_TESTED — F02 " + ", ".join(missing) if missing else "PASS — F02 recorded actions")
 
@@ -166,6 +167,10 @@ def check_range(events, state, archive, metrics, findings):
             "Interaction history differs from timeline")
     require(json.loads(archive.read("incoming.json")) == incoming,
             "Incoming history differs from timeline")
+    lives = {e["drill_id"]: e["data"]["id"] for e in events if e["type"] == "life"}
+    if lives:
+        require(len(set(lives.values())) == len(lives) and lives[state["drill_id"]] == state["player"],
+                "Stale player life")
     drills = Counter()
     victims = set()
     kills = Counter()
@@ -175,7 +180,7 @@ def check_range(events, state, archive, metrics, findings):
         d = event["data"]
         where = f"Event {event['seq']}"
         require(d["press"] == press and d["drill"] == event["drill_id"]
-                and d["source"] == state["player"], where + " inconsistent press or identity")
+                and d["source"] == (lives[d["drill"]] if lives else state["player"]), where + " inconsistent press or identity")
         if event["type"] == "rejected":
             require("attack" not in d and d["rejected"] in
                     ("Cooldown", "Empty  /  R to reload", "Reloading"), where + " invalid rejection")
@@ -286,7 +291,11 @@ def scan(paths):
         key = result["session"]
         if key not in latest or latest[key]["export"] < result["export"]:
             latest[key] = result
-    return dict(archives=len(paths), sessions=list(latest.values()), failures=failures)
+    report = dict(archives=len(paths), sessions=list(latest.values()), failures=failures)
+    trials = [r["metrics"]["F02_observed"] for r in latest.values() if "F02_observed" in r["metrics"]]
+    if len(trials) > 1:
+        report["F02_missing_across_sessions"] = sorted(set(CRAWL).difference(*trials))
+    return report
 
 
 def main():
@@ -309,6 +318,8 @@ def main():
                 print(" ", key, value if value is not None else "N/A")
             for finding in row["findings"]:
                 print(" ", finding)
+        if "F02_missing_across_sessions" in report:
+            print("F02 missing across sessions (independent evidence)", report["F02_missing_across_sessions"])
         if not paths:
             print("NOT_TESTED — Supply an F8 ZIP or directory.")
     return 2 if not paths else int(bool(report["failures"]))
