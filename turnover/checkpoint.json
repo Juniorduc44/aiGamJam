@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "kind": "material",
-  "reason": "BZ02 worker GLB, rig and comparison evidence, VR 0.3 build sheet and studio lighting trial",
-  "snapshot_sha256": "6b48eefcba6d23ac996f93fb441d0e3a21fa7f0fa536b4f064e54719ce82e15a",
-  "turnover_sha256": "415181ea18c5ace9cb314fde3fa7c366c8840e43f513b5f050b6c0f2b2e8b02a"
+  "kind": "handoff",
+  "reason": "Frame-only Astra trial with verified four-view baseline, comparison runner and final SOP replay criteria",
+  "snapshot_sha256": "fd23c4b49f8ae4ae07536f957b56627114d2f8dfd680bcf146794928d46cd8e9",
+  "turnover_sha256": "1499387ca6da4ad035a00cbe745f3ef1d2065360df7b7c28cfebce101a257dbb"
 }

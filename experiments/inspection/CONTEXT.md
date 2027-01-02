@@ -36,3 +36,5 @@ Godot 4.8 reported 761,788 triangles summed across all model meshes with repeate
 Run `bash play.sh --test` to include [viewer checks](game/check.gd). Verified 42 selection transitions, the isolated visibility of each piece, motion data and return to assembled state. Screenshots were captured from Godot on X11 software OpenGL. An injected F8 press in a disposable copy produced a root log with 42 entries and the requested selection. Local GPU performance and owner visual acceptance remain open.
 
 [Start here](../../START_HERE.md) · [Turnover](../../turnover/current.md)
+
+[Frame-only trial and reproducibility requirements](astra-frame.md)

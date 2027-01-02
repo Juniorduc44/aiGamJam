@@ -1,8 +1,8 @@
-# Experimental turnover 008
+# Experimental turnover 009
 
-BZ02 · 2027-01-02 · experimental only. [Infected worker](../experiments/blood-zombie/worker.md) runs with `bash play.sh --worker`. Blender GLB, 19 regions, walk in place, chest hit and recovery, F8 snapshot and X11 captures checked. [VR 0.3 build sheet](../quality/asset-build.md) sets trial budgets. Studio lighting updated. Next review shoulder seams and foot contact, then test gameplay camera and crowd performance when authorized. R2 acceptance remains open. Main unchanged.
+**Active handoff · Frame only · 2027-01-02.** On experimental follow [Astra trial 01](../experiments/inspection/astra-frame.md). Four locked control views reproduced byte for byte on Godot 4.8 software OpenGL. Next capture a local control before editing, improve the visual frame alone, test and deliver a clean-replay SOP. R2 and owner acceptance pending. Worker and other pieces are outside this task. No changes to main or skeleton.
 
-Date — 2027-01-02. Branch experimental. Prior published checkpoint 5c5367e76e006c40427ab6ed9d8cc380adfcce76ea6e0c1f721d207c75400e8d. Skeleton baseline 3622d5e23c65f0eb2c65b60b7c7a53e24c8dd03753371b0b2c7aac4195d1f0ec.
+Date — 2027-01-02. Branch experimental. Prior published checkpoint 23d85c04b5ab82386dfa0cd32c0906d7e5675719bf3bff1ae9988a5be41ed1a8. Skeleton baseline 3622d5e23c65f0eb2c65b60b7c7a53e24c8dd03753371b0b2c7aac4195d1f0ec.
 
 Read [START_HERE](../START_HERE.md). [Plan](../experiments/blood-zombie/CONTEXT.md) · [Identity contract](../experiments/blood-zombie/character-records.md) · [state](../project/current-state.md) · [README](../README.md).
 

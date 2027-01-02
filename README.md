@@ -1,5 +1,7 @@
 # Experimental — Character lab and parts studio
 
+[Active frame-only trial and replay instructions](experiments/inspection/astra-frame.md) · [Locked baseline](experiments/inspection/views/trial-base/side.png)
+
 An isolated Godot 4.8 observation range for developing our own characters and zombies. The branch starts from the reusable ICM skeleton and contains no main-game extraction or firing-range content. Do not merge it into main.
 
 [Start here](START_HERE.md) · [Experiment plan](experiments/blood-zombie/CONTEXT.md) · [Identity contract](experiments/blood-zombie/character-records.md) · [Turnover](turnover/current.md)
