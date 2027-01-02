@@ -270,7 +270,7 @@ func _unhandled_input(event):
                         course.toggle_gate()
                 KEY_N:
                     if drill in [8,9] and player.active:
-                        noise(player.position,14,"call")
+                        noise(player.position,22,"call")
                 KEY_T: reset_drill(drill,true)
                 KEY_E:
                     if not player.active:

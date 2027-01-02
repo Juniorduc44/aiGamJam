@@ -56,7 +56,7 @@ Six mannequins now occupy a seven-lane indoor hall. **F8** saves a private ZIP i
 | 2 | Track a crossing target | The hit regions move with the limbs |
 | 3 | Fire once or sneak past the two listeners | Each enemy reacts to its own evidence |
 
-**F** swaps pistols, **E** refills reserve ammo, and **T** resets targets. The range uses a placeholder pistol. [See the chest-hit screenshot, controls and test results](experiments/e02-range/CONTEXT.md).
+**F** swaps pistols, **E** refills reserve ammo outside 7 and 0, and **T** resets targets. The range uses the private compact prop when available and a trainer otherwise. [See the chest-hit screenshot, controls and test results](experiments/e02-range/CONTEXT.md).
 
 ## One route, two finishes
 

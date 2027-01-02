@@ -33,6 +33,7 @@ func run():
     p = bay.player
     await mobility()
     await traversals()
+    await camera_clearance()
     await anatomy()
     await items()
     await observers()
@@ -242,7 +243,8 @@ func observers():
     bay.reset_drill(8)
     key(KEY_B)
     var actor = bay.subjects[0]
-    actor.remember(p.position,"call")
+    key(KEY_N)
+    verify(actor.cue=="call" and actor.memory.z==8,"N heard from closed gate spawn")
     await frames(1330)
     verify(actor.state=="quiet" and actor.plans<=88,"search budget and expiry")
     bay.noise(p.position,34,"shot")
@@ -260,6 +262,12 @@ func observers():
         verify(actor.position.z> -4.3 and actor.position.z< -4,"measured impairment")
         await frames(235)
         verify(actor.position.z>1,"impaired route")
+    bay.reset_drill(8)
+    actor = bay.subjects[0]
+    actor.rotation.y = PI
+    actor.remember(Vector3.ZERO,"call")
+    await frames(10)
+    verify(actor.position.z> -6,"valid goal at origin")
     bay.reset_drill(8)
     actor = bay.subjects[0]
     var screen = bay.course.solid(Vector3(-.4,1.05,6),Vector3(1.2,2.1,.1))
@@ -419,3 +427,27 @@ func traversals():
     verify(p.reload_left==0 and not p.pending,"interrupt on reset")
     p.ammo = 12
     p.copies[p.slot].mag = 12
+
+func camera_clearance():
+    for code in [0,KEY_C,KEY_Z]:
+        bay.reset_drill(1)
+        await place(1.08 if code==KEY_Z else 1.2,8)
+        if code:
+            key(code)
+        for third in [true,false]:
+            p.set_view(third)
+            await frames(5)
+            verify(p.camera.global_position.x<1.5,"shoulder wall clearance")
+            var point := PhysicsPointQueryParameters3D.new()
+            point.position = p.camera.global_position
+            point.collision_mask = 1
+            verify(p.get_world_3d().direct_space_state.intersect_point(point).is_empty(),"camera outside wall")
+    for drill in [4,5]:
+        bay.reset_drill(drill)
+        await frames(12)
+        key(KEY_C if drill==4 else KEY_Z)
+        await place(0,3)
+        for third in [true,false]:
+            p.set_view(third)
+            await frames(5)
+            verify(p.camera.global_position.y<(1.5 if drill==4 else .78),"low roof camera")

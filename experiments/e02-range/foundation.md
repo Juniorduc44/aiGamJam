@@ -46,3 +46,9 @@ Use `bash _tools/gpu_lab.sh circuit` on the [private display](../../setup/graphi
 | 120 | 618 | 119.97–120.17 | 8.26–8.32 | 10.62–11.11 |
 
 Human review is pending for all new drills. Machine coverage does not exhaust every approach angle, frame, pose combination, limb silhouette or manual visual judgment. Restore the previous checkpoint for comparison in a separate checkout. No save format changed.
+
+## Regression follow-up · 2027-01-02
+
+On 4e87540 plus local corrections the graphical E01 fight replay reached only two cells. The shared controller's new vector acceleration changed the route. Restored E01 axis acceleration, kept vector acceleration in the range and retried the same replay. Combat won all three cells in 13.18 simulation seconds with two shots, evasion won in 12.38 with none. E01 capture and all 23 smoke checks passed.
+
+Added camera probes near the side wall and under both roofs. The rear spring arm now gets a lateral clearance check for its pivot. The N test sound reaches 22 m before the cover multiplier so it can be heard from spawn through the closed gate. A remembered coordinate at the origin is now a valid goal. The [range suite](../e01-survival-loop/game/play.sh) passed with both visuals. Each run included 502 foundation and 11 circuit checks, plus 78 range and 79 prop checks for the trainer or 79 range and 97 prop checks for the supplied GLB. Both headless variants reproduced the earlier circuit ticks and endpoints. The [NVIDIA replay](../../setup/graphics.md#foundation-and-compact-prop-replay--2027-01-02) covered mouse aim, reload cancellation, a pickup, a drop, a gate change and an incoming strike in one report. Six launcher and 34 tool tests passed. Four newly generated reports across two sessions and four earlier owner sessions passed consistency checks. No additional owner trial inferred.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Bind private compact prop controls to sight, slide, reload and sound states",
-  "snapshot_sha256": "a3d2ce2c527f92ba46650477c28790b30a9e76341d15c93b0bbff2a2762e8e81",
-  "turnover_sha256": "c3e912354bc9e0f2458371b708519d4db5554f4e2d5510c1abd1c2078e98cb1f"
+  "reason": "Isolate range acceleration and verify live controls, shoulder clearance and prop reports",
+  "snapshot_sha256": "239f81d32a7181aa5ef4b14a9219d3381de3bf5818ac9a220a22c33ef3be7e39",
+  "turnover_sha256": "3f81c8f1c9be49826c479567ef4b0ae0e743d458720ac6301a82765bf47c2acf"
 }

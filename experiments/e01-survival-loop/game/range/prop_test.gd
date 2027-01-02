@@ -58,6 +58,8 @@ func run():
     if v.compact:
         stop = p.imported.find_child("Slide stop assembly",true,false)
         rest = stop.transform
+    aim(true)
+    await frames(13)
     for n in 12:
         verify(fire(),"live round")
         await frames(3)
@@ -66,7 +68,9 @@ func run():
         if v.compact:
             verify(v.trigger.transform!=v.home[v.trigger] and stop.transform==rest,"trigger and fixed stop")
         if n==0:
+            verify(p.history.back().aimed and p.history.back().get("region")=="chest","aimed chest")
             await capture("cycle")
+            aim(false)
         verify(not fire(),"cooldown")
         await frames(14)
         verify(v.locked==(n==11) and v.travel==float(n==11),"return or lock")

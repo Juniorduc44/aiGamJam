@@ -6,8 +6,8 @@ r="$PWD/.verification/graphics"
 game="$PWD/experiments/e01-survival-loop/game"
 mode=${1:-capture}
 case "$mode" in
-    capture|input|crawl|clearance|fight|evade|benchmark|prop|circuit|vulkan) ;;
-    *) echo 'Usage: bash _tools/gpu_lab.sh [capture|input|crawl|clearance|fight|evade|benchmark|prop|circuit|vulkan]' >&2; exit 2 ;;
+    capture|input|controls|crawl|clearance|fight|evade|benchmark|prop|circuit|vulkan) ;;
+    *) echo 'Usage: bash _tools/gpu_lab.sh [capture|input|controls|crawl|clearance|fight|evade|benchmark|prop|circuit|vulkan]' >&2; exit 2 ;;
 esac
 if [[ ! -x "$r/x11/Xvfb" || ! -x "$r/vgl/opt/VirtualGL/bin/vglrun" || ! -f "$r/nvidia/nvidia_icd.json" ]]; then
     echo 'Missing private runtime. See setup/graphics.md.' >&2
@@ -51,13 +51,26 @@ case "$mode" in
 esac
 log="$out/run.log"
 case "$mode" in
-    input|crawl|clearance)
+    input|controls|crawl|clearance)
         "${cmd[@]}" res://range/bay.tscn >"$log" 2>&1 &
         child=$!
         window=$(timeout 15 xdotool search --sync --onlyvisible --pid "$child" | tail -1)
         xdotool windowfocus "$window"
         sleep 2
-        if [[ "$mode" == clearance || "$mode" == crawl ]]; then
+        if [[ "$mode" == controls ]]; then
+            xdotool mousedown 3
+            sleep .45
+            xdotool click 1
+            xdotool mouseup 3
+            sleep .3
+            for key in r f f 6 c z v h h 7 e g 9 b n 8; do
+                xdotool key "$key"
+                sleep .18
+            done
+            sleep 7
+            xdotool key 0
+            sleep .25
+        elif [[ "$mode" == clearance || "$mode" == crawl ]]; then
             tap_key() { xdotool key "$1"; sleep .2; }
             hold_key() { xdotool keydown "$1"; sleep "$2"; xdotool keyup "$1"; sleep .2; }
             if [[ "$mode" == crawl ]]; then
@@ -95,7 +108,11 @@ case "$mode" in
         for i in {1..50}; do compgen -G "$out/*.zip" >/dev/null && break; sleep .1; done
         cat "$log"
         python3 _tools/evaluate_logs.py "$out" | tee "$out/evaluation.txt"
-        if [[ "$mode" == clearance ]]; then
+        if [[ "$mode" == controls ]]; then
+            for check in "aimed_shots 1" "interrupted_reloads 1" "landed 1" "drops 1" "posture 2" "gate 1" "drills [0, 1, 6, 7, 8, 9]"; do
+                grep -Fxq "  $check" "$out/evaluation.txt"
+            done
+        elif [[ "$mode" == clearance ]]; then
             grep -q "F01_steps 19/19" "$out/evaluation.txt"
         elif [[ "$mode" == crawl ]]; then
             grep -q "F02_checks 14/14" "$out/evaluation.txt"

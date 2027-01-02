@@ -109,7 +109,8 @@ func finish_reload():
     var before := ammo
     super()
     copies[slot].mag = ammo
-    get_parent().report.record("reload_finish",{"loaded":ammo-before})
+    get_parent().report.record("reload_finish",{"loaded":ammo-before,"item":copies[slot].id,
+        "before":before,"after":ammo,"reserve":reserve})
     if before==0:
         visual.release_time = 0
         get_parent().report.audio.cue("lock")
@@ -150,6 +151,8 @@ func _physics_process(dt):
     super(dt)
     if pending:
         try_fire()
+    if third_person:
+        shoulder_clearance()
     var dist := Vector2(position.x-start.x,position.z-start.z).length()
     body.animate(dist,dt)
     if prone:
@@ -202,6 +205,7 @@ func try_fire() -> bool:
     elif hit:
         last = "Surface hit"
     info.result = last
+    info.ammo_before = ammo+1
     info.ammo_after = ammo
     info.aimed = visual.blend>.95
     info.locked = ammo==0
@@ -249,9 +253,21 @@ func pose() -> Dictionary:
         "eye":pivot.position.y,"camera_y":camera.global_position.y,
         "shot_y":shot_height(),"yaw":yaw,"ammo":ammo}
 
-# Pause forward travel at the two measurements so a held W cannot skip a prompt.
+# A spring arm only sweeps backward. Keep its shoulder pivot out of nearby walls.
+func shoulder_clearance():
+    var base := global_position+Vector3.UP*pivot.position.y
+    var offset := .24 if prone else .38
+    var query := PhysicsRayQueryParameters3D.create(base,base+global_basis.x*(offset+.13),1)
+    var hit := get_world_3d().direct_space_state.intersect_ray(query)
+    pivot.position.x = maxf(0,base.distance_to(hit.position)-.13) if hit else offset
+
 func free_to_move() -> bool:
     return is_on_floor() and not prone and not crouched and dash_left<=0
+
+func accelerate(direction: Vector3, speed: float, delta: float):
+    var horizontal := Vector2(velocity.x,velocity.z).move_toward(Vector2(direction.x,direction.z)*speed,delta*42)
+    velocity.x = horizontal.x
+    velocity.z = horizontal.y
 
 func fast() -> bool:
     return super() and free_to_move()
@@ -272,6 +288,7 @@ func request_pose(key: int):
     last = ("Prone" if prone else "Crouched" if crouched else "Standing") if allowed else "Blocked   /   Check space, ground and dash"
     get_parent().report.record("posture",{"allowed":allowed,"before":before,"after":pose()})
 
+# Pause forward travel at the two measurements so a held W cannot skip a prompt.
 func guide_stop() -> bool:
     var lane = get_parent().lane
     return lane != null and lane.step in [4,5,15,17] and Input.is_action_pressed("move_forward")

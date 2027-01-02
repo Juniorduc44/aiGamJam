@@ -40,3 +40,7 @@ Use the [evaluation standard](evaluation-standard.md) and [first review](range-r
 
 ## Check
 A reader can trace each conclusion to a mode, export, metric and scope, distinguish missing coverage from failure and identify the next drill. No automatic QA dispositions or design approvals.
+
+## Compact prop follow-up
+
+With presentation telemetry the evaluator compares live shot and dry audio totals with decisions. Use aimed_shots for committed aimed fire. aim_sampled only represents sampled frames and can miss a short hold. Compare last_rounds, interrupted_reloads and mechanical_audio separately. A rapid reset or swap can interrupt a delayed effect. Older exports lack some of these fields. Review the [compact prop cases](../experiments/compact-prop-plan.md) and [player pass](../experiments/e02-range/foundation.md#player-pass) before deciding what to repeat.

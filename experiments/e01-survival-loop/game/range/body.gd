@@ -18,6 +18,7 @@ var last_part: MeshInstance3D
 var badge: Label3D
 var stride := 0.0
 var detour := Vector3.ZERO
+var has_route := false
 var retry := 0.0
 var plans := 0
 var strike_id := ""
@@ -217,9 +218,10 @@ func clear_path(a: Vector3, b: Vector3) -> bool:
 func plan():
     plans += 1
     retry = .26
-    detour = Vector3.ZERO
+    has_route = false
     if clear_path(position,memory):
         detour = memory
+        has_route = true
     else:
         var best := INF
         var corners := []
@@ -238,14 +240,15 @@ func plan():
             if position.distance_to(corner)>.2 and cost<best and clear_path(position,corner):
                 best = cost
                 detour = corner
+                has_route = true
     var logbook = get_parent().report
     logbook.record("route",{"id":actor_id,"goal":logbook.point(memory),"at":logbook.point(position),
-        "via":null if detour==Vector3.ZERO else logbook.point(detour),"plan":plans})
+        "via":logbook.point(detour) if has_route else null,"plan":plans})
 
 func pursue(dt: float):
     if retry<=0:
         plan()
-    if detour==Vector3.ZERO or position.distance_to(detour)<.05:
+    if not has_route or position.distance_to(detour)<.05:
         return
     var direction := (detour-position).normalized()
     rotation.y = atan2(direction.x,direction.z)

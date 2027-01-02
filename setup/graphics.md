@@ -79,3 +79,15 @@ Repeated the private RFB probe with all 19 raw rectangles in the first update to
 Repeated the Crossing benchmark without concurrent agent tests or downloads. Shared host activity unknown. Same warmup, settings and sample lengths. Median / p95 in milliseconds were 1.939 / 3.685, 2.027 / 4.339 and 2.025 / 4.185. Results overlap the earlier range. No causal performance change established.
 
 **Correction to the fast mouse estimate.** [R005 slow controls](../research/sources/R005.md) show that 7.502 sampled turns cannot measure actual fast rotation. Both sides of center turned the same way. Use direct X11 for aim tests pending a verified relative input viewer.
+
+## Foundation and compact prop replay · 2027-01-02
+
+Use the same private lab and Godot 4.8. Run these separately from root. Each opens its own private X11 display, verifies the NVIDIA renderer, and saves local artifacts under .verification/graphics. To select the supplied compact file explicitly set `GLOCK_GLB="$PWD/experiments/compact-prop_38.glb"` for the command. The lab falls back to the identical local preview if present.
+
+| Argument to `bash _tools/gpu_lab.sh` | What is verified |
+|---|---|
+| controls | X11 RMB aim and fire, swap during reload, C and Z, V, H, E and G, gate, one complete incoming strike and F8 across six drill IDs. The log confirms the aim, one interrupted reload, posture requests, a drop, a gate change and one wound. |
+| prop | Fixed-step state and visual comparisons, shot/click counters, grip and centre projection, lock, cancellation and fresh report. Inspect saved frames separately. |
+| circuit | 18 routes over three render caps with 60 Hz physics, two variants per cap, matched positions and outcomes, three F8 reports. Allow about three minutes. |
+
+[Field sheet and pacing](../experiments/e02-range/foundation.md) · [Compact prop evidence](../experiments/compact-prop-plan.md) · [Player review](../experiments/e02-range/foundation.md#player-pass). Physical audio, relative motion through a remote viewer and player judgment remain separate.

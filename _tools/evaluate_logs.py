@@ -201,6 +201,28 @@ def check_trials(events, lives, metrics):
                 require(transfers <= 6, "Pack refilled on reset")
         if kind == "posture" and not d["allowed"]:
             require(d["before"] == d["after"], "Blocked stance changed state")
+    presentations = [e["data"] for e in events if e["type"] == "presentation"]
+    if presentations:
+        sounds = Counter(e["data"]["cue"] for e in events if e["type"] == "audio")
+        live = [e["data"] for e in events if e["type"] == "shot"]
+        dry = sum(e["type"] == "rejected" and e["data"]["rejected"].startswith("Empty") for e in events)
+        require(sounds["shot"] == len(live) and sounds["dry"] == dry, "Shot or dry audio mismatch")
+        for shot in live:
+            require(shot["locked"] is (shot["ammo_after"] == 0), "Empty lock mismatch")
+            if "ammo_before" in shot:
+                require(shot["ammo_before"] - shot["ammo_after"] == 1, "Shot balance mismatch")
+        for e in events:
+            if e["type"] == "reload_finish" and "before" in e["data"]:
+                d = e["data"]
+                require(0 < d["loaded"] == d["after"] - d["before"] and d["after"] <= 12
+                        and d["reserve"] >= 0, "Invalid reload transfer")
+        metrics.update(compact=any(d["compact"] for d in presentations),
+                       aim_sampled=any(d["aim"] > .95 for d in presentations),
+                       aimed_shots=sum(d["aimed"] for d in live),
+                       last_rounds=sum(d["locked"] for d in live), dry_clicks=dry,
+                       interrupted_reloads=sum(e["type"] == "reload_cancelled" or
+                           (e["type"] == "reset" and e["data"].get("reload_cancelled", False)) for e in events),
+                       mechanical_audio={key: sounds[key] for key in ("cycle","catch","mag","seat","lock")})
     metrics.update(drills=sorted(visited), windups=len(threats), evaded=evaded,
                    landed=received, drops=drops, pack_rounds=transfers)
     for tag in ("posture", "jump", "dash", "object", "route", "gate", "footfall"):

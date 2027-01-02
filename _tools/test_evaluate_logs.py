@@ -109,6 +109,20 @@ class LogChecks(unittest.TestCase):
             with self.assertRaises(logs.Invalid):
                 logs.check_trials(rows, {}, {})
 
+    def test_last_round_and_audio(self):
+        shot = dict(ammo_before=1, ammo_after=0, locked=True, aimed=True)
+        trial = [dict(type="presentation", data=dict(compact=True, aim=1)),
+                 dict(type="shot", data=shot), dict(type="audio", data=dict(cue="shot"))]
+        metrics = {}
+        logs.check_trials(trial, {}, metrics)
+        self.assertEqual(metrics["aimed_shots"], 1)
+        self.assertEqual(metrics["last_rounds"], 1)
+        with self.assertRaises(logs.Invalid):
+            logs.check_trials(trial[:-1], {}, {})
+        shot["locked"] = False
+        with self.assertRaises(logs.Invalid):
+            logs.check_trials(trial, {}, {})
+
     def test_cli(self):
         def run(code):
             result = subprocess.run([sys.executable, logs.__file__, str(self.root), "--json"],
