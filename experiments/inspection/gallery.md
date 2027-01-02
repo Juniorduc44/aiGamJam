@@ -24,13 +24,18 @@ The pattern and the 19 are visible when isolated. In the [complete assembly](vie
 
 ## Plan and AI attribution
 
-This review used **ChatGPT Pro Max**. The owner reports a **$500 subscription** and expected a more realistic result for that price. The project did not record a price for this asset, credit usage or a matched comparison of reasoning settings.
+**Plan** · ChatGPT Pro Max
 
-| Work | Attribution and evidence |
-|---|---|
-| [Frame-only Trial 01](astra-frame.md) | The assignment requested Astra **Extra High**. The trial log records two art passes and 6 minutes 42 seconds through the viewer tests, excluding packaging and publication. The capture tool could not read the selected effort. |
-| [Frame 19 study and fit](frame19.md) | The owner previously credited the study procedure and iteration history to **Astra 6.3 Extra High**. The project records credit OpenAI ChatGPT / Codex for the Blender study and Godot integration. |
-| [Later changes](parts02.md) | The owner recalls **Astra 6.3 Medium** for the latest iterations. Git history identifies the changes but does not establish which setting produced each commit. |
+| Version | Model or requested setting | What it produced |
+|---|---|---|
+| [G01.1 and G01.2](realism-assessment.md) | Exact model unrecorded | Original display shell and early grip finishes |
+| [Trial 01, passes 1 and 2](trial-01.md) | Astra Extra High, requested by the owner | Continuous 19,000-triangle sculpt, then softer grain and a steadier highlight |
+| [Frame 19, study passes 1–4](frame19.md) | Astra 6.3 Extra High, credited by the owner for the study procedure and iteration history | Blender study, textured master and portable export |
+| [Frame 19, fitted release](https://github.com/Juniorduc44/aiGamJam/commit/7970ff8f0ede15db3d2dea2a502f298d5d6c31ae432f7b2d94212c1569db80c4) | OpenAI ChatGPT / Codex, exact setting unrecorded | Fitted the 16,400-triangle export in the Godot viewer |
+| [Parts review 02 and follow-up](parts02.md) | Astra 6.3 Medium, according to the owner’s recollection | Optional revised assembly, motion preview and framing corrections |
+| [Frame 19 surface review](finish.md) | OpenAI Codex, GPT-6 | Matched Godot capture setup and version history |
+
+The repository identifies the builds and their outputs. The earlier tools did not log the selected model or effort for each commit. Owner credits and requested settings are labeled accordingly.
 
 ChatGPT / Codex wrote the art scripts, viewer integration, tests and this review. Godot produced the original studio screenshots. Blender Cycles produced the study renders and the new shape comparisons. See the [AI disclosure](../../ai-disclosures.md) and [visual quality criteria](../../quality/visual-realism.md).
 

@@ -1,8 +1,12 @@
 # Current state
 
+**2027-01-02 · Frame 19 surface review · experimental.** [Review card and fixed views](../experiments/inspection/finish.md) · [Version credits](../experiments/inspection/gallery.md#plan-and-ai-attribution). Previous public head [e1b9756a](https://github.com/Juniorduc44/aiGamJam/commit/e1b9756a18f02848436e784773e27f610179a901259a0cbc5f3df0e82b4966db). The capture script exercises 15 views in headless mode. GitHub Actions supplies the real X11 images. No art has changed in this checkpoint. Verify the baseline, expose the original grip in both assembly modes, then review the upper and lower finishes from identical cameras. R2 remains open.
+
+## Earlier review
+
 **2027-01-02 · Glock frame review · experimental only.** Read the [comparison and attribution record](../experiments/inspection/gallery.md) and [88 original Godot captures](../experiments/inspection/studio-gallery.md). The owner rejected the appearance in three supplied screenshots. Their exact build is unknown. Keep Frame 19 as the minimum comparison baseline and the parts review separate. R2 remains open. No change to game code, models or launch defaults.
 
-**Evidence.** Two graphics runs passed. All 176 image hashes matched their respective manifests. The later run corrected the clipped swap and crowded tall views. A repeat of the six neutral Blender comparisons showed zero changed pixels. The headless Godot suite and 23 workspace tests passed. The subscription price and model attributions are qualified in the gallery. Per-run usage and hardware performance remain unverified.
+**Evidence.** Two graphics runs passed. All 176 image hashes matched their respective manifests. The later run corrected the clipped swap and crowded tall views. A repeat of the six neutral Blender comparisons showed zero changed pixels. The headless Godot suite and 23 workspace tests passed. The gallery lists the plan and model attribution by version. Hardware performance remains unverified.
 
 **Next art review.** Compare the isolated pattern and 19 with the panel covering them in the assembly. Check both lights at matched scale and revisit the dark slide before promoting any candidate. Keep the earlier reports below as historical evidence.
 

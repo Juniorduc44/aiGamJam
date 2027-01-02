@@ -2,7 +2,9 @@
 
 ## Glock frame · Owner review and comparison gallery
 
-The owner supplied realistic references and found the result below the expected standard for a **$500 ChatGPT subscription**. The frame tests passed, but the owner did not accept the visual result. The later fitted version remains the baseline for further review.
+**Plan** · ChatGPT Pro Max · [Version and model credits](experiments/inspection/gallery.md#plan-and-ai-attribution)
+
+The owner judged the early frame below the realism of the supplied references. The later fitted Frame 19 is the baseline for the next comparison.
 
 | Trial 01 · Earlier frame | Frame 19 · Fitted replacement |
 |:---:|:---:|

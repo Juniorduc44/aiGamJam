@@ -28,6 +28,26 @@ jobs:
           echo "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  $bin" | sha256sum -c
           chmod +x "$bin"
           echo "GODOT_BIN=$RUNNER_TEMP/$bin" >> "$GITHUB_ENV"
+      - name: Capture matched Frame 19 views
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          export FINISH_OUT="$RUNNER_TEMP/finish"
+          mkdir "$FINISH_OUT"
+          timeout 180 xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT_BIN" --disable-render-loop --display-driver x11 --rendering-driver opengl3 --audio-driver Dummy --fixed-fps 60 --path experiments/inspection/game --script res://finish_capture.gd 2>&1 | tee "$RUNNER_TEMP/finish.log"
+          grep -qx 'FINISH_VIEWS=15 pixels=true' "$RUNNER_TEMP/finish.log"
+          ! grep -q 'ERROR:' "$RUNNER_TEMP/finish.log" || exit 1
+          cd "$FINISH_OUT"
+          test "$(find . -name '*.png' | wc -l)" -eq 15
+          for img in *.png; do
+            test "$(convert "$img" -format '%[fx:standard_deviation>0.01]' info:)" = 1
+          done
+          sha256sum *.png > manifest.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frame-views
+          path: ${{ runner.temp }}/finish/
+          retention-days: 14
       - name: Run studio regression and capture both light setups
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"

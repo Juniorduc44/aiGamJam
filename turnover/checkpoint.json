@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Publish the owner\u2019s realism verdict, six matched Blender views, the Frame 19 history and the verified Godot gallery. Keep the optional build separate and review the assembled grip next.",
-  "snapshot_sha256": "7050a4a84cd4a207589237a26a8da466fb49913dbfaf08e5f15c393083faacdd",
-  "turnover_sha256": "5a2bab10e658b859ff53a9c3c5cd51177a82e8eee9dd5e41f3484c25743c8bbb"
+  "reason": "Clarify model credits by version and lock Frame 19 comparison cameras",
+  "snapshot_sha256": "7a77cc355fbc7e1ca1f09f7294842320eed27d3066f50bcc4d2d91f5e973a48e",
+  "turnover_sha256": "b70dc6d0f5a9739ee4025d0d0d96cc4a547fb7f2e1e909aa7de9613a8405791c"
 }

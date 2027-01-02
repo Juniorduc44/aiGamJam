@@ -14,6 +14,8 @@
 
 ## Glock gallery · 2 January 2027
 
-The owner supplied three screenshots and reported a $500 subscription. This review used ChatGPT Pro Max. The earlier trial requested Astra Extra High. The owner previously attributed the Frame 19 procedure and history to Astra 6.3 Extra High and recalls Astra 6.3 Medium for the latest iterations. The tools did not log the model selector, per-run credits or asset cost. The [comparison gallery](experiments/inspection/gallery.md) keeps these reports separate from the verified revision history.
+**Plan** · ChatGPT Pro Max
+
+The [version and model table](experiments/inspection/gallery.md#plan-and-ai-attribution) distinguishes recorded work, owner credits and requested settings. OpenAI Codex (GPT-6) prepared the [Frame 19 comparison](experiments/inspection/finish.md) using Godot captures of the actual viewer.
 
 OpenAI ChatGPT / Codex assembled the review, scripted the matched Blender renders and checked two sets of Godot captures. The [Godot gallery](experiments/inspection/studio-gallery.md) preserves the retest PNGs. The three owner screenshots are unchanged. The study images are JPEG conversions of original project renders. No generated substitute images were used. The owner rejected the realism in the supplied screenshots. The fitted replacement still awaits visual acceptance.
