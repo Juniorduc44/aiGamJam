@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Updated scoped evidence, routing, next action and handoff.",
-  "snapshot_sha256": "05ca7d7d5c8cd8e1a82c61496020dd53ad41f464755803c7200dd618f60e5627",
-  "turnover_sha256": "c05803bc40c6c8457d0c5f4f913bb44d8f4f7339451e739ade0f3dabba0ad08c"
+  "reason": "Test first frames after clock resets and check one leaderboard position per owner.",
+  "snapshot_sha256": "a3fa267ecc615143d4b9b78828f66582e80b9c386a7b7f960bf2007e40c70214",
+  "turnover_sha256": "4dcc2d4395804973a3debd40d372222dfa29199b3d892567cab08d906771e708"
 }

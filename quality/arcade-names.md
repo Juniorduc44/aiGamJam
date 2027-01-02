@@ -42,6 +42,10 @@ Use a disposable test database and two isolated browser profiles with independen
 
 Record the build, browser, test origin, observed counts and any gaps. Keep credential material and raw responses out of reports. Virtual tests leave physical device prompts, sync and recovery unverified.
 
+## Verify the ranking separately
+
+For one position per owner, keep the original runs and select the strongest run per owner before limiting the results. Specify tie breaks and a stable order for exact ties. Treat only the server response as the ranking. Keep browser history visibly separate. Test a better score followed by a weaker attempt, then a retry and a reload from an empty profile. The same best run should hold the same position across profiles. Never assign an old unsigned score to a new owner based on spelling alone.
+
 ## Troubleshooting
 
 - **No prompt** — Check the secure context, browser support, explicit player gesture and whether an embedded frame restricts WebAuthn. Retry in a top-level tab.

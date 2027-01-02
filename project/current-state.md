@@ -7,3 +7,5 @@ Evidence: [QA routing](../quality/CONTEXT.md); no gameplay tests run.
 For the first asset task, use the [asset workflow](../quality/asset-refinement.md) and create an iteration record. No production asset or engine is selected.
 
 2 January 2027 · Shared browser rankings now have an [optional identity and verification procedure](../quality/arcade-names.md). No credential, site, server dependency or specific library is required by the skeleton.
+
+2 January 2027 · The [first-frame probe](../_tools/browser_time_check.mjs) checks zero elapsed time, finite poses and recovery after a clock reset. The [arcade procedure](../quality/arcade-names.md) also covers best-run selection across browsers.

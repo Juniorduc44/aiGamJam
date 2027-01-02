@@ -10,3 +10,5 @@ Check: `python3 -m unittest discover -s _tools -p 'test_*.py'`; inspect actual r
 
 ## Publishing a recoverable checkpoint
 Follow [turnover freshness](../turnover/CONTEXT.md). Stage only reviewed authorized changes; run `python3 _tools/checkpoint.py record --kind material --reason "Describe change and next action"` (or nonmaterial, handoff, partial). Stage the resulting receipt with `git add turnover/checkpoint.json`. Run `python3 _tools/workspace_check.py --checkpoint` and correct failures before commit/push. This checks exact staged bytes, mode/path and receipt; it does not determine semantic materiality. Repeat after any subsequent staged change. No automatic commit or push, no mandatory paid service.
+
+Run the optional [first-frame probe](browser_time_check.mjs) against a project adapter after start and resume. Test the probe with `node --test _tools/test_browser_time_check.mjs`. See [time, input and sound](../quality/browser-fixes.md).
