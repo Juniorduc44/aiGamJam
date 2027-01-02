@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Refine Frame 19 upper and lower highlights while preserving the original baked maps",
-  "snapshot_sha256": "d1baa2a1276d8f9da19f52d19b37248c5bc19d21a28f75e4e1204b272f585029",
-  "turnover_sha256": "eb5192ddf2c7f9d67fa2dd908b1c559dbcfa7bd4dd775a7cbb64088428dea87a"
+  "reason": "Soften Frame 19 grazing reflections and document the first surface review",
+  "snapshot_sha256": "130f62983782f0254a889022fa5cf2bdf35adcb6c7b50031fceeeb654820ca14",
+  "turnover_sha256": "b4eb283dbdc7f40d68ed905016d11e50645668baeeada268d1f12443fd8ffd3f"
 }

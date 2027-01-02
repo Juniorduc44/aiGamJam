@@ -79,6 +79,10 @@ void fragment() {
     NORMAL_MAP_DEPTH = bake_depth * (1.0 - 0.38 * molded);
     ALBEDO = OUTPUT_IS_SRGB ? color : pow(max(color, vec3(0.0)), vec3(2.2));
     METALLIC = 0.0;
-    SPECULAR = mix(0.45, 0.32, molded);
-    ROUGHNESS = clamp(0.525 + 0.105 * molded - 0.225 * bevel + 0.045 * grain, 0.37, 0.73);
+    // Broaden the grazing reflection on the back and the individual grip
+    // cells. Keep the short highlight on the top and heel bevels.
+    float grazing = 1.0 - smoothstep(0.08, 0.55, abs(dot(NORMAL, VIEW)));
+    float satin = mix(0.612, 0.652, molded) + 0.091 * grazing;
+    SPECULAR = mix(0.335, 0.295, molded);
+    ROUGHNESS = clamp(satin - 0.214 * bevel + 0.03 * grain, 0.41, 0.76);
 }

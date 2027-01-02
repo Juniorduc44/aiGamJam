@@ -38,3 +38,13 @@ The [grip revision](https://github.com/Juniorduc44/aiGamJam/commit/f7971bd0ef705
 The [surface shader](game/frame_finish.gdshader) uses the original baked pigment and normal textures. A satin center, darker transition and narrower highlight along the raised lip separate the planes on top. The underside receives a softer edge roll, and the inset at the base gets a matte finish. Fine detail fades with distance. The shading follows the object as it rotates. This revision changes the rendered finish only. The 16,400-triangle display mesh, UVs, textures, scale and pivot are unchanged.
 
 The [loader](game/model.gd) binds the original maps to the visible surface. The active material test rejects a deliberately missing normal map in both modes. The headless suite passed and the camera log matched the pre-edit run.
+
+### First finish · Grazing reflections
+
+The [first finish](https://github.com/Juniorduc44/aiGamJam/commit/6078fdacce05be9fb5bd9f38ceec2f97dbefd8e46aaf381f7c65835d9ed1b10b) passed the [graphics run](https://github.com/Juniorduc44/aiGamJam/actions/runs/53280714300). All 15 [matched views](views/finish/first/manifest.txt) and 88 studio captures passed file and render checks. The isolated slide matched the baseline. Among the 88 studio images, only the two views of Frame 19, assembly, grid, kick and swap changed.
+
+| [Upper edge](views/finish/first/high.png) | [Heel and back](views/finish/first/low.png) |
+|:---:|:---:|
+| ![First pass with a narrow rim above a satin center](views/finish/first/high.png) | ![White reflection obscuring a strip of detail above the heel](views/finish/first/low.png) |
+
+The upper rim and heel read more clearly, but the low camera caught a strip of white glare on the back. The [side view](views/finish/first/side.png) also showed bright dots across the grip. [Turning the lamps](views/finish/first/low-alt.png) moved the glare. We rejected this level of shine. The next pass broadens the reflection at shallow viewing angles while keeping the same lamps, normal map and narrow rim highlight.
