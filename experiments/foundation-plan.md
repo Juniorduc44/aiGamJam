@@ -4,7 +4,7 @@
 
 **Purpose.** Use the range as a repeatable place to prove that movement, equipment, surroundings and infected behave consistently. A player should be able to predict what will happen, explain what happened and repeat it deliberately. Keep the setting, story, win conditions and final balance open.
 
-**Resume here.** Review F01 prompt recovery and retest the hold and second pass. Reuse F00 as a regression control. See the table for recorded status. No implementation is implied. Use the table as the single progress record. On a run, replace its status with a link to the dated evidence and name the next unresolved step. Earlier [Glock and Crossing observations](../analysis/foundation-review.md) inform the controls. They do not close any row.
+**Resume here.** Owner accepts the partial F01 trial. Proceed to F02. The long hold remains unverified by the owner. Reuse F00 as a regression control. See the table for recorded status. No implementation is implied. Use the table as the single progress record. On a run, replace its status with a link to the dated evidence and name the next unresolved step. Earlier [Glock and Crossing observations](../analysis/foundation-review.md) inform the controls. They do not close any row.
 
 ## Choose the next playable change
 

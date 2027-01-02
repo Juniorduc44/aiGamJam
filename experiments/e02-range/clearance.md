@@ -1,13 +1,13 @@
 # F01 · Crouch and clearance
 
-Run `bash play.sh` and press **4**. Stay facing forward. Follow the bottom prompt and release the movement key when it changes. Use **4** to start a fresh attempt. Use **T** only when prompted. Crouch is limited to this drill.
+Run `bash play.sh` and press **4**. Stay facing forward. Follow the bottom prompt and release the movement key when it changes. Use **4** to start a fresh attempt. Use **T** only when prompted. Long holds are recorded separately. A tap advances the guide.
 
 ![The orange low entrance and the teal high gate beyond it](clearance.png)
 
 ## Your checklist
 
 1. **W** until the orange tunnel stops you. **S** back until prompted to crouch.
-2. Hold **C** for one second, release it, then **W** until the guide stops you under the roof.
+2. Tap **C** to crouch, then **W** until the guide stops you under the roof.
 3. Tap **C** once. Look for **Stand blocked**. Press **V** under the roof.
 4. **S** back out until prompted. Tap **C** to stand, then **C** to crouch. Press **T**. You should reset standing in third person.
 5. **W** into the orange entrance again. Tap **C**. Press **Esc** to pause and **Esc** to resume.

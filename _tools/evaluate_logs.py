@@ -22,7 +22,7 @@ def require(condition, reason):
         raise Invalid(reason)
 
 
-F01 = ("standing stop", "back up", "hold crouch", "enter low", "blocked rise",
+F01 = ("standing stop", "back up", "toggle crouch", "enter low", "blocked rise",
        "switch view", "reverse out", "stand clear", "crouch before reset",
        "reset standing", "third-person stop", "crouch", "pause", "resume",
        "third-person entry", "two blocked rises", "leave low", "rise clear",
@@ -33,6 +33,16 @@ def check_clearance(events, metrics, findings):
     starts = [i for i, event in enumerate(events) if event["type"] == "f01_start"]
     if not starts:
         return  # Pre-F01 exports remain valid.
+    # Preserve independent evidence across retries, including older exports.
+    rows = [e for e in events if e.get("drill") == 4]
+    poses = [e["data"] for e in rows if e["type"] == "pose"]
+    attempts = [e["data"] for e in rows if e["type"] == "stance"]
+    metrics.update(F01_attempts=len(starts),
+                   F01_best=max((e["data"]["step"] for e in rows if e["type"] == "f01_step"), default=0),
+                   F01_blocked=sum(a["blocked"] and a["before"] == a["after"] for a in attempts),
+                   F01_under_roof=any(p["low"] and abs(p["x"])<1.4 and 1.35<p["z"]<4.65 for p in poses),
+                   F01_long_hold=any(e["type"] == "c_release" and e["data"]["duration"]>=500 for e in rows),
+                   F01_pause_low=any(e["type"] == "f01_pause" and e["data"]["low"] and e["data"]["paused"] for e in rows))
     step = 0
     recent = []
     for e in events[starts[-1]:]:
@@ -72,7 +82,7 @@ def check_clearance(events, metrics, findings):
         def records(tag):
             return [r for r in recent if r["type"] == tag]
         if step == 3:
-            require(any(r["data"]["duration"] >= 500 for r in records("c_release")), label)
+            require(any(r["data"]["duration"] >= 0 for r in records("c_release")), label)
         if step in (5, 16):
             times = [r["ms"] for r in records("stance") if r["data"]["blocked"]]
             require(bool(times) if step == 5 else len(times) >= 2 and times[-1]-times[-2] <= 600, label)

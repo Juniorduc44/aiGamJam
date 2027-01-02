@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Record partial owner trial and guide recovery gap",
-  "snapshot_sha256": "b2269ea2207d52f6234d0a74f77c0e867405a0411f1e26777d2357066b7f05cd",
-  "turnover_sha256": "18dcdcc7d4c93882c9bfb76e5c81f5dd13e19655fb5a747e06da4916d9977248"
+  "reason": "Separate F01 observations across retries and allow tap to crouch",
+  "snapshot_sha256": "3968874dddd5ec8ace8089ae31488d691a1f80a422c9067b6cb2dc2cc46d156d",
+  "turnover_sha256": "3ca64937fee268da53ffecfc13f0a96fe9a362d5a0bd7f0323f39062ea085074"
 }

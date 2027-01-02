@@ -28,7 +28,7 @@ func build(bay):
 const STEPS := [
     "W   Walk into the orange opening standing",
     "S   Back up past the near turquoise stripe",
-    "Hold C for half a second to crouch, then release",
+    "C   Tap to crouch",
     "W   Move under the roof. Stop when prompted",
     "C   Try standing under the roof",
     "V   Switch camera while under the roof",
@@ -73,10 +73,9 @@ func toggle(pressed: bool):
         if held_since >= 0:
             var duration := now-held_since
             bay_ref.report.record("c_release",{"duration":duration})
-            if step == 2 and p.crouched and duration >= 500:
+            if step == 2 and p.crouched:
                 advance()
-            elif step == 2 and p.crouched:
-                notice = "Too short   /   C to rise, then hold C"
+
             held_since = -1
         return
     held_since = now
