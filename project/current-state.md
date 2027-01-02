@@ -1,8 +1,8 @@
 # Current state
 
-**2 January 2027 · experimental** · [Previous revision ad9386bf](https://github.com/Juniorduc44/aiGamJam/commit/ad9386bfe69f4a684681fe74d701440a7dd9fd023d8226f3adc3831ea87d18b8) · [Iteration log and plan](../experiments/inspection/review03.md)
+**2 January 2027 · experimental** · [Previous revision c4f75fdf](https://github.com/Juniorduc44/aiGamJam/commit/c4f75fdfa0cb766c528f6eda755b2f1b2188ded8cc0a594ae11b8485ece2d25f) · [Iteration log and plan](../experiments/inspection/review03.md)
 
-S1 restored slide contrast in the second light. P1 matched S1 byte for byte across all 103 shots. The optional F1 study adds upper surface shading. Dry capture and headless tests passed. Inspect the 10 additional frame captures against the protected grip and heel before a decision. Physical GPU and owner review remain open.
+F1 graphics review is running. The independent zombie pose workflow checks the pinned Linux compiler digest, VM and native tests and exact CSV equality. Verified shell syntax and the 120-row Python fixture locally. Native status remains open until runner evidence arrives. Keep the existing label until verified.
 
 ## Skeleton sync record
 

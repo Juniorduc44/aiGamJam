@@ -1,0 +1,47 @@
+name: Pose reproducibility
+on:
+  push:
+    branches: [experimental]
+    paths:
+      - '.github/workflows/pose.yml'
+      - 'experiments/blood-zombie/blood/**'
+      - 'experiments/blood-zombie/game/idle.csv'
+      - 'rebuild-blood.sh'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out exact public revision
+        run: |
+          git clone --branch experimental --single-branch "https://github.com/$GITHUB_REPOSITORY.git" .
+          git checkout --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Prepare pinned compiler on an isolated runner
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld
+          clang --version
+          cd "$RUNNER_TEMP"
+          mkdir compiler
+          archive=blood-0.0.30-linux-x86_64.tar.gz
+          curl -fsSL --retry 3 "https://github.com/anomalyco/blood/releases/download/v0.0.30/$archive" -o "$archive"
+          echo "634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab  $archive" | sha256sum -c
+          tar -xzf "$archive" -C compiler
+          bin="$(find "$RUNNER_TEMP/compiler" -type f -name blood -executable -print -quit)"
+          "$bin" --version
+          echo "BLOOD_BIN=$bin" >> "$GITHUB_ENV"
+      - name: Compare native output with the VM-verified fixture
+        run: |
+          set -o pipefail
+          bash rebuild-blood.sh 2>&1 | tee "$RUNNER_TEMP/native.log"
+          grep -Fx 'Native output identical to all 120 checked-in rows.' "$RUNNER_TEMP/native.log"
+          sha256sum experiments/blood-zombie/game/idle.csv >> "$RUNNER_TEMP/native.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pose-check
+          path: ${{ runner.temp }}/native.log
+          retention-days: 14

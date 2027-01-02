@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Archive slide comparisons and isolate upper surface review with ten additional captures",
-  "snapshot_sha256": "dfdbd23fca2791679c7c1533a68ca424f9183f94b8004cd204a685c4e3919b69",
-  "turnover_sha256": "5212460c12e967813f74604da8f8db2830780656ebe52e6bf2998ca8a8f8adb0"
+  "reason": "Verify pinned Blood native output against the full zombie idle fixture on Linux",
+  "snapshot_sha256": "c92fb9ed31da9ae71b184f1264d5c16429d025f63c08904adb869b939d751650",
+  "turnover_sha256": "75e0706ed421a9f72595e70a2112acc4e2ca02486887f78280b13df6089ed7d3"
 }
