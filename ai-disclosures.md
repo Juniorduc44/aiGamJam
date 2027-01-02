@@ -16,6 +16,6 @@
 
 **Plan** · ChatGPT Pro Max
 
-The [version and model table](experiments/inspection/gallery.md#plan-and-ai-attribution) distinguishes recorded work, owner credits and requested settings. OpenAI Codex (GPT-6) prepared the [Frame 19 comparison](experiments/inspection/finish.md) using Godot captures of the actual viewer.
+The [version and model table](experiments/inspection/gallery.md#plan-and-ai-attribution) distinguishes recorded work, owner credits and requested settings. OpenAI Codex (GPT-6) corrected the grip visibility in both assemblies, wrote the two material passes and the regression tests, and prepared the [Frame 19 comparison](experiments/inspection/finish.md). Godot rendered the before and after PNGs. ImageMagick combined matched views and computed the overlays and absolute differences.
 
 OpenAI ChatGPT / Codex assembled the review, scripted the matched Blender renders and checked two sets of Godot captures. The [Godot gallery](experiments/inspection/studio-gallery.md) preserves the retest PNGs. The three owner screenshots are unchanged. The study images are JPEG conversions of original project renders. No generated substitute images were used. The owner rejected the realism in the supplied screenshots. The fitted replacement still awaits visual acceptance.

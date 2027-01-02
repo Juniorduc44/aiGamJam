@@ -13,7 +13,7 @@ Use the root of the experimental checkout. No separate model download, editor im
 | Command | Expected result |
 | --- | --- |
 | `bash preview-glock.sh --frame` | Only Frame is visible. The menu selects it and the camera opens close. |
-| `bash preview-glock.sh` | The same asset appears in the assembly. The separate grip panels cover some of its texture. |
+| `bash preview-glock.sh` | Both assemblies expose the original grip and 19. Select the separate panels in the grid. |
 | `bash preview-glock.sh --check` | Runs the studio tests without a window. Look for `Frame 19 verified` and `Studio checks true`. |
 | `bash play.sh --test` | Includes studio, character, worker and save/load tests. |
 
@@ -21,14 +21,14 @@ Drag to orbit and scroll to zoom. Press F8 to save a local JSON snapshot under `
 
 ![Blender review of the assembled Godot scene](views/frame19/assembly.jpg)
 
-The pictures are Blender Cycles reviews with independent lighting. The assembly uses Godot scene transforms and includes the panel instance positions recorded at creation in a temporary copy. UI and 3D text are omitted. X11 could not open in the build environment. Check the actual window for shading, flicker and frame rate before judging visual acceptance. R2 remains open.
+These original Blender Cycles renders predate the [Godot grip and surface revision](finish.md). The assembly uses Godot scene transforms and includes the panel instance positions recorded at creation in a temporary copy. UI and 3D text are omitted. X11 could not open in the build environment. Check the actual window for shading, flicker and frame rate before judging visual acceptance. R2 remains open.
 
 ## How the fit changed
 
 1. **Record the baseline.** The prior [Trial 01](trial-01.md) loader attached a procedural shader to a 19,000-triangle mesh. The audit recorded the 41 other pieces before the swap. Those assets, the camera rig and the motion data were held fixed.
 2. **Adapt the silhouette.** Start with the original Blender study's game export. The [fit script](art/fit_study.py) maps its drawing coordinates through smooth curves across the upper silhouette, central contour and base. It adjusts depth under the existing panels. It rejects a reversed local transform at any sampled vertex, transforms the normals and tangents, and updates the mesh bounds. The input and output have identical triangle indices, UV data and embedded image bytes.
-3. **Review the assembly.** The first profile showed a bright sliver along the upper edge. A second pass changed the vertical curve to close it. A final pass moved two shaded impressions under the viewer's detail pieces. Check both profiles and a three-quarter view for exposed background. The old side panels still interrupt the stipple in the assembled view.
-4. **Load the result.** [model.gd](game/model.gd) reads the one-mesh GLB with its embedded color and normal images. Its material stays on the mesh. The former shader override would hide the bake. [open_frame.gd](game/open_frame.gd) selects the existing Frame by name, with the angle and zoom used by the historical side capture.
+3. **Review the assembly.** The first profile showed a bright sliver along the upper edge. A second pass changed the vertical curve to close it. A final pass moved two shaded impressions under the viewer's detail pieces. Check both profiles and a three-quarter view for exposed background. At this stage, the old side panels still interrupted the stipple in the assembled view.
+4. **Load the result.** [model.gd](game/model.gd) reads the one-mesh GLB with its embedded color and normal images. The original material stays on the mesh. The [finish shader](game/frame_finish.gdshader) on the display instance now reads both maps from that material. [open_frame.gd](game/open_frame.gd) selects the existing Frame by name, with the angle and zoom used by the historical side capture.
 5. **Verify and preserve.** [check.gd](game/check.gd) checks the selection, one visible piece, fitted bounds, triangle count, texture dimensions, UVs, tangents, all 101 motion samples, the grid and reassembly. A deliberate substitution of the old mesh in a separate copy failed the material check. Archive the earlier [SOP](frame-sop.md) with its original evidence.
 
 ## Reproduce the isolated review

@@ -1,8 +1,10 @@
 # Glock parts studio · G01
 
-**2 January 2027 · Glock frame review** · The owner rejected the realism shown in the three supplied screenshots. The later Frame 19 is the comparison baseline. It has no R2 approval. The optional parts preview passed the virtual display retest and remains separate from the default.
+**2 January 2027 · [Frame 19 before and after](finish.md)** · Both assemblies show the fitted grip. Compare the top and underside in both light setups. [Version and model credits](gallery.md#plan-and-ai-attribution).
 
-Open the [frame history and owner review](gallery.md) or browse [all 88 Godot screenshots](studio-gallery.md). Use `bash preview-glock.sh --frame` for the fitted frame and `bash preview-glock.sh --motion` for the review build. [Controls and 42-piece record](parts02.md).
+**Earlier review** · The owner rejected the realism shown in the three supplied screenshots. The later Frame 19 is the comparison baseline. It has no R2 approval. The optional parts preview passed the virtual display retest and remains separate from the default.
+
+Open the [frame history and owner review](gallery.md) or browse the [earlier 88 Godot screenshots](studio-gallery.md). Use `bash preview-glock.sh --frame` for the fitted frame and `bash preview-glock.sh --motion` for the review build. [Controls and 42-piece record](parts02.md).
 
 Run `bash preview-glock.sh` or `bash play.sh --glock` from the experimental root. The default launcher continues to open the character lab.
 
@@ -10,7 +12,7 @@ Run `bash preview-glock.sh` or `bash play.sh --glock` from the experimental root
 
 Run `bash preview-glock.sh --frame` to start with **Frame** alone, or `bash preview-glock.sh` to see the fit in the assembly. Drag to orbit and scroll to zoom. Press Space twice to return from isolation through the grid to the assembly. The separate grip panels are available in the grid and no longer cover the assembled frame. The existing slide still carries the study label for 17.
 
-[Fit procedure and checks](frame19.md) · [Fitted GLB](art/frame19.glb) · [Assembled Blender review](views/frame19/assembly.jpg)
+[Fit procedure and checks](frame19.md) · [Fitted GLB](art/frame19.glb) · [Original assembly in Blender](views/frame19/assembly.jpg)
 
 ![Fitted display mesh rendered in Blender with studio lighting](views/frame19/frame.jpg)
 

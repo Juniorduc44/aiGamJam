@@ -2,6 +2,10 @@
 
 **2 January 2027 · Experimental game art · Owner review**
 
+[Latest matched comparisons](finish.md) · [Version and model credits](#plan-and-ai-attribution)
+
+Both assembly modes now expose the original grip texture and the 19. The top and lower surfaces have a revised finish. The earlier screenshots below preserve the defects that prompted this work.
+
 The owner supplied realistic references and said the frame below fell well short of the requested realism. Our earlier review gave too much weight to the disappearance of a rectangular grip border. The broad, flat top and the soft, almost featureless lower surfaces are easiest to see when the camera moves away from the side.
 
 | Owner’s side view | From above | From below |
@@ -18,7 +22,7 @@ These are the three original screenshots supplied with the review. The finger gr
 |:---:|:---:|
 | ![Frame 19 isolated in the running parts viewer](views/run-53277800773/part_04.png) | ![The fitted frame from a lower viewpoint with darker shadows](views/run-53277800773/alternate_04.png) |
 
-The pattern and the 19 are visible when isolated. In the [complete assembly](views/run-53277800773/assembly.png), a separate rectangular panel covers the 19 and replaces much of the pattern with its own dots. The hard border that disappeared in the isolated sculpt returns in the assembly. The second capture changes the angle and zoom as well as the light.
+In this earlier build, the pattern and 19 were visible in isolation. In the [archived assembly](views/run-53277800773/assembly.png), a rectangular panel covered the 19 and replaced much of the pattern with its own dots. The second shot above changes the angle, zoom and light together. The [new comparisons](finish.md) keep them fixed within each pair.
 
 [Open all 88 Godot screenshots](studio-gallery.md) · [Jump to the framing fix](#framing-retest)
 
@@ -33,7 +37,9 @@ The pattern and the 19 are visible when isolated. In the [complete assembly](vie
 | [Frame 19, study passes 1–4](frame19.md) | Astra 6.3 Extra High, credited by the owner for the study procedure and iteration history | Blender study, textured master and portable export |
 | [Frame 19, fitted release](https://github.com/Juniorduc44/aiGamJam/commit/7970ff8f0ede15db3d2dea2a502f298d5d6c31ae432f7b2d94212c1569db80c4) | OpenAI ChatGPT / Codex, exact setting unrecorded | Fitted the 16,400-triangle export in the Godot viewer |
 | [Parts review 02 and follow-up](parts02.md) | Astra 6.3 Medium, according to the owner’s recollection | Optional revised assembly, motion preview and framing corrections |
-| [Frame 19 surface review](finish.md) | OpenAI Codex, GPT-6 | Assembly grip fix, upper and lower surface shading and matched Godot captures |
+| [Frame 19 · Grip fix](finish.md#grip-visibility) | OpenAI Codex, GPT-6 | Exposed the baked grip in both assemblies and added regression checks |
+| [Frame 19 · First finish](finish.md#first-finish-and-grazing-reflections) | OpenAI Codex, GPT-6 | Defined the upper rim and heel. The low shot showed excessive glare |
+| [Frame 19 · Revised finish](finish.md) | OpenAI Codex, GPT-6 | Softened reflections and captured fixed-camera comparisons in Godot |
 
 The repository identifies the builds and their outputs. The earlier tools did not log the selected model or effort for each commit. Owner credits and requested settings are labeled accordingly.
 
@@ -90,11 +96,13 @@ The original study used [side photo A](https://cdn11.bigcommerce.com/s-qw5zgu6e1
 |:---:|:---:|
 | ![Baked portable study in the original Blender lighting](views/history/study-export.jpg) | ![Fitted mesh in the Blender review lighting](views/frame19/frame.jpg) |
 
-The detailed Blender scene contained 228,760 triangles across 12 objects. Both portable versions use 16,400 triangles and two 2048 × 2048 texture maps. The fit preserved those maps and changed the silhouette to sit in the existing viewer. Fine texture looks flatter at shallow angles. The separate panels cover some of it when assembled.
+The detailed Blender scene contained 228,760 triangles across 12 objects. Both portable versions use 16,400 triangles and two 2048 × 2048 texture maps. The fit preserved those maps and changed the silhouette to sit in the existing viewer. Fine texture looks flatter at shallow angles. The original assembly hid some of that detail behind separate panels.
 
 Both images are Blender renders with different lighting. Use the gray pairs above to judge shape. The [fit record](frame19.md) documents the unchanged 41 surrounding pieces and the checks on the exported file.
 
 ## Assembly review
+
+These Blender renders predate the [grip correction](finish.md#grip-visibility).
 
 | Default preview | [Parts review 02](https://github.com/Juniorduc44/aiGamJam/commit/7a3d787a6cd7ca6d720b319f1598fb78bc8897726683e4573a10f6679322b37c) · optional |
 |:---:|:---:|
@@ -137,6 +145,6 @@ The [comparison script](../../_tools/compare_frame_views.py) renders six 1080 ×
 
 The three owner images are unchanged WebPs. The five study JPEGs are full-resolution conversions of the original Blender proofs. The prior Godot screenshots and assembly images remain in their original locations.
 
-**Review decision** · Keep the optional parts build separate. The owner rejected the realism shown in the three supplied views. The fitted replacement still needs a visual decision in Godot. Start the next visual review with the panel that hides the grip pattern. Compare the isolated and assembled views at the same angle and scale under both lights.
+**Review decision** · Keep the optional parts build separate. The owner rejected the realism shown in the supplied screenshots. The [grip correction and finish review](finish.md) now show both assemblies and the isolated frame under fixed cameras and two lights. R2 approval is still open.
 
 [Studio](CONTEXT.md) · [Branch overview](../../README.md) · [Visual comparison procedure](../../quality/visual-comparison.md)

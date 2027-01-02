@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Soften Frame 19 grazing reflections and document the first surface review",
-  "snapshot_sha256": "130f62983782f0254a889022fa5cf2bdf35adcb6c7b50031fceeeb654820ca14",
-  "turnover_sha256": "b4eb283dbdc7f40d68ed905016d11e50645668baeeada268d1f12443fd8ffd3f"
+  "reason": "Publish matched Frame 19 grip, upper and lower views with model credits and verified studio evidence",
+  "snapshot_sha256": "088a9b2f3e2d95fe27530ad6fdbd21383fb342ac873b2cae437c403438886fed",
+  "turnover_sha256": "b3656314393f94770f425e3c83e0f458b90d196be9262dcba7fc8f5ab3789bd6"
 }

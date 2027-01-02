@@ -1,5 +1,7 @@
 # Parts review 02 · Godot screenshot gallery
 
+**Archive** · These 88 images predate the grip correction. [See the matched comparisons and the six revised studio shots](finish.md).
+
 [Frame history and owner review](gallery.md) · [42-piece change record](parts02.md) · [Source revision](https://github.com/Juniorduc44/aiGamJam/commit/1516324f0dc03af4c9d9c34a47fc65704cbec7ba29fb57b8331da5ffc46fffd2) · [Graphics run](https://github.com/Juniorduc44/aiGamJam/actions/runs/53277800773)
 
 All 88 screenshots come from the optional motion preview running in Godot 4.8 at 1280 × 720. The two columns below each show a different state. In the individual rows, the right column changes the camera and light on the **same** artwork. Select any image to inspect the original PNG.

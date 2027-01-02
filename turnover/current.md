@@ -1,8 +1,8 @@
-# Experimental turnover 020
+# Experimental turnover 021
 
-**2027-01-02 · Frame 19 · experimental.** [Comparison and evidence](../experiments/inspection/finish.md) · [Model credits](../experiments/inspection/gallery.md#plan-and-ai-attribution) · [Prior checkpoint 6078fdac](https://github.com/Juniorduc44/aiGamJam/commit/6078fdacce05be9fb5bd9f38ceec2f97dbefd8e46aaf381f7c65835d9ed1b10b).
+**2027-01-02 · Frame 19 · experimental.** [Comparison and evidence](../experiments/inspection/finish.md) · [Model credits](../experiments/inspection/gallery.md#plan-and-ai-attribution) · [Prior checkpoint 24400250](https://github.com/Juniorduc44/aiGamJam/commit/24400250678c80b6b0f41912a5961f70c01cebcd031ec191ea7c66ac7486da74).
 
-The first finish passed all 15 matched views and the 88-view regression. It revealed excessive glare along the back in the low shot. The follow-up material broadens that reflection. Headless tests passed with unchanged cameras. Compare the follow-up against the original and first finish in Godot, then archive the matched result. Physical device performance and R2 acceptance remain open.
+Both assemblies expose Frame 19. The selectable grip sample remains in the grid. The revised finish preserves the mesh and maps and reduces glare. The full headless suite and Godot graphics run 53281215529 passed. The 15 fixed views include a byte-identical slide control. Only six of 88 studio images changed, all with Frame 19 visible. Review the top and heel against the matched gallery before further art changes. The original reference cameras are unknown. Physical device performance and owner R2 acceptance remain open. Keep the optional motion preview separate.
 
 ## Earlier review
 

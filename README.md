@@ -4,13 +4,23 @@
 
 **Plan** · ChatGPT Pro Max · [Version and model credits](experiments/inspection/gallery.md#plan-and-ai-attribution)
 
-The owner judged the early frame below the realism of the supplied references. The later fitted Frame 19 is the baseline for the next comparison.
+[Compare the grip, top and underside at identical angles in Godot](experiments/inspection/finish.md)
+
+The separate panel used to hide the 19 and most of the fitted grip texture. Both assembly modes now show the original texture. The panel stays available in the grid. The finish changes how light catches the top rim, underside and heel. The fitted mesh and both baked maps are unchanged.
+
+| Before · Rectangular panel | After · Frame 19 exposed |
+|:---:|:---:|
+| ![Earlier assembly with a separate panel and raised dots](experiments/inspection/views/finish/before/assembly.png) | ![Revised Godot assembly with the fitted pattern and 19 visible](experiments/inspection/views/finish/after/assembly.png) |
+
+### Earlier shape comparison
+
+The owner judged the early frame below the realism of the supplied references. The fitted Frame 19 remains the comparison baseline. The new finish is still under visual review.
 
 | Trial 01 · Earlier frame | Frame 19 · Fitted replacement |
 |:---:|:---:|
 | ![Earlier game mesh under neutral light](experiments/inspection/views/history/trial-above.jpg) | ![Replacement game mesh from the same angle and light](experiments/inspection/views/history/fitted-above.jpg) |
 
-[See the owner screenshots, rejected passes, plan and AI credits](experiments/inspection/gallery.md) · [Browse 88 Godot screenshots](experiments/inspection/studio-gallery.md) · [Review the changes to all 42 pieces](experiments/inspection/parts02.md)
+[See the owner screenshots, rejected passes, plan and AI credits](experiments/inspection/gallery.md) · [Browse the earlier 88 Godot screenshots](experiments/inspection/studio-gallery.md) · [Review the changes to all 42 pieces](experiments/inspection/parts02.md)
 
 The two views use the same Blender lighting and gray material. The optional parts review passed the graphical retest. Run `bash preview-glock.sh --motion` to open it.
 
@@ -24,7 +34,7 @@ An isolated Godot 4.8 observation range for developing our own characters and zo
 
 Run `bash preview-glock.sh --frame` to start with **Frame** alone, or `bash preview-glock.sh` to see the fit in the assembly. Drag to orbit and scroll to zoom. Press Space twice to return from isolation through the grid to the assembly. The separate grip panels are available in the grid and no longer cover the assembled frame. The existing slide still carries the study label for 17.
 
-[Fit procedure and checks](experiments/inspection/frame19.md) · [Fitted GLB](experiments/inspection/art/frame19.glb) · [Assembled Blender review](experiments/inspection/views/frame19/assembly.jpg)
+[Fit procedure and checks](experiments/inspection/frame19.md) · [Fitted GLB](experiments/inspection/art/frame19.glb) · [Original assembly in Blender](experiments/inspection/views/frame19/assembly.jpg)
 
 ![Fitted display mesh rendered in Blender with studio lighting](experiments/inspection/views/frame19/frame.jpg)
 
