@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Preserve matched assembly images and verify Frame 19 grip visibility under both lights",
-  "snapshot_sha256": "59c8283ba45b88ad814ee9a84bd4ffab6e598fb0f3c81cfad732a216c97d91c1",
-  "turnover_sha256": "572c43343d4c202f876320ea43f5acfdcd3be5bc90a4d79e78a8df1f1262762d"
+  "reason": "Refine Frame 19 upper and lower highlights while preserving the original baked maps",
+  "snapshot_sha256": "d1baa2a1276d8f9da19f52d19b37248c5bc19d21a28f75e4e1204b272f585029",
+  "turnover_sha256": "eb5192ddf2c7f9d67fa2dd908b1c559dbcfa7bd4dd775a7cbb64088428dea87a"
 }

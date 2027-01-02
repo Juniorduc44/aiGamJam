@@ -25,6 +25,15 @@ func check_frame(s) -> bool:
     for texture in [mat.albedo_texture, mat.normal_texture]:
         if texture == null or texture.get_size() != Vector2(2048, 2048):
             return false
+    var finish := node.get_active_material(0) as ShaderMaterial
+    if finish == null or finish.shader != preload("res://frame_finish.gdshader"):
+        return false
+    if finish.get_shader_parameter("pigment") != mat.albedo_texture:
+        return false
+    if finish.get_shader_parameter("relief") != mat.normal_texture:
+        return false
+    if not is_equal_approx(finish.get_shader_parameter("bake_depth"), mat.normal_scale):
+        return false
     var arrays := mesh.surface_get_arrays(0)
     var vertices: int = arrays[Mesh.ARRAY_VERTEX].size()
     if arrays[Mesh.ARRAY_TEX_UV].size() != vertices or arrays[Mesh.ARRAY_TANGENT].size() != 4 * vertices:

@@ -32,3 +32,9 @@ The [viewer](game/studio.gd) now treats the legacy plate and its dots as a separ
 [Default under alternate lighting, before](views/finish/before/assembly-alt.png) · [After](views/finish/grip/assembly-alt.png) · [Motion in studio lighting, before](views/finish/before/motion.png) · [After](views/finish/grip/motion.png)
 
 The [grip revision](https://github.com/Juniorduc44/aiGamJam/commit/f7971bd0ef705826de79096430b56cf50cef9df15dd657a952f99e6f7c959c72) passed the [graphical run](https://github.com/Juniorduc44/aiGamJam/actions/runs/53280321929). The 19 and grip texture are visible in all four assembly views. Comparing the [original hashes](views/finish/before/manifest.txt) with the [grip run](views/finish/grip/manifest.txt) shows that only these four images changed. The ten isolated frame views and slide control are byte-identical, so the archive stores those once under the original run.
+
+## Upper and lower finish
+
+The [surface shader](game/frame_finish.gdshader) uses the original baked pigment and normal textures. A satin center, darker transition and narrower highlight along the raised lip separate the planes on top. The underside receives a softer edge roll, and the inset at the base gets a matte finish. Fine detail fades with distance. The shading follows the object as it rotates. This revision changes the rendered finish only. The 16,400-triangle display mesh, UVs, textures, scale and pivot are unchanged.
+
+The [loader](game/model.gd) binds the original maps to the visible surface. The active material test rejects a deliberately missing normal map in both modes. The headless suite passed and the camera log matched the pre-edit run.

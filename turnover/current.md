@@ -1,8 +1,8 @@
-# Experimental turnover 018
+# Experimental turnover 019
 
-**2027-01-02 · Frame 19 · experimental.** [Comparison and evidence](../experiments/inspection/finish.md) · [Model credits](../experiments/inspection/gallery.md#plan-and-ai-attribution) · [Prior checkpoint f7971bd0](https://github.com/Juniorduc44/aiGamJam/commit/f7971bd0ef705826de79096430b56cf50cef9df15dd657a952f99e6f7c959c72).
+**2027-01-02 · Frame 19 · experimental.** [Comparison and evidence](../experiments/inspection/finish.md) · [Model credits](../experiments/inspection/gallery.md#plan-and-ai-attribution) · [Prior checkpoint c4c9451a](https://github.com/Juniorduc44/aiGamJam/commit/c4c9451a4131b36f32c1265d1b2d9e132d3fd4efbb3ee6fb292fb047cc96dd07).
 
-The rendered grip fix passed both assembly modes and light setups. Only the four assembly captures changed. Ten frame views and one slide control matched exactly. The before and grip images are in the comparison record. Next, sharpen the upper and lower surface response and compare to the preserved views. R2 and hardware performance remain open.
+The grip visibility fix is verified. The finish shader keeps the original GLB, maps and framing. Both modes rejected a missing normal map and passed the full headless suite with the correct bindings. Next, check real Godot renders, the unchanged slide and the two light setups. Keep owner review and device performance separate.
 
 ## Earlier review
 

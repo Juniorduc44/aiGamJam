@@ -132,7 +132,7 @@ func texture_grid():
     part.add_child(mm)
     tri+=dots.instance_count*(s.get_faces().size()/3)
 
-# One static, fitted display mesh. Trial 01's polymer shader would hide its UV bake.
+# Keep the shared baked mesh intact. Each viewer gets its own finish material.
 const FRAME_PATH := "res://../art/frame19.glb"
 
 func display_shell():
@@ -160,7 +160,14 @@ func display_shell():
     if mat==null or mat.albedo_texture==null or not mat.normal_enabled or mat.normal_texture==null:
         push_error("Frame 19 is missing its color or normal texture")
         return
-    put(mesh,null,Vector3.ZERO).name="Frame19_Studio"
+    var finish_material := ShaderMaterial.new()
+    finish_material.shader = preload("res://frame_finish.gdshader")
+    finish_material.set_shader_parameter("pigment", mat.albedo_texture)
+    finish_material.set_shader_parameter("relief", mat.normal_texture)
+    finish_material.set_shader_parameter("bake_depth", mat.normal_scale)
+    var display := put(mesh, null, Vector3.ZERO)
+    display.name = "Frame19_Studio"
+    display.set_surface_override_material(0, finish_material)
 
 func build():
     start("Slide",Vector3(-.03,1.97,0))
