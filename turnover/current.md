@@ -1,7 +1,7 @@
-# Turnover 018
-Date: 2027-01-01 UTC · main · previous local checkpoint 3866e32.
+# Turnover 019
+Date: 2027-01-02 UTC · main · previous local checkpoint f1bf04a.
 
-**F01 built.** [Checklist and evidence](../experiments/e02-range/clearance.md). Run 4 from the range. NVIDIA replay completed 19/19. F00 and 71 range, 23 extraction, six launcher and 30 workspace tests passed. Next evaluate the owner F8 export and camera feedback. No crouch outside drill 4. F02 remains pending.
+**F01 built.** [Checklist and evidence](../experiments/e02-range/clearance.md). Run 4 from the range. NVIDIA replay completed 19/19. F00 and 71 range, 23 extraction, six launcher and 30 workspace tests passed. Owner F8 reviewed. Best 2 of 19, latest 1 of 19. Two blocked rises verified. Review short-tap recovery before retry. Camera feedback pending. No crouch outside drill 4. F02 remains pending.
 
 **Display follow-up.** [R004 evidence](../setup/graphics.md#display-review) confirms live kernel module and missing container device. [R005](../research/sources/R005.md) supersedes scalar calibration. Test signed relative motion separately. Continue F01 on OpenGL.
 **VNC research.** [Local probe](../setup/graphics.md#vnc-feasibility--2027-01-01-utc) verified RFB pixels and camera switching. Server stopped. Remote viewing and relative mouse remain untested.

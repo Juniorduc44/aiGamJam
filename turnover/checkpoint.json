@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "F01 playable on 4 with 19-step replay and export checks. Owner review next.",
-  "snapshot_sha256": "b2188205f04622ed50f9e70a58bc04760e6f99c104b45fd50af84cf6da0e6893",
-  "turnover_sha256": "67e87244d3e20d68d0dcfe204ae92f08d0b78c91fa03b0f8d895940c3aa148d3"
+  "reason": "Record partial owner trial and guide recovery gap",
+  "snapshot_sha256": "b2269ea2207d52f6234d0a74f77c0e867405a0411f1e26777d2357066b7f05cd",
+  "turnover_sha256": "18dcdcc7d4c93882c9bfb76e5c81f5dd13e19655fb5a747e06da4916d9977248"
 }

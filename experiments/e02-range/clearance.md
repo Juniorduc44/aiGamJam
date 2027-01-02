@@ -24,3 +24,9 @@ Tell us if the camera entered the ceiling, a view felt obstructed or a prompt wa
 Run `bash _tools/gpu_lab.sh clearance` for a graphical replay. The NVIDIA run exported 228 events over 16.425 s and completed 19/19. Inspected both camera views separately. F00 replay, 71 range checks with model, 23 extraction, six launcher and 30 workspace tests passed. The 1.90 m and 1.93 m headroom controls denied and allowed rising respectively. A partial attempt reported its next missing step. A changed-ammo rejection fixture failed as expected. Both prior owner logs still evaluated.
 
 Follow [log evaluation](../../analysis/CONTEXT.md) on the new ZIP. Check the latest attempt's F01_steps separately from archive integrity. A partial sequence needs a retry from the first missed instruction. If the player reports a mismatch, reproduce that step before advancing to F02.
+
+## Owner trial · 2027-01-02 UTC
+
+E02.03 report 1, 2,553 events over 293.579 seconds. Reviewed against f1bf04a. Archive consistency passed. Guided completion remains open. The first attempt reached 2/19. C was held 160 ms, enough to crouch but below the 500 ms hold check. The player traversed the tunnel and stood in the high gate. T during crouch restarted in first person because the guide had not reached step 9. The second attempt reached 1/19 and crouched at the entrance before backing up to the 6.2 m stripe. Two blocked rises at about 207.3 and 207.5 seconds preserved pose and ammo. Pause and resume while crouched are present. No C press lasted 500 ms.
+
+Review the guide before asking for a full repeat. A short tap lets the player continue through the lane while the counter waits for a hold. Clarify recovery and separate demonstrated mechanics from ordered completion. Camera feel remains unknown.
