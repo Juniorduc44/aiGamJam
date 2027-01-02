@@ -30,7 +30,7 @@ function count(n) {
   check(Number.isSafeInteger(n) && n >= 0 && n <= 1_000_000_000, 'counter')
 }
 
-export async function validate(entry) {
+export async function validate(entry, rules='5') {
   fields(entry, [...summary, 'name', 'stats', 'timestamp', 'integrityHash'])
   const {name, stats: s, timestamp} = entry
   check(typeof name === 'string' && name.length > 0 && [...name].length <= 48 &&
@@ -47,7 +47,10 @@ export async function validate(entry) {
   // and wave 15 onward caps at 80. Historical v4 runs remain valid.
   const a = Math.min(s.wavesLasted, 5), b = Math.max(0, Math.min(s.wavesLasted, 14) - 5)
   const maxKills = a * (20 + 3 * (a - 1)) / 2 + b * (56 + 6 * (b - 1)) / 2 + Math.max(0, s.wavesLasted - 14) * 80
-  check(s.kills <= maxKills, 'horde')
+  const n=Math.min(s.wavesLasted,19)
+  const oldMax=n*(20+3*(n-1))/2+(s.wavesLasted-n)*64
+  check(rules==='5'||rules==='legacy','game version')
+  check(s.kills <= (rules==='legacy'?oldMax:maxKills), 'horde')
   check(s.totalTimeSeconds >= (s.wavesLasted - 1) * 3, 'wave countdown')
   check(s.healsUsed <= 2 + 3 * s.wavesLasted, 'medkit supply')
   fields(s.weaponUsage, weapons)

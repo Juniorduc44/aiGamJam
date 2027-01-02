@@ -1,5 +1,6 @@
 import type {Stats} from './stats.ts'
 import {validate,integrityHash,compare} from './validate_score.mjs'
+export const gameVersion='5'
 export type Score={name:string,kills:number,wavesLasted:number,totalTimeSeconds:number,stats:Stats,timestamp:string,integrityHash:string}
 export type Source='Global'|'Local'|'Session'
 const storage='extraction.arcade.v1'
@@ -29,7 +30,7 @@ export async function submit(score:Score,publish:boolean,proof?:unknown):Promise
  }catch{}
  const api=url()
  if(publish&&api)try{
-  const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({score,proof}),signal:AbortSignal.timeout(6000)})
+  const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json','X-Extraction-Version':gameVersion},body:JSON.stringify({score,proof}),signal:AbortSignal.timeout(6000)})
   if(r.ok&&r.status!==202&&(await r.json()).stored===score.integrityHash){
    return 'Global'
   }

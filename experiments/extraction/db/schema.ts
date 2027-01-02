@@ -6,6 +6,7 @@ export const scores=sqliteTable('scores',{
  kills:integer('kills').notNull(),
  seconds:integer('seconds').notNull(),
  playerKey:text('player_key'),
+ gameVersion:text('game_version'),
  created:integer('created').notNull()
 },t=>[index('ranking').on(t.waves,t.kills,t.seconds,t.created)])
 export const players=sqliteTable('players',{
@@ -23,3 +24,7 @@ export const challenges=sqliteTable('challenges',{
  userId:text('user_id').notNull(),
  deadline:integer('deadline').notNull()
 },t=>[index('challenge_deadline').on(t.deadline)])
+
+export const adminAudit=sqliteTable('admin_audit',{id:text('id').primaryKey(),action:text('action').notNull(),targetHash:text('target_hash'),created:integer('created').notNull()})
+export const reservedNames=sqliteTable('reserved_names',{nameHash:text('name_hash').primaryKey()})
+export const resetEpochs=sqliteTable('reset_epochs',{scope:text('scope').primaryKey(),revision:integer('revision').notNull()})

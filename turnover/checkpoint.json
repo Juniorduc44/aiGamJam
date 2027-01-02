@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "partial",
-  "reason": "Passwordless and independent category/share candidate verified in SQLite and builds; browser and deployment gates remain.",
-  "snapshot_sha256": "46f3706523d974dab870f1d9959d2483635c7a8cb70a6d0146d41dd6ad26d928",
-  "turnover_sha256": "f2ecb4a78b03287cbd4cfe5ffc5c75e8eee99e5e19dded30a67f27db05f39002"
+  "reason": "Versioned record metadata and owner administration candidate pass local migration and atomic reset tests; no production release or data changes.",
+  "snapshot_sha256": "1df48e0da0088007ab3c2871ad6382467b073c2f3b77a52c60aec192cb2e41dc",
+  "turnover_sha256": "15a73d0b40a852cf4061513c55536240d7d91de70bfc71d786501a320e51ab8a"
 }

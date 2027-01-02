@@ -1,4 +1,4 @@
-import {scoreFor,submit,standings,hasServer} from './scores.ts'
+import {scoreFor,submit,standings,hasServer,gameVersion} from './scores.ts'
 import {showBoard} from './board.ts'
 import {startRegistration,startAuthentication} from '@simplewebauthn/browser'
 import type {Stats} from './stats.ts'
@@ -103,7 +103,7 @@ export function arcade(host:HTMLElement){
      }
      status.textContent='Checking name…'
      try{
-      const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(entry),signal:AbortSignal.timeout(8000)})
+      const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','X-Extraction-Version':gameVersion},body:JSON.stringify(entry),signal:AbortSignal.timeout(8000)})
       if(!res.ok){
        status.textContent=res.status===400?'Choose a visible arcade name.':res.status===429?'Please wait a minute before trying again.':'Global unavailable. Retry or save locally.';return
       }

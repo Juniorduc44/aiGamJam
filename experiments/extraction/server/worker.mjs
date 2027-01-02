@@ -3,7 +3,7 @@ const files=__GAME_FILES__
 export default {
  async fetch(request,env,ctx){
   let path=new URL(request.url).pathname
-  if(path==='/challenge'||path==='/submit'||path==='/account/challenge'||path==='/account/confirm'||path==='/data/leaderboard.json'||path==='/data/category.json'||path==='/data/ranks.json')return handle(request,env,ctx)
+  if(path==='/admin/records'||path==='/challenge'||path==='/submit'||path==='/account/challenge'||path==='/account/confirm'||path==='/data/leaderboard.json'||path==='/data/category.json'||path==='/data/ranks.json')return handle(request,env,ctx)
   if(path.endsWith('/'))path+='index.html'
   if(!Object.hasOwn(files,path)||!['GET','HEAD'].includes(request.method))return new Response('Not found',{status:404})
   const [type,b64]=files[path]

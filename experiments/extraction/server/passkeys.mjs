@@ -14,10 +14,13 @@ export function playerKey(name){
  if(!key || !/[\p{L}\p{N}\p{S}\p{P}]/u.test(key))throw Error('No visible name')
  return key
 }
+export async function nameHash(key){const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key));return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')}
+const reserved=async(db,key)=>!!await db.prepare('SELECT name_hash FROM reserved_names WHERE name_hash=?').bind(await nameHash(key)).first()
 const find=(db,key)=>db.prepare('SELECT * FROM players WHERE player_key=?').bind(key).first()
 
 export async function options(db,score){
  const key=playerKey(score.name),player=await find(db,key)
+ if(!player&&await reserved(db,key))throw Error('Name unavailable')
  const kind=player?'authenticate':'register'
  const options=player?
   await generateAuthenticationOptions({rpID,timeout,userVerification:'required',allowCredentials:[{id:player.credential}]}):
@@ -37,12 +40,13 @@ export async function authorize(db,score,proof){
   throw Error('Invalid confirmation')
  const args={response,expectedChallenge:row.nonce,expectedOrigin,expectedRPID:rpID,requireUserVerification:true}
  if(row.kind==='register'){
+  if(await reserved(db,key))throw Error('Name unavailable')
   const {verified,registrationInfo}=await verifyRegistrationResponse(args)
   if(!verified||!registrationInfo?.userVerified)throw Error('No verified registration')
   const {id,publicKey,counter}=registrationInfo.credential
   // A concurrent winner owns the name. Never replace their key on conflict.
-  const write=await db.prepare('INSERT INTO players (player_key,user_id,credential,public_key,counter) VALUES (?,?,?,?,?)')
-   .bind(key,row.user_id,id,isoBase64URL.fromBuffer(publicKey),counter).run()
+  const write=await db.prepare('INSERT INTO players (player_key,user_id,credential,public_key,counter) SELECT ?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM reserved_names WHERE name_hash=?)')
+   .bind(key,row.user_id,id,isoBase64URL.fromBuffer(publicKey),counter,await nameHash(key)).run()
   if(write.meta?.changes!==1)throw Error('Name unavailable')
  }else{
   const player=await find(db,key)

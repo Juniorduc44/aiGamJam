@@ -11,14 +11,16 @@ import {createHandler,handle as protectedHandler} from '../server/handler.mjs'
 const handle=createHandler(async()=>true)
 const origin='https://extraction-london.goofypond65536.chatgpt.site'
 const timestamp='2027-01-02T11:28:00.000Z'
-const migration=['0000_scores','0001_handles'].map(n=>readFileSync(new URL('../drizzle/'+n+'.sql',import.meta.url),'utf8')).join('\n')
+const migration=['0000_scores','0001_handles','0002_version_admin'].map(n=>readFileSync(new URL('../drizzle/'+n+'.sql',import.meta.url),'utf8')).join('\n')
 
 // Use the actual migration and SQLite statements. Adapt only the D1 result shape.
-function database(t){
+function database(t,initial=migration){
  const db=new DatabaseSync(':memory:')
  t.after(()=>db.close())
- db.exec(migration)
- return {prepare(sql){
+ db.exec(initial)
+ return {raw:db,async batch(stmts){
+  db.exec('BEGIN');try{const results=[];for(const stmt of stmts)results.push(await stmt.run());db.exec('COMMIT');return results}catch(e){db.exec('ROLLBACK');throw e}
+ },prepare(sql){
   const statement=db.prepare(sql)
   const bind=(...args)=>({
    bind,
@@ -232,4 +234,82 @@ test('account challenge does not create a score or reserve a name, account confi
  const verified=await ask('/account/confirm',{name:'Name',proof:{}},handle)
  assert.deepEqual(await verified.json(),{name:'Name',confirmed:true})
  assert.equal(await env.DB.prepare('SELECT COUNT(*) AS n FROM scores').first('n'),0)
+})
+
+const ownerToken='fixture_admin_token_not_a_production_secret_1234'
+function adminCall(env,body,token=ownerToken){
+ return protectedHandler(new Request(origin+'/admin/records',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)}),env)
+}
+function fixturePlayer(db,name){
+ db.raw.prepare('INSERT INTO players(player_key,user_id,credential,public_key,counter) VALUES (?,?,?,?,?)').run(name,'id-'+name,'key-'+name,'fixture',0)
+}
+function directSubmit(env,score,version,handler=handle){
+ const headers={'Origin':origin,'Content-Type':'application/json'}
+ if(version)headers['X-Extraction-Version']=version
+ return handler(new Request(origin+'/submit',{method:'POST',headers,body:JSON.stringify({score})}),env)
+}
+
+test('additive migration preserves historical bytes and credentials; old writes still work and versioned writes persist metadata',async t=>{
+ const old=['0000_scores','0001_handles'].map(n=>readFileSync(new URL('../drizzle/'+n+'.sql',import.meta.url),'utf8')).join('\n')
+ const db=database(t,old),env={DB:db}
+ const before=await scoreFor('Legacy',stats(1,1),timestamp)
+ fixturePlayer(db,'legacy')
+ db.raw.prepare('INSERT INTO scores(hash,payload,waves,kills,seconds,created,player_key) VALUES (?,?,?,?,?,?,?)').run(before.integrityHash,JSON.stringify(before),1,1,90,1,'legacy')
+ const player=db.raw.prepare('SELECT * FROM players').get()
+ db.raw.exec(readFileSync(new URL('../drizzle/0002_version_admin.sql',import.meta.url),'utf8'))
+ assert.deepEqual(db.raw.prepare('SELECT * FROM players').get(),player)
+ assert.equal(db.raw.prepare('SELECT payload FROM scores').get().payload,JSON.stringify(before))
+ assert.equal(db.raw.prepare('SELECT game_version FROM scores').get().game_version,null)
+ const newScore=await scoreFor('New',stats(15,600,200),timestamp)
+ assert.equal((await directSubmit(env,newScore,null)).status,400) // beyond legacy maximum
+ assert.equal((await directSubmit(env,newScore,'unknown')).status,400)
+ assert.equal((await directSubmit(env,newScore,'5')).status,200)
+ const oldScore=await scoreFor('Old write',stats(2,5,90),timestamp)
+ assert.equal((await directSubmit(env,oldScore,null)).status,200)
+ assert.equal(db.raw.prepare('SELECT game_version FROM scores WHERE hash=?').get(newScore.integrityHash).game_version,'5')
+ assert.equal(db.raw.prepare('SELECT game_version FROM scores WHERE hash=?').get(oldScore.integrityHash).game_version,null)
+ const feed=await protectedHandler(new Request(origin+'/data/leaderboard.json'),env)
+ const entries=await feed.json()
+ assert.equal(entries.length,3);assert.equal(entries[0].integrityHash,newScore.integrityHash)
+ // A prior worker's original INSERT and SELECT shapes still work after migration.
+ db.raw.prepare('INSERT INTO scores(hash,payload,waves,kills,seconds,created,player_key) VALUES (?,?,?,?,?,?,?)').run('rollback-fixture','{}',1,0,1,1,'rollback')
+ assert.equal(db.raw.prepare('SELECT game_version FROM scores WHERE hash=?').get('rollback-fixture').game_version,null)
+})
+
+test('owner-only reset and delete require exact confirmation and leave auditable, atomic state',async t=>{
+ const db=database(t),env={DB:db,EXTRACTION_ADMIN_TOKEN:ownerToken}
+ fixturePlayer(db,'alpha');fixturePlayer(db,'beta')
+ for(const name of ['alpha','beta'])assert.equal((await directSubmit(env,await scoreFor(name,stats(1,2),timestamp),'5')).status,200)
+ const n=table=>db.raw.prepare('SELECT COUNT(*) AS n FROM '+table).get().n
+ assert.equal((await adminCall(env,{action:'reset_all_scores',confirm:'RESET ALL SCORES'},'wrong')).status,403)
+ assert.equal((await adminCall({DB:db},{action:'reset_all_scores',confirm:'RESET ALL SCORES'})).status,403)
+ assert.equal((await adminCall(env,{action:'reset_all_scores',confirm:'yes'})).status,400)
+ assert.equal(n('scores'),2);assert.equal(n('admin_audit'),0)
+ const reset=await adminCall(env,{action:'reset_player_scores',name:'Alpha',confirm:'RESET SCORES alpha'})
+ assert.equal(reset.status,200);assert.equal((await reset.json()).scoresRemoved,1)
+ assert.equal(n('players'),2);assert.equal(n('scores'),1);assert.equal(n('admin_audit'),1)
+ const all=await adminCall(env,{action:'reset_all_scores',confirm:'RESET ALL SCORES'})
+ assert.equal(all.status,200);assert.equal(n('scores'),0);assert.equal(n('players'),2)
+ assert.equal((await directSubmit(env,await scoreFor('alpha',stats(1,2,100),timestamp),'5')).status,200)
+ const del=await adminCall(env,{action:'delete_account',name:'ALPHA',confirm:'DELETE ACCOUNT alpha'})
+ assert.equal(del.status,200);assert.equal(n('players'),1);assert.equal(n('scores'),0);assert.equal(n('reserved_names'),1);assert.equal(n('admin_audit'),3)
+ assert.equal(db.raw.prepare('SELECT player_key FROM players').get().player_key,'beta')
+ assert.equal((await directSubmit(env,await scoreFor('alpha',stats(1,3),timestamp),'5')).status,409)
+ const challenge=new Request(origin+'/account/challenge',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({name:'Alpha'})})
+ assert.notEqual((await protectedHandler(challenge,env)).status,200)
+})
+
+test('admin audit failure rolls back deletions, reset epochs prevent previously verified writes from resurrecting scores',async t=>{
+ const db=database(t),env={DB:db,EXTRACTION_ADMIN_TOKEN:ownerToken}
+ fixturePlayer(db,'alpha')
+ const score=await scoreFor('alpha',stats(1,2),timestamp)
+ assert.equal((await directSubmit(env,score,'5')).status,200)
+ db.raw.exec("CREATE TRIGGER audit_failure BEFORE INSERT ON admin_audit BEGIN SELECT RAISE(ABORT,'fixture'); END")
+ const reset={action:'reset_all_scores',confirm:'RESET ALL SCORES'}
+ assert.equal((await adminCall(env,reset)).status,503)
+ assert.equal(db.raw.prepare('SELECT COUNT(*) AS n FROM scores').get().n,1)
+ db.raw.exec('DROP TRIGGER audit_failure')
+ const raced=createHandler(async()=>{assert.equal((await adminCall(env,reset)).status,200);return true})
+ assert.equal((await directSubmit(env,await scoreFor('alpha',stats(1,3),timestamp),'5',raced)).status,409)
+ assert.equal(db.raw.prepare('SELECT COUNT(*) AS n FROM scores').get().n,0)
 })

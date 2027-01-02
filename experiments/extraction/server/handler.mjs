@@ -1,4 +1,5 @@
-import {authorize,options,expectedOrigin,playerKey} from './passkeys.mjs'
+import {admin} from './admin.mjs'
+import {authorize,options,expectedOrigin,playerKey,nameHash} from './passkeys.mjs'
 import {categoryBoard,personalRanks} from './categories.mjs'
 import {categories} from '../src/categories.mjs'
 import {validate} from '../src/validate_score.mjs'
@@ -25,6 +26,7 @@ export function createHandler(verify){
 return async function handle(request,env,ctx){
  const {pathname,origin,searchParams}=new URL(request.url)
  try{
+  if(pathname==='/admin/records')return admin(request,env)
   if(pathname==='/data/category.json'&&request.method==='GET'){
    const metric=searchParams.get('metric')
    if(!metric||!Object.hasOwn(categories,metric))return json({error:'Invalid category'},400)
@@ -54,6 +56,8 @@ return async function handle(request,env,ctx){
   if(Number(request.headers.get('Content-Length'))>8192||!request.body)return json({error:'Invalid size'},413)
   let score,proof
   const account=pathname.startsWith('/account/')
+  const version=request.headers.get('X-Extraction-Version')
+  if(!account&&version!==null&&version!=='5')return json({error:'Unsupported game version'},400)
   try{
    const reader=request.body.getReader(),buf=new Uint8Array(8192)
    let n=0
@@ -73,22 +77,25 @@ return async function handle(request,env,ctx){
    }else{
     score=pathname==='/challenge'?body:body.score
     if(pathname==='/submit')proof=body.proof
-    await validate(score)
+    await validate(score,version==='5'?'5':'legacy')
     playerKey(score.name)
    }
   }catch{return json({error:'Invalid run'},400)}
-  if(pathname.endsWith('/challenge'))return json(await options(env.DB,score))
+  const bound=!account&&version==='5'?{...score,integrityHash:'v5:'+score.integrityHash}:score
+  if(pathname.endsWith('/challenge'))return json(await options(env.DB,bound))
+  const key=playerKey(score.name)
+  const epochs=account?null:await env.DB.prepare("SELECT COALESCE((SELECT revision FROM reset_epochs WHERE scope='all'),0) AS global_revision, COALESCE((SELECT revision FROM reset_epochs WHERE scope=?),0) AS player_revision").bind('player:'+key).first()
   try{
-   if(!await verify(env.DB,score,proof))throw Error()
+   if(!await verify(env.DB,bound,proof))throw Error()
   }catch{return json({error:'Passkey required for that name'},403)}
   if(account)return json({name:score.name,confirmed:true})
   const {integrityHash:hash,kills,wavesLasted,totalTimeSeconds}=score
-  const result=await env.DB.prepare('INSERT INTO scores (hash,payload,waves,kills,seconds,created,player_key) VALUES (?,?,?,?,?,?,?) ON CONFLICT(hash) DO NOTHING')
-   .bind(hash,JSON.stringify(score),wavesLasted,kills,totalTimeSeconds,Date.now(),playerKey(score.name)).run()
+  const result=await env.DB.prepare("INSERT INTO scores (hash,payload,waves,kills,seconds,created,player_key,game_version) SELECT ?,?,?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM reserved_names WHERE name_hash=?) AND COALESCE((SELECT revision FROM reset_epochs WHERE scope='all'),0)=? AND COALESCE((SELECT revision FROM reset_epochs WHERE scope=?),0)=? ON CONFLICT(hash) DO NOTHING")
+   .bind(hash,JSON.stringify(score),wavesLasted,kills,totalTimeSeconds,Date.now(),key,version,await nameHash(key),epochs.global_revision,'player:'+key,epochs.player_revision).run()
   if(result.success===false)throw Error('Write failed')
   if(!result.meta?.changes){
    const prev=await env.DB.prepare('SELECT player_key FROM scores WHERE hash=?').bind(hash).first()
-   if(prev?.player_key!==playerKey(score.name))return json({error:'Unranked legacy entry'},409)
+   if(prev?.player_key!==playerKey(score.name))return json({error:'Score not eligible; start a new submission'},409)
   }
   if(ctx&&env.GITHUB_TOKEN&&result.meta?.changes)ctx.waitUntil(mirror(score,env))
   return json({stored:hash})

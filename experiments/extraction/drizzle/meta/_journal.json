@@ -15,6 +15,13 @@
       "when": 1798893766540,
       "tag": "0001_handles",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798894800000,
+      "tag": "0002_version_admin",
+      "breakpoints": true
     }
   ]
 }

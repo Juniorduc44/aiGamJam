@@ -9,3 +9,6 @@ The public v4 state above is unchanged. The branch adds the [candidate implement
 
 ## Candidate continuation: passwordless and category boards
 [Iteration 04](../experiments/extraction/iteration-04.md) records the separate account access screen, 20 independent global rankings, gold first place, category detail and share. 57 of 59 tests passed, two virtual-authenticator cases not run; client and Worker compiled. UI and native sharing need browser checks. Public v4 unchanged. Next version-aware storage/compatibility and owner-only admin; no deletion or migration applied to production.
+
+## Candidate continuation: data and owner administration
+[Iteration 05](../experiments/extraction/iteration-05.md) records the additive game_version migration, legacy/new score limits, gated owner reset/delete, transaction audit and stale-write barriers. 60/62 tests passed; seven root validators passed; client/Worker builds passed; virtual-authenticator/browser suite not run. Existing public v4 remains live, no production data touched. Resume by resolving legacy cached-client refresh decision, testing actual browsers and passkeys, target performance and D1 backup/migration before deployment. Admin secret must be provisioned securely by owner; no destructive operation authorized.
