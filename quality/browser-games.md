@@ -4,6 +4,8 @@ Use this route when the target is an interactive game in a browser. Start with t
 
 **Already have a bug?** Start with the [local symptom and repair guide](browser-fixes.md). It includes a decision tree, repair steps and control cases. The reference list is optional. The checker runs on Python 3.10+ using only the standard library.
 
+For shared rankings, the optional [arcade name workflow](arcade-names.md) covers guest play, first claim, returning owners, competing claims and recovery limits.
+
 ## Choose the next test
 
 ```mermaid

@@ -11,3 +11,7 @@ Owner requested selective promotion on 2 January 2027. These are engineering not
 | [Publisher examples](https://github.com/PacktPublishing/Learn-Three.js-Fourth-edition) | Test representative importer and animation operations on the installed version before using a sample. | Parse a small original fixture, sample its motion, freeze and resume. Check any third-party asset rights separately. |
 
 These methods reinforce [deterministic checks](../quality/register/u10.md), [observable criteria](../quality/register/u12.md), [pilot testing](../quality/register/u13.md) and [portability](../quality/register/u17.md). No renderer, book, commercial service or performance threshold is mandatory across projects. The source materials establish techniques. Only project evidence can establish a measured result.
+
+## Shared arcade names
+
+Use the [optional passkey procedure](../quality/arcade-names.md) when public rankings need exclusive names. Identify the failure first. Prove that another browser can read a score, that a second key cannot take ownership, and that losing network access keeps the local option. A repository or demo opening is discovery evidence only. Record software versions, origin, database, credential type, failed checks and limitations in the project branch. Repeat with that game's actual hosting and devices.

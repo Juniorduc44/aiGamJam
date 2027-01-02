@@ -5,3 +5,5 @@ Next action: assess environment and agree a small gameplay experiment.
 Evidence: [QA routing](../quality/CONTEXT.md); no gameplay tests run.
 
 For the first asset task, use the [asset workflow](../quality/asset-refinement.md) and create an iteration record. No production asset or engine is selected.
+
+2 January 2027 · Shared browser rankings now have an [optional identity and verification procedure](../quality/arcade-names.md). No credential, site, server dependency or specific library is required by the skeleton.
