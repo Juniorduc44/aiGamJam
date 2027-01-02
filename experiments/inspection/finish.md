@@ -21,3 +21,14 @@ The [capture runner](game/finish_capture.gd) fixes yaw, pitch, zoom and elevatio
 The [baseline run](https://github.com/Juniorduc44/aiGamJam/actions/runs/53280037016) produced 15 verified views. Both assemblies showed the legacy rectangle. The [new regression test](game/check.gd) failed on both original modes before the edit.
 
 The [viewer](game/studio.gd) now treats the legacy plate and its dots as a separate sample. They appear on selection or when clear of the frame during dispersal. They withdraw before returning to the assembly. Both previews keep the fitted grip, including during the cosmetic motion clips. The two repeated selection and return cycles, 30/60/144 Hz motion checks and full headless suite passed. The [current checksums](finish.sha256) pin the revised visibility code and the unchanged capture cameras. The archived [Trial 01 manifest](trial.sha256) remains intact for its original checkout.
+
+### Grip only · Before and after
+
+| Original assembly | Panel corrected |
+|:---:|:---:|
+| ![Default assembly with the rectangular overlay](views/finish/before/assembly.png) | ![Default assembly with the 19 and molded texture visible](views/finish/grip/assembly.png) |
+| ![Motion preview under the alternate light before the fix](views/finish/before/motion-alt.png) | ![Motion preview with the grip exposed in the same light](views/finish/grip/motion-alt.png) |
+
+[Default under alternate lighting, before](views/finish/before/assembly-alt.png) · [After](views/finish/grip/assembly-alt.png) · [Motion in studio lighting, before](views/finish/before/motion.png) · [After](views/finish/grip/motion.png)
+
+The [grip revision](https://github.com/Juniorduc44/aiGamJam/commit/f7971bd0ef705826de79096430b56cf50cef9df15dd657a952f99e6f7c959c72) passed the [graphical run](https://github.com/Juniorduc44/aiGamJam/actions/runs/53280321929). The 19 and grip texture are visible in all four assembly views. Comparing the [original hashes](views/finish/before/manifest.txt) with the [grip run](views/finish/grip/manifest.txt) shows that only these four images changed. The ten isolated frame views and slide control are byte-identical, so the archive stores those once under the original run.

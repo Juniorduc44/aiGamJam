@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Show the baked Frame 19 grip in both assemblies and retain the panel in the grid",
-  "snapshot_sha256": "00407b5ba3451dbe5a76bafaccee3728972ce4a83fe4701cce5222d02bc8c970",
-  "turnover_sha256": "e6f2a5d048eea832f4d51de458229072b6b719cde75efd46d345e3b0db69e2af"
+  "reason": "Preserve matched assembly images and verify Frame 19 grip visibility under both lights",
+  "snapshot_sha256": "59c8283ba45b88ad814ee9a84bd4ffab6e598fb0f3c81cfad732a216c97d91c1",
+  "turnover_sha256": "572c43343d4c202f876320ea43f5acfdcd3be5bc90a4d79e78a8df1f1262762d"
 }

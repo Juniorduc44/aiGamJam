@@ -1,8 +1,8 @@
-# Experimental turnover 017
+# Experimental turnover 018
 
-**2027-01-02 · Frame 19 · experimental.** [Comparison and evidence](../experiments/inspection/finish.md) · [Model credits](../experiments/inspection/gallery.md#plan-and-ai-attribution) · [Prior checkpoint c762fc27](https://github.com/Juniorduc44/aiGamJam/commit/c762fc2716db7470c5051691b2b8b8c1be697914db0667723995a78ffb3671d6).
+**2027-01-02 · Frame 19 · experimental.** [Comparison and evidence](../experiments/inspection/finish.md) · [Model credits](../experiments/inspection/gallery.md#plan-and-ai-attribution) · [Prior checkpoint f7971bd0](https://github.com/Juniorduc44/aiGamJam/commit/f7971bd0ef705826de79096430b56cf50cef9df15dd657a952f99e6f7c959c72).
 
-The grip panel now stays out of the assembled and motion views while remaining selectable. Both old modes failed the new regression. Both corrected modes passed two grid cycles and the headless suite. The baseline run has 15 verified PNGs. Next, inspect the rendered grip and refine top and underside highlights under both lights. R2 and hardware performance remain open.
+The rendered grip fix passed both assembly modes and light setups. Only the four assembly captures changed. Ten frame views and one slide control matched exactly. The before and grip images are in the comparison record. Next, sharpen the upper and lower surface response and compare to the preserved views. R2 and hardware performance remain open.
 
 ## Earlier review
 
