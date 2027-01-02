@@ -3,6 +3,8 @@
 ## Inputs
 Use this route when a playtest ZIP arrives, after F8 during a measured [experiment](../experiments/CONTEXT.md), or when investigating a gameplay regression. Routine startup needs no private logs. Choose a question first, such as whether each lethal hit earns exactly one kill.
 
+For zombie detection, compare [the rules](../experiments/e02-range/foundation.md#zombie-detection) with actor cue, visible part, corner index (−1 for center or no part), awareness, lock, range and memory. The perception metrics count recorded samples and verified attack starts. Samples are transitions, so counts cannot measure time visible. Older exports lack these fields.
+
 ## Process
 For the [player checklist](player-progress.md), run `python3 _tools/evaluate_logs.py --progress` whenever owner ZIPs arrive or a player review resumes. Check the private logs/playtest-progress.md for cumulative actions. The steps below apply per archive.
 From the repository root run `python3 _tools/evaluate_logs.py`. It reads the top level of `logs/`. Pass a ZIP or directory path to narrow the run or use another launch location. F9 opens the active folder. Add `--json` for structured output. For a private local snapshot use `python3 _tools/evaluate_logs.py --json > logs/evaluation.json` when that directory exists. The shell replaces that snapshot on rerun.

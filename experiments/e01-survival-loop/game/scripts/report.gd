@@ -62,10 +62,10 @@ func observe(force := false):
     var positions := {}
     if ranged:
         for a in scene.subjects:
-            var detail := [a.state,a.cue,a.hp,a.speed()]
+            var detail := [a.state,a.cue,a.hp,a.speed(),a.seen_part.is_empty(),a.senses.locked,a.senses.sight_range,a.senses.corner>=0]
             if actors.get(a.actor_id)!=detail:
                 actors[a.actor_id] = detail
-                record("actor",{"id":a.actor_id,"kind":a.kind,"state":a.state,"cue":a.cue,"hp":a.hp,"speed":a.speed(),"at":point(a.position),"memory":point(a.memory),"part":a.seen_part,"strike":a.strike_id})
+                record("actor",{"awareness":a.evidence,"perception":a.senses.state,"locked":a.senses.locked,"range":a.senses.sight_range,"corner":a.senses.corner,"id":a.actor_id,"kind":a.kind,"state":a.state,"cue":a.cue,"hp":a.hp,"speed":a.speed(),"at":point(a.position),"memory":point(a.memory),"part":a.seen_part,"strike":a.strike_id})
             if sample:
                 positions[a.actor_id] = point(a.position)
     elif sample:

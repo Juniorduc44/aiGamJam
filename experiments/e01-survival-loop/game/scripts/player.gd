@@ -1,5 +1,40 @@
 extends CharacterBody3D
 
+const Senses = preload("res://scripts/senses.gd")
+var regions := {}
+var shadows: Array[Vector3] = []
+var sun_frame := -1
+var daylight := false
+var sunlit := false
+var crawling := false
+
+func region(label: String, node: Node3D, size: Vector3):
+    regions[label] = {"node":node,"bounds":AABB(-size*.5,size)}
+
+# Share the same projected footprints across observers during a physics tick.
+func sample_sun():
+    var tick := Engine.get_physics_frames()
+    if sun_frame == tick:
+        return
+    sun_frame = tick
+    shadows.clear()
+    sunlit = false
+    var light = get_parent().sunlight
+    daylight = light.is_visible_in_tree() and light.light_energy > 0 and light.global_basis.z.y > 0
+    if not daylight:
+        return
+    var space = get_world_3d().direct_space_state
+    var sunward: Vector3 = light.global_basis.z
+    for box in regions.values():
+        var point: Vector3 = box.node.global_position
+        if not Senses.ray(space,point,point+sunward*100).is_empty():
+            continue
+        sunlit = true
+        if light.shadow_enabled and light.shadow_opacity > 0:
+            var hit = Senses.ray(space,point,point-sunward*100)
+            if hit and hit.normal.y > .5:
+                shadows.append(hit.position+hit.normal*.015)
+
 signal fired
 signal changed
 signal defeated
@@ -50,6 +85,9 @@ func _ready() -> void:
     _box(model, Vector3(0.18, 0.55, 0.19), Vector3(0.15, 0.28, 0), Color("#293943"))
     _box(model, Vector3(0.13, 0.65, 0.19), Vector3(-0.32, 1.05, -0.1), Color("#496a78"))
     _box(model, Vector3(0.13, 0.65, 0.19), Vector3(0.32, 1.05, -0.1), Color("#496a78"))
+    var labels := ["chest","head","helmet","left leg","right leg","left arm","right arm"]
+    for part in model.get_children():
+        region(labels[part.get_index()],part,part.mesh.size)
     pivot = Node3D.new()
     pivot.position.y = 1.53
     add_child(pivot)
@@ -98,12 +136,16 @@ func set_view(third: bool) -> void:
             pivot.position = Vector3(.24,.53,0) if third else Vector3(0,.36,-.72)
         elif crouched:
             pivot.position.y = 1.13 if third else .96
-        model.visible = third
+        for part in model.get_children():
+            if part is MeshInstance3D:
+                part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if third else GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
         weapon.visible = not third
         camera.fov = 75.0 if third else 82.0
     changed.emit()
 
 func reset_player() -> void:
+    crawling = false
+    sun_frame = -1
     health = 100
     ammo = 12
     reserve = 72
@@ -175,6 +217,7 @@ func _physics_process(delta: float) -> void:
     else:
         velocity.y = -0.15
     move_and_slide()
+    crawling = prone and Vector2(get_position_delta().x,get_position_delta().z).length() > .0001
     if Input.is_action_pressed("fire") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
         try_fire()
 

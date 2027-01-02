@@ -28,6 +28,9 @@ func run_tests() -> void:
     var p = arena.player
     check(arena.status == "running" and arena.enemies.get_child_count() == 2, "start run spawns two threats")
     var chaser = arena.enemies.get_child(0)
+    check(chaser.senses.state=="quiet","out of sight spawn stays quiet")
+    chaser.position = Vector3(0,.01,-2)
+    chaser.rotation.y = PI
     var chase_start: float = chaser.position.distance_to(arena.player.position)
     await ticks(30)
     check(chaser.position.distance_to(arena.player.position) < chase_start, "threat actually pursues player")
@@ -36,7 +39,7 @@ func run_tests() -> void:
     await ticks(2)
     check(p.third_person and p.model.visible and p.arm.spring_length > 3, "third-person camera set")
     p.set_view(false)
-    check(not p.third_person and not p.model.visible and p.position.distance_to(saved) < 0.2, "first-person view preserves player position")
+    check(not p.third_person and p.model.get_child(0).cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY and p.position.distance_to(saved) < 0.2, "first-person view preserves player position")
     Input.action_press("move_forward")
     await ticks(25)
     Input.action_release("move_forward")

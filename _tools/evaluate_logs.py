@@ -171,6 +171,7 @@ def check_crawl(events, metrics, findings):
 def check_trials(events, lives, metrics):
     """Reconcile only instrumented range versions. Partial runs are valid."""
     threats, finished, carrying = {}, set(), {}
+    senses = Counter()
     received = drops = transfers = evaded = 0
     visited = set()
     for e in events:
@@ -178,7 +179,25 @@ def check_trials(events, lives, metrics):
         run = e.get("drill_id")
         if kind == "life":
             visited.add(e["drill"])
+        if kind == "actor" and d.get("kind") == "infected" and "perception" in d:
+            require(0 <= d["awareness"] <= 1, "Invalid awareness")
+            if d["part"]:
+                senses["visible_samples"] += 1
+                senses["corner_samples"] += int(d["corner"] >= 0)
+            if d["cue"] == "shadow":
+                require(not d["part"] and d["perception"] != "alert", "Shadow granted direct detection")
+                senses["shadow_samples"] += 1
+            if d["locked"] and not d["part"]:
+                senses["remembered_samples"] += 1
+        if kind == "heard" and "base" in d:
+            expected = d["base"] * (0.68 if d["covered"] else 1)
+            require(math.isclose(d["radius"], expected, abs_tol=0.0001), "Incorrect hearing attenuation")
+            senses["covered_sounds" if d["covered"] else "clear_sounds"] += 1
         if kind == "windup":
+            if "distance" in d:
+                require(0 <= d["distance"] <= 0.850001 and d.get("visible") and d.get("awareness") == 1,
+                        "Strike started without confirmed close sight")
+                senses["verified_windups"] += 1
             require(d["target"] == lives[run] and d["strike"] not in threats,
                     "Wrong life or duplicate windup")
             threats[d["strike"]] = (run, d["source"], d.get("low",False))
@@ -231,6 +250,8 @@ def check_trials(events, lives, metrics):
                        interrupted_reloads=sum(e["type"] == "reload_cancelled" or
                            (e["type"] == "reset" and e["data"].get("reload_cancelled", False)) for e in events),
                        mechanical_audio={key: sounds[key] for key in ("cycle","catch","mag","seat","lock")})
+    if senses:
+        metrics["perception"] = dict(senses)
     metrics.update(drills=sorted(visited), windups=len(threats), evaded=evaded,
                    landed=received, drops=drops, pack_rounds=transfers)
     for tag in ("posture", "jump", "dash", "object", "route", "gate", "footfall"):

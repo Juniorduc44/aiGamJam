@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Modernize game menus with keyboard navigation, drill selection and an extraction map",
-  "snapshot_sha256": "f94739ad52e08085685c1b2f0253a4f3e373799dbfe3982fb3d6498ac12da12c",
-  "turnover_sha256": "da6f2b7661e7cff172cf0ab79d1f22e623dfe02b3b999dcc79c8b240b8c29800"
+  "reason": "Apply shared zombie sight, hearing, shadow and memory rules with F8 verification",
+  "snapshot_sha256": "1701fec1269a59c43274ed72a858bf69a18b6d4dabb63e9d0c1ca98c8ee4fcbe",
+  "turnover_sha256": "8f8a94d81ea2a8f540ad8f458d29e9c7ae4d1f0d3d3e06d07f3edd079173acbe"
 }

@@ -2,7 +2,7 @@ extends CharacterBody3D
 
 var target: CharacterBody3D
 var hp := 68
-var speed := 2.55
+var senses := preload("res://scripts/senses.gd").new()
 var attack_timer := 0.0
 var alive := true
 var running := true
@@ -54,12 +54,21 @@ func _physics_process(delta: float) -> void:
     flash_left = maxf(0, flash_left - delta)
     body_mat.albedo_color = Color("#ffe1ab") if flash_left > 0 else original_color
     attack_timer = maxf(0, attack_timer - delta)
-    var offset := target.global_position - global_position
-    offset.y = 0
+    var old_state := senses.state
+    senses.update(self,-global_basis.z,target,delta)
+    if senses.state != old_state:
+        var report = target.get_parent().report
+        report.record("perception",{"id":str(get_instance_id()),"state":senses.state,"cue":senses.cue,"part":senses.seen_part,
+            "awareness":senses.evidence,"memory":report.point(senses.memory)})
+    var offset := senses.horizontal(senses.memory-global_position)
     var direction := offset.normalized()
-    if offset.length() > 0.01:
+    var gap := senses.horizontal(target.global_position-global_position).length()
+    var attack := senses.can_attack(gap)
+    if senses.cue == "scan":
+        rotate_y(delta*1.8)
+    elif senses.state != "quiet" and offset.length() > .01:
         rotation.y = atan2(-direction.x, -direction.z)
-    if offset.length() > 1.15:
+    if senses.state != "quiet" and not attack and offset.length() > .3 and (senses.seen_part.is_empty() or gap>.82):
         # Local obstacle avoidance: steering probe, not a general navigation mesh.
         var origin := global_position + Vector3.UP * 0.65
         var query := PhysicsRayQueryParameters3D.create(origin, origin + direction * 1.4, 1, [get_rid()])
@@ -68,12 +77,12 @@ func _physics_process(delta: float) -> void:
             var left := direction.rotated(Vector3.UP, 1.15)
             query = PhysicsRayQueryParameters3D.create(origin, origin + left * 1.45, 1, [get_rid()])
             direction = left if space.intersect_ray(query).is_empty() else direction.rotated(Vector3.UP, -1.15)
-        velocity.x = direction.x * speed
-        velocity.z = direction.z * speed
+        velocity.x = direction.x * senses.speed()
+        velocity.z = direction.z * senses.speed()
     else:
         velocity.x = 0
         velocity.z = 0
-        if attack_timer <= 0:
+        if attack and attack_timer <= 0:
             target.damage(12)
             attack_timer = 0.85
     velocity.y = -0.15 if is_on_floor() else velocity.y - 19.0 * delta

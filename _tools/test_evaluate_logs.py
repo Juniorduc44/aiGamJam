@@ -102,6 +102,24 @@ class LogChecks(unittest.TestCase):
         with self.assertRaises(logs.Invalid):
             logs.check_trials([cue, wound], {"one":"p"}, {})
 
+    def test_detection_evidence(self):
+        def check(kind, **details):
+            metrics = {}
+            logs.check_trials([dict(type=kind, drill_id="one", data=details)], {"one":"p"}, metrics)
+            return metrics["perception"]
+        warning = dict(target="p", strike="s", source="a", distance=.85, awareness=1, visible="hand")
+        self.assertEqual(check("windup", **warning)["verified_windups"], 1)
+        for change in (dict(distance=.851), dict(visible=""), dict(awareness=.99)):
+            with self.assertRaises(logs.Invalid):
+                check("windup", **(warning | change))
+        self.assertEqual(check("heard", base=34, covered=True, radius=23.12)["covered_sounds"], 1)
+        with self.assertRaises(logs.Invalid):
+            check("heard", base=34, covered=True, radius=34)
+        shadow = dict(kind="infected", awareness=0, part="", cue="shadow", locked=False)
+        row = dict(type="actor", data=dict(shadow, perception="alert"))
+        with self.assertRaises(logs.Invalid):
+            logs.check_trials([row], {}, {})
+
     def test_pack_cannot_refill_on_reset(self):
         take = dict(type="object", drill_id="one",
                     data=dict(id="tag", accepted=True, action="take", added=6, before=1, after=7))

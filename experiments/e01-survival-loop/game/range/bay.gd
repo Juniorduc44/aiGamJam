@@ -39,7 +39,7 @@ func _ready():
     preload("res://range/facility.gd").new().build(self)
     player = preload("res://range/sidearm.gd").new()
     add_child(player)
-    player.fired.connect(func(): noise(player.position,34,"shot"))
+    player.fired.connect(func(): noise(player.position,Senses.NOISE.pistol,"shot"))
     player.defeated.connect(func(): status="down")
     var layer := CanvasLayer.new()
     add_child(layer)
@@ -173,7 +173,7 @@ func reset_drill(number: int, retry := false):
     if drill == 1:
         spots.append_array([Vector3(-2.6,0,2),Vector3(2.6,0,1),Vector3(-1.85,0,-2),Vector3(1.85,0,-3),Vector3(2.05,0,-10)])
     if drill == 3:
-        spots = [Vector3(-3,0,-11),Vector3(5,0,-12)]
+        spots = [Vector3(-3,0,-12),Vector3(5,0,-12)]
     if drill == 5:
         spots.clear()
         if not crawl:
@@ -213,7 +213,7 @@ func show_regions():
 func noise(at: Vector3, radius: float, reason: String):
     for actor in subjects:
         if actor.hear(at,radius,reason):
-            var heard := {"id":actor.actor_id,"reason":reason,"position":report.point(at)}
+            var heard := {"radius":actor.senses.heard_radius,"covered":actor.senses.covered,"base":radius,"id":actor.actor_id,"reason":reason,"position":report.point(at)}
             if reason=="shot" and not player.history.is_empty():
                 heard.attack = player.history.back().get("attack","")
             if reason=="call" and course and course.gate:
@@ -249,11 +249,11 @@ func _physics_process(dt):
     previous = player.position
     if player.is_on_floor():
         metres += Vector2(diff.x,diff.z).length()
-    if metres >= .75:
-        report.record("footfall",{"metres":metres,"at":report.point(player.position)})
+    if metres >= Senses.STRIDE:
+        report.record("footfall",{"radius":Senses.step_radius(player),"metres":metres,"at":report.point(player.position)})
         report.audio.cue("step")
-        noise(player.position,14 if player.fast() or player.dash_left > 0 else 7,"steps")
-        metres = fmod(metres,.75)
+        noise(player.position,Senses.step_radius(player),"steps")
+        metres = fmod(metres,Senses.STRIDE)
     for actor in subjects:
         if actor.kind=="infected":
             actor.step(player,dt)

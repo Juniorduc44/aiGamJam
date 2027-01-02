@@ -6,6 +6,9 @@ const ChaserScript = preload("res://scripts/chaser.gd")
 const CELL_POSITIONS: Array[Vector3] = [Vector3(-13, 0, -9), Vector3(13, 0, -13), Vector3(12, 0, 12)]
 const SPAWN_POSITIONS: Array[Vector3] = [Vector3(-18, 0, -17), Vector3(17, 0, -19), Vector3(-19, 0, 19), Vector3(18, 0, 19), Vector3(0, 0, -20), Vector3(-20, 0, 2)]
 const EXIT_POS := Vector3(-13, 0, 12)
+const Senses = preload("res://scripts/senses.gd")
+var sunlight: DirectionalLight3D
+var step_distance := 0.0
 var player: CharacterBody3D
 var cells: Array[Node3D] = []
 var enemies: Node3D
@@ -128,6 +131,7 @@ func _build_world() -> void:
     sun.light_energy = 1.15
     sun.shadow_enabled = true
     add_child(sun)
+    sunlight = sun
     _solid(Vector3(0, -0.18, 0), Vector3(46, 0.35, 46), Color("#40514e"))
     for v in [-22.5, 22.5]:
         _solid(Vector3(v, 1.05, 0), Vector3(0.45, 2.1, 45), Color("#29424a"))
@@ -177,6 +181,7 @@ func begin_run() -> void:
         enemies.remove_child(enemy)
         enemy.queue_free()
     recovered = 0
+    step_distance = 0
     elapsed = 0
     spawn_timer = 1.5
     spawn_index = 0
@@ -207,7 +212,7 @@ func _spawn_enemy() -> void:
         candidate = SPAWN_POSITIONS[(spawn_index + i) % SPAWN_POSITIONS.size()]
     enemy.position = candidate + Vector3.UP * 0.08
     enemy.target = player
-    enemy.speed = minf(4.3, 2.45 + recovered * 0.28 + elapsed * 0.008)
+    enemy.rotation.y = atan2(candidate.x,candidate.z)
     enemies.add_child(enemy)
 
 func collect_cell(index: int) -> bool:
@@ -235,6 +240,11 @@ func _physics_process(delta: float) -> void:
     if status != "running":
         return
     elapsed += delta
+    if player.is_on_floor():
+        step_distance += Senses.horizontal(player.get_position_delta()).length()
+        if step_distance >= Senses.STRIDE:
+            step_distance = fmod(step_distance,Senses.STRIDE)
+            broadcast(Senses.step_radius(player),"steps")
     spawn_timer -= delta
     if spawn_timer <= 0:
         if enemies.get_child_count() < 16:
@@ -259,7 +269,13 @@ func _process(delta: float) -> void:
         reticle.modulate = Color("#f7c66c") if feedback_left > 0 else Color("#dcfff5")
         _update_hud()
 
+func broadcast(radius: float, reason: String):
+    for enemy in enemies.get_children():
+        if enemy.alive and enemy.senses.hear(enemy,player.position,radius,reason):
+            report.record("sound_contact",{"id":str(enemy.get_instance_id()),"reason":reason,"radius":enemy.senses.heard_radius,"state":enemy.senses.state})
+
 func _shot_feedback() -> void:
+    broadcast(Senses.NOISE.pistol,"shot")
     shot_count += 1
     report.record("shot",{"shot":shot_count,"hit":player.last_contact,"kills":player.kills,"ammo":player.ammo})
     feedback_left = 0.10

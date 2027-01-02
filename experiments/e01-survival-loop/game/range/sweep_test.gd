@@ -29,7 +29,7 @@ func run():
                 "left","right":
                     await walk("move_"+case,60)
                 "cover":
-                    bay.course.solid(Vector3(0,.27,4.57),Vector3(2,.54,.07))
+                    bay.course.solid(Vector3(0,.27,a.position.z+.08),Vector3(2,.54,.07))
                 "retire":
                     a.impact(a.parts.head)
                 "reset":
@@ -56,7 +56,7 @@ func run():
     var first = bay.subjects[0]
     first.position = Vector3(0,0,4.5)
     key(KEY_Z)
-    await frames(190)
+    await frames(245)
     verify(first.low_swing and not bay.subjects[1].low_swing,"independent low commitment")
     if graphical:
         verify(not bay.report.export_zip().is_empty(),"sweep export")

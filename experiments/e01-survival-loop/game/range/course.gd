@@ -64,7 +64,7 @@ func build(scene):
             for side in [-1,1]:
                 solid(Vector3(side*1.55,.4,4.7),Vector3(.12,.8,2))
             token("tag",Vector3(-.55,.25,1.35))
-            lip = solid(Vector3(0,.74,-.45),Vector3(1.25,1.48,.34))
+            lip = solid(Vector3(0,1.05,-.45),Vector3(1.25,2.10,.34))
 
 func ramp(x: float, z: float, angle: float, length_m: float, tint: Color):
     var a := deg_to_rad(angle)
@@ -147,6 +147,7 @@ func toggle_gate():
                 bay.player.last = "Gate occupied"
                 return
     gate.position.y = 1.3 if closing else 4.2
+    gate.force_update_transform()
     bay.report.record("gate",{"closed":closing})
 
 var measured := {}

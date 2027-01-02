@@ -34,6 +34,7 @@ func build(parent):
     key.light_color = Color("#fff3da")
     key.light_energy = 1.12
     bay.add_child(key)
+    bay.sunlight = key
     bay._solid(Vector3(0,-.12,-6),Vector3(24,.24,40),Color("#555a59"))
     box(0,5.08,-6,24,.14,40,RUBBER).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     for x in [-12,12]:

@@ -6,8 +6,8 @@ r="$PWD/.verification/graphics"
 game="$PWD/experiments/e01-survival-loop/game"
 mode=${1:-capture}
 case "$mode" in
-    capture|input|controls|crawl|clearance|fight|evade|benchmark|prop|mix|sweep|circuit|vulkan) ;;
-    *) echo 'Usage: bash _tools/gpu_lab.sh [capture|input|controls|crawl|clearance|fight|evade|benchmark|prop|mix|sweep|circuit|vulkan]' >&2; exit 2 ;;
+    capture|input|controls|crawl|clearance|fight|evade|benchmark|prop|mix|perception|sweep|circuit|vulkan) ;;
+    *) echo 'Usage: bash _tools/gpu_lab.sh [capture|input|controls|crawl|clearance|fight|evade|benchmark|prop|mix|perception|sweep|circuit|vulkan]' >&2; exit 2 ;;
 esac
 if [[ ! -x "$r/x11/Xvfb" || ! -x "$r/vgl/opt/VirtualGL/bin/vglrun" || ! -f "$r/nvidia/nvidia_icd.json" ]]; then
     echo 'Missing private runtime. See setup/graphics.md.' >&2
@@ -142,6 +142,9 @@ PY
         timeout 90 "${cmd[@]}" --fixed-fps 60 --script res://range/prop_test.gd 2>&1 | tee "$log"
         grep -q "^Prop checks: .*failures: 0" "$log"
         python3 _tools/evaluate_logs.py "$out" ;;
+    perception)
+        timeout 90 "${cmd[@]}" --fixed-fps 60 --script res://range/perception_test.gd 2>&1 | tee "$log"
+        grep -q "^Perception checks: .*failures: 0" "$log" ;;
     sweep)
         timeout 100 "${cmd[@]}" --fixed-fps 60 --script res://range/sweep_test.gd 2>&1 | tee "$log"
         grep -q '^Sweep checks: .*failures: 0' "$log"

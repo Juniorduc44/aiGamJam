@@ -102,6 +102,7 @@ case "$mode" in
         "$engine" --headless --fixed-fps 60 --path "$project" --script res://tests/keyboard.gd
         "$engine" --headless --fixed-fps 60 --path "$project" --script res://range/check.gd
         "$engine" --headless --fixed-fps 60 --path "$project" --script res://range/foundation_test.gd
+        "$engine" --headless --fixed-fps 60 --path "$project" --script res://range/perception_test.gd
         "$engine" --headless --fixed-fps 60 --path "$project" --script res://range/prop_test.gd
         "$engine" --headless --fixed-fps 60 --path "$project" --script res://range/sweep_test.gd
         exec "$engine" --headless --fixed-fps 60 --path "$project" --script res://range/circuit.gd ;;

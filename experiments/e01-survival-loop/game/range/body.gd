@@ -8,10 +8,13 @@ var kind := "trainer"
 var hp := 100.0
 var legs := {"left":0.0, "right":0.0}
 var state := "quiet"
-var memory := Vector3.ZERO
-var age := 0.0
-var evidence := 0.0
-var cue := "none"
+var senses := preload("res://scripts/senses.gd").new()
+var memory: Vector3:
+    get: return senses.memory
+var evidence: float:
+    get: return senses.evidence
+var cue: String:
+    get: return senses.cue
 var phase := 0.0
 var blink := 0.0
 var last_part: MeshInstance3D
@@ -28,7 +31,8 @@ var low_swing := false
 const LOW_WARNING := 1.15
 var swings := 0
 var fall := 0.0
-var seen_part := ""
+var seen_part: String:
+    get: return senses.seen_part
 
 func joint(key: String, pos: Vector3):
     var pivot := Node3D.new()
@@ -166,6 +170,8 @@ func animate(distance: float, dt: float):
             last_part = null
     if badge:
         badge.text = (lane if kind == "trainer" else "LOW" if low_swing else state.to_upper())+"  "+actor_id.left(4)+"  ·  "+str(snappedf(hp,.01))+" HP"
+        if state == "suspicious":
+            badge.text = "SUSPICIOUS   " + (str(int(evidence*100))+"%" if cue=="sight" else cue.to_upper())+"   "+actor_id.left(4)
         badge.modulate = Color("#ffac64") if state in ["alert","windup","swing"] else Color.WHITE
 
 func impact(zone: StaticBody3D) -> Dictionary:
@@ -197,26 +203,18 @@ func blocked(start: Vector3, end: Vector3) -> bool:
 func hear(at: Vector3, radius: float, reason: String) -> bool:
     if kind != "infected" or hp <= 0:
         return false
-    if blocked(position+Vector3.UP,at+Vector3.UP):
-        radius *= .68
-    if position.distance_to(at) > radius:
+    if not senses.hear(self,at,radius,reason):
         return false
-    remember(at,reason)
+    sync_state()
     return true
 
 func remember(at: Vector3, reason: String):
-    memory = Vector3(at.x,0,at.z)
-    age = 0
-    cue = reason
-    if state not in ["windup","swing","recovery"]:
-        state = "alert"
+    senses.remember(at,reason)
+    sync_state()
 
-func visible_part(player) -> String:
-    var eye := position+Vector3.UP*1.7
-    for key in player.body.parts:
-        if not blocked(eye,player.body.parts[key].global_position):
-            return key
-    return ""
+func sync_state():
+    if state not in ["windup","swing","recovery","down"]:
+        state = senses.state
 
 # Three rays reserve lateral clearance along the route, including the doorway.
 func clear_path(a: Vector3, b: Vector3) -> bool:
@@ -230,7 +228,10 @@ func plan():
     plans += 1
     retry = .26
     has_route = false
-    if clear_path(position,memory):
+    if get_parent().drill in [8,9] and (position.z-1)*(memory.z-1)<0 and absf(position.x)>.55 and get_parent().course.gate.position.y>3:
+        detour = Vector3(0,0,.15 if position.z < 1 else 1.85)
+        has_route = clear_path(position,detour)
+    elif clear_path(position,memory):
         detour = memory
         has_route = true
     else:
@@ -263,10 +264,16 @@ func pursue(dt: float):
         return
     var direction := (detour-position).normalized()
     rotation.y = atan2(direction.x,direction.z)
-    var next := position.move_toward(detour,dt*minf(speed(),1.5 if state=="search" else 3.0))
+    var next := position.move_toward(detour,dt*senses.speed()*speed()/2.7)
     for other in get_parent().subjects:
         if other!=self and other.hp>0 and next.distance_to(other.position)<.69 and next.distance_to(other.position)<position.distance_to(other.position):
-            return
+            if position.distance_to(memory)>1.5:
+                return
+            # Slide around a partner instead of deadlocking just outside reach.
+            var away: Vector3 = (next-other.position).normalized()
+            next = other.position+away*.69
+            if next.distance_to(position)>dt*speed() or next.distance_to(memory)>=position.distance_to(memory):
+                return
     if clear_path(position,next+direction*.36):
         position = next
 
@@ -290,21 +297,10 @@ func step(player, dt: float):
     var delta_pos: Vector3 = player.position-position
     delta_pos.y = 0
     var dist := delta_pos.length()
-    var sees := dist <= 18 and (dist < 1.25 or basis.z.dot(delta_pos.normalized()) >= .5)
-    seen_part = visible_part(player) if sees else ""
+    senses.update(self,basis.z,player,dt)
+    sync_state()
     if seen_part.is_empty() or not player.prone or dist>1.65:
         expects_low = false
-    if not seen_part.is_empty():
-        evidence = minf(1,evidence+dt*2.3)
-        if evidence >= 1 or state not in ["quiet","suspicious"]:
-            remember(player.position,"sight")
-        else:
-            state = "suspicious"
-    else:
-        evidence = maxf(0,evidence-dt)
-        if state == "suspicious" and evidence == 0:
-            state = "quiet"
-    age += dt
     phase -= dt
     if state == "windup":
         if phase <= 0:
@@ -327,25 +323,14 @@ func step(player, dt: float):
             recover()
     elif state == "recovery":
         if phase <= 0:
-            state = "alert"
-    elif state in ["alert","search"]:
-        if age > .45:
-            state = "search"
+            state = senses.state
+    elif state in ["suspicious","alert","search"]:
         var gap := memory-position
-        if age >= 22 or (state == "search" and gap.length()<.3 and phase <= 0 and cue=="scan"):
-            state = "quiet"
-            cue = "none"
-            evidence = 0
-        elif state == "alert" and gap.length()<.3 and cue != "sight":
-            pass
-        elif state == "search" and gap.length()<.3:
-            if cue != "scan":
-                cue = "scan"
-                phase = 3.2
+        if cue == "scan":
             rotate_y(dt*1.8)
-        else:
+        elif gap.length() >= .3 or senses.can_attack(dist):
             rotation.y = atan2(gap.x,gap.z)
-            if state == "alert" and gap.length() < 1.22 and cue == "sight" and not seen_part.is_empty():
+            if senses.can_attack(dist):
                 low_swing = expects_low and player.prone
                 expects_low = false
                 if low_swing:
@@ -353,11 +338,11 @@ func step(player, dt: float):
                 warning_position = player.position
                 swings += 1
                 strike_id = actor_id+"-"+str(swings)
-                get_parent().report.record("windup",{"strike":strike_id,"source":actor_id,"target":player.body.actor_id,"low":low_swing,"prone":player.prone})
+                get_parent().report.record("windup",{"distance":dist,"visible":seen_part,"awareness":evidence,"strike":strike_id,"source":actor_id,"target":player.body.actor_id,"low":low_swing,"prone":player.prone})
                 get_parent().report.audio.cue("warning")
                 state = "windup"
                 phase = LOW_WARNING if low_swing else .65
-            else:
+            elif seen_part.is_empty() or dist > .82:
                 pursue(dt)
     animate(position.distance_to(start),dt)
 

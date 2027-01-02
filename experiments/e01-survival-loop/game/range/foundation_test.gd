@@ -221,11 +221,11 @@ func items():
 func observers():
     for pose in [0,KEY_C,KEY_Z]:
         bay.reset_drill(8)
+        var a = bay.subjects[0]
+        a.position.z = -13 # Beyond both the player and the sunlit shadow.
         await frames(4)
         if pose:
             key(pose)
-        var a = bay.subjects[0]
-        a.position.z = -11
         await frames(34)
         verify(a.state=="quiet","far silent")
         a.position.z = -6
@@ -239,8 +239,10 @@ func observers():
         verify(a.plans<=5 and a.state=="search" and a.memory==original and a.position.z==-6,"blocked bounded")
         key(KEY_B)
         await frames(32)
-        verify(a.position.z> -6 and a.cue=="sight","reopen reacquire")
-        await frames(200)
+        verify(a.position.z> -6 and (a.cue=="sight" if not pose else a.cue in ["shot","shadow"]),"reopen respects initial posture range")
+        await frames(60 if pose==KEY_C else 170 if pose==KEY_Z else 1)
+        verify(a.cue=="sight","reacquire on approach")
+        await frames(240)
         verify(a.position.z>1,"pass gate")
     bay.reset_drill(8)
     key(KEY_B)
@@ -261,7 +263,7 @@ func observers():
         actor.impact(leg)
         verify(is_equal_approx(actor.speed(),1.755) and actor.legs[side]==48.75,"non stacking "+side)
         await frames(90)
-        verify(actor.position.z> -4.3 and actor.position.z< -4,"measured impairment")
+        verify(actor.position.z> -3.8 and actor.position.z< -3.68,"measured impairment")
         await frames(235)
         verify(actor.position.z>1,"impaired route")
     bay.reset_drill(8)

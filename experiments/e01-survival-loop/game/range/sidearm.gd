@@ -29,6 +29,10 @@ func _ready():
     model.add_child(body)
     body.rotation.y = PI
     body.build("player")
+    regions.clear()
+    for key in body.parts:
+        var zone = body.parts[key]
+        region(key,zone,zone.get_child(0).shape.size)
     var path := OS.get_environment("GLOCK_GLB")
     if not path.is_empty():
         art = "LOAD FAILED / TRAINER"
@@ -335,6 +339,5 @@ func set_view(third: bool) -> void:
         weapon.transform = Transform3D(Basis.IDENTITY,Vector3(.27,-.26,-.58))
 
 func show_body():
-    model.visible = third_person or get_parent().regions_visible
     for zone in body.parts.values():
-        zone.get_child(1).visible = third_person
+        zone.get_child(1).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if third_person else GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
