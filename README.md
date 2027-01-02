@@ -24,7 +24,9 @@ For updates, run `git pull --ff-only` and then `bash play.sh`. The launcher prin
 
 For extraction, select **Begin run**. Follow the distance and direction under your health bar. Walk into a cell to recover it and replenish health and ammo. Once you have all three, head for **EXTRACTION**.
 
-| Action | Controls |
+**Change keys** — Press **Esc → Keyboard controls** in either mode, or choose it on the extraction start screen. Click an action and press a key. Press an occupied key twice to swap assignments. Esc cancels a pending change. Both modes share the saved layout. **Restore defaults** resets all 18 actions.
+
+| Action | Default controls |
 | --- | --- |
 | Move, sprint, jump, dash | WASD · Shift · Space · Q |
 | Aim, fire, reload | Mouse · Left click · R |

@@ -57,7 +57,8 @@ func build(scene):
                 solid(Vector3(side*6.45,1.3,1),Vector3(11,2.6,.4))
             gate = solid(Vector3(0,1.3,1),Vector3(1.9,2.6,.4),GOLD)
             gate.position.y = 4.2
-            label("B   /   GATE",Vector3(0,2.8,1.25),GOLD)
+            var sign_node = label("B   /   GATE",Vector3(0,2.8,1.25),GOLD)
+            bay.controls.bind_hint(sign_node,sign_node.text)
         0:
             solid(Vector3(0,.8,4.7),Vector3(3,.24,2),GOLD)
             for side in [-1,1]:

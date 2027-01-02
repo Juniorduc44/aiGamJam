@@ -16,6 +16,8 @@ func build(bay, crawl := false):
             roof = top
         bay._mesh_box(top,Vector3(0,-.22,depth/2),Vector3(3.2,.06,.03),tint,true)
         var label = bay._label3d(top,("Z   /   CRAWL    0.78 m" if crawl else "C   /   LOW    1.50 m") if low else "STAND    2.55 m",Vector3(0,.03,depth/2+.03),tint)
+        if low:
+            bay.controls.bind_hint(label,label.text)
         label.pixel_size = .006
         label.billboard = BaseMaterial3D.BILLBOARD_DISABLED
         for side in [-1,1]:

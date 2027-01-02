@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Test low follow-up attacks in Solo and Pair and track prone outcomes in F8",
-  "snapshot_sha256": "389b74c1b297958eb22e1cbdc7482618b25348f52b94ed97990ea19c9e1f19ae",
-  "turnover_sha256": "3ed66d50ec82445d56863dbff811d36d92b91e37461e78686f8003d5040a1b3a"
+  "reason": "Add saved keyboard controls across range and extraction and preserve F8 action tracking",
+  "snapshot_sha256": "7037320f4072291da81b42689a477197b887beff1abf8d0702cca4272062501e",
+  "turnover_sha256": "2de6a51f8f00a3698b3c824e7db006169c4fdae2513c72b2cfdafead379a9ce4"
 }

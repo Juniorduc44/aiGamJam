@@ -10,6 +10,7 @@ var cells: Array[Node3D] = []
 var enemies: Node3D
 var exit_marker: Node3D
 var exit_material: StandardMaterial3D
+var controls := preload("res://scripts/controls.gd").new()
 var status := "menu"
 var elapsed := 0.0
 var spawn_timer := 0.0
@@ -54,14 +55,7 @@ func _ready() -> void:
     _update_hud()
 
 func _inputs() -> void:
-    var keys := {"move_forward": KEY_W, "move_back": KEY_S, "move_left": KEY_A, "move_right": KEY_D,
-        "sprint": KEY_SHIFT, "jump": KEY_SPACE, "reload": KEY_R, "switch_view": KEY_V, "dash": KEY_Q}
-    for action in keys:
-        if not InputMap.has_action(action):
-            InputMap.add_action(action)
-            var ev := InputEventKey.new()
-            ev.physical_keycode = keys[action]
-            InputMap.action_add_event(action, ev)
+    add_child(controls)
     if not InputMap.has_action("fire"):
         InputMap.add_action("fire")
         var ev := InputEventMouseButton.new()
@@ -303,7 +297,7 @@ func _resume() -> void:
 func _show_menu(title: String, description: String, button: String) -> void:
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
     menu_title.text = title
-    menu_description.text = description
+    controls.bind_hint(menu_description,description)
     menu_button.text = button
     view_button.text = "Start in third person" if not player.third_person else "Start in first person"
     view_button.visible = status != "paused"
@@ -421,4 +415,4 @@ func _update_hud() -> void:
     var local_direction := player.transform.basis.inverse() * direction
     var bearing := "AHEAD" if local_direction.z < -absf(local_direction.x) else "BEHIND" if local_direction.z > absf(local_direction.x) else "RIGHT" if local_direction.x > 0 else "LEFT"
     objective.text = name + "  ·  " + str(int(direction.length())) + " m  " + bearing
-    hint.text = ("RELOADING  " if player.reload_left > 0 else "") + ("DASH READY" if player.dash_cooldown <= 0 else "DASH %.1fs" % player.dash_cooldown) + "    |    V  " + ("FIRST PERSON" if player.third_person else "THIRD PERSON") + "    |    SHIFT  Sprint    Q  Dash    R  Reload"
+    hint.text = controls.hints(("RELOADING  " if player.reload_left > 0 else "") + ("DASH READY" if player.dash_cooldown <= 0 else "DASH %.1fs" % player.dash_cooldown) + "    |    V  " + ("FIRST PERSON" if player.third_person else "THIRD PERSON") + "    |    SHIFT  Sprint    Q  Dash    R  Reload")

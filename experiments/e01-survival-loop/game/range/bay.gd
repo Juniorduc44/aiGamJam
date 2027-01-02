@@ -38,7 +38,7 @@ func _ready():
     info_panel = caption(layer,12,22,Color("#ffc477"))
     result_panel = caption(layer,53,18,Color.WHITE)
     prompt = caption(layer,639,18,Color("#ffe1a9"))
-    caption(layer,676,17,Color("#a1c1d5")).text = "WASD   Shift sprint   Q dash   RMB aim   LMB fire   R reload   F swap   V view   Esc guide      F8 ZIP   F9 logs"
+    controls.bind_hint(caption(layer,676,17,Color("#a1c1d5")), "WASD   Shift sprint   Q dash   RMB aim   LMB fire   R reload   F swap   V view   Esc guide      F8 ZIP   F9 logs")
     cross = caption(layer,343,22,Color.WHITE)
     cross.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     cross.text = "+"
@@ -51,7 +51,7 @@ func _ready():
     help_panel.add_child(guide)
     guide.position = Vector2(34,27)
     _font(guide,20,Color("#ffe1a9"))
-    guide.text = """FIELD GUIDE     /     ESC  resume        T  reset        F8  save        F9  open logs
+    controls.bind_hint(guide,"""FIELD GUIDE     /     ESC  resume        T  reset        F8  save        F9  open logs
 
 1   Anatomy      2   Crossing      3   Listeners       H   show hit regions
 4   Clearance    Follow the prompts with C and V
@@ -64,7 +64,7 @@ func _ready():
 
 C crouch    Z prone / stand    Space jump    Shift sprint    Q dash    V camera
 RMB aim    LMB fire    R reload    F swap pistol    E refill outside Bench and Circuit
-H regions     Blue = anatomical left     Orange = right     Green = centre"""
+H regions     Blue = anatomical left     Orange = right     Green = centre""")
     attach_report()
     reset_drill(1)
 
@@ -253,11 +253,17 @@ func _process(_dt):
     if status != "running":
         prompt.text = "DOWN    /    T to retry" if status=="down" else "PAUSED    /    Esc to resume"
 
+    prompt.text = controls.hints(prompt.text)
+    result_panel.text = controls.hints(result_panel.text)
+
 func _unhandled_input(event):
-    if lane and event is InputEventKey and event.keycode==KEY_C and not event.echo and status=="running":
+    if not event is InputEventKey:
+        return
+    var key = controls.canonical(event)
+    if lane and key==KEY_C and not event.echo and status=="running":
         lane.toggle(event.pressed)
-    if event is InputEventKey and event.pressed and not event.echo:
-        if event.keycode==KEY_ESCAPE and status!="down":
+    if event.pressed and not event.echo:
+        if key==KEY_ESCAPE and status!="down":
             player.active = not player.active
             player.visual.aiming = false
             if lane:
@@ -265,13 +271,13 @@ func _unhandled_input(event):
             status = "running" if player.active else "paused"
             Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if player.active else Input.MOUSE_MODE_VISIBLE
         elif status!="paused":
-            match event.keycode:
-                KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0: reset_drill(event.keycode-KEY_0)
+            match key:
+                KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0: reset_drill(key-KEY_0)
                 KEY_C, KEY_Z:
                     if crawl:
-                        crawl.request(event.keycode)
+                        crawl.request(key)
                     elif not lane and player.active:
-                        player.request_pose(event.keycode)
+                        player.request_pose(key)
                 KEY_H:
                     regions_visible = not regions_visible
                     show_regions()

@@ -92,18 +92,23 @@ func note(msg: String):
     print(msg)
 
 func _input(event):
+    if scene.controls.panel.visible:
+        return
+    if event is InputEventMouseButton and scene.status != "running":
+        return
     if event is InputEventKey and event.pressed and not event.echo:
-        if event.keycode == KEY_F8:
+        var key = scene.controls.canonical(event)
+        if key == KEY_F8:
             get_viewport().set_input_as_handled()
             export_zip()
             return
-        if event.keycode == KEY_F9:
+        if key == KEY_F9:
             get_viewport().set_input_as_handled()
             if DirAccess.make_dir_recursive_absolute(folder)!=OK or OS.shell_open(folder)!=OK:
                 note("Open logs/ beside play.sh manually")
             return
-        if event.keycode in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_6,KEY_7,KEY_8,KEY_9,KEY_0,KEY_H,KEY_B,KEY_N,KEY_G,KEY_C,KEY_Z,KEY_F,KEY_T,KEY_E,KEY_ESCAPE]:
-            record("control",{"key":OS.get_keycode_string(event.keycode),"status":scene.status})
+        if key in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_6,KEY_7,KEY_8,KEY_9,KEY_0,KEY_H,KEY_B,KEY_N,KEY_G,KEY_C,KEY_Z,KEY_F,KEY_T,KEY_E,KEY_ESCAPE]:
+            record("control",{"key":OS.get_keycode_string(key),"status":scene.status})
     if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_RIGHT:
         record("zoom",{"held":event.pressed})
     for action in ["move_left","move_right","move_back","move_forward","sprint","dash","jump","reload","fire","switch_view"]:
