@@ -1,6 +1,6 @@
 # Start here · Browser Edition
 
-For this branch, open [current state](project/current-state.md) and [turnover](turnover/current.md) first. Resume at the first unanswered [walkthrough question](project/walkthrough.md). The owner wants to discuss the idea before gameplay implementation. Keep setup work separate from playtests.
+For this branch, open [current state](project/current-state.md) and [turnover](turnover/current.md) first. The owner supplied three prompts for EXTRACTION. Use the [walkthrough](project/walkthrough.md) for the subsequent methodical comparison. Keep setup work separate from playtests.
 
 ## Workspace procedure
 1. Open [CONTEXT.md](CONTEXT.md). Route incoming transcripts, articles or research material directly to [research intake](research/CONTEXT.md) instead of default gameplay work in this session; independent game work continues; no special phrase is required. For game development, read the [project profile](project/profile.md).

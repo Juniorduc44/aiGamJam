@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "kind": "handoff",
-  "reason": "Add tested timing analysis and direct private demo delivery instructions, resume with design question one",
-  "snapshot_sha256": "106e56b709b590ed2bf8fcf076337e695a0fa681296416d5963c8d0980a05339",
-  "turnover_sha256": "cea82f46c556bd2b9aadc9f82363ffece534d1f469fe11845ca1751f7e94ad5e"
+  "kind": "material",
+  "reason": "Updated scoped evidence, routing, next action and handoff.",
+  "snapshot_sha256": "2da5c71222f321cd24c606efa1fb1f12e9ee139ea8f4ba7a425031498fc28980",
+  "turnover_sha256": "7bc57cf8a3ffe95a370906abd33ce9629e637330eac4bcec67aec06d85f85641"
 }

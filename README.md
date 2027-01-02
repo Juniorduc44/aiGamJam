@@ -1,10 +1,10 @@
-# aiGamJam · Browser Edition
+# EXTRACTION · Browser Edition
 
-**Planning branch** · [Start here](START_HERE.md) · [Design walkthrough](project/walkthrough.md) · [Target and setup](setup/environment.md) · [Latest handoff](turnover/current.md)
+![Round One gameplay on a rainy London street with the M4, infected, three cases and extraction marker](experiments/extraction/Extraction_Round_1.jpg)
 
-An original browser game for a high-end Linux laptop. First decide what should feel great to play. Then prove the smallest version runs well in a browser. There is no game build or public URL yet.
+**Round One** · [Open the original gameplay screenshot](experiments/extraction/Extraction_Round_1.jpg) · [Start here](START_HERE.md) · [Latest handoff](turnover/current.md)
 
-Measure a future demo with [browser quality checks](setup/browser-quality.md). Use [private demo delivery](release/browser-demo.md) to provide the playable link.
+Captured in the first playable browser build on 2 January 2027, before combat feedback, Crosshair Studio and the arcade scoreboard. The cloud browser used software rendering. [1440p at 60 FPS](setup/browser-quality.md) remains a target for hardware testing.
 
 ## Inherited workspace
 Start at [START_HERE.md](START_HERE.md). This engine-neutral skeleton uses ICM principles with research-derived, evidence-gated QA.
