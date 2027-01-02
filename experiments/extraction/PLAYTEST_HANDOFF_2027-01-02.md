@@ -29,3 +29,6 @@ Read existing project workflow and source; establish baseline; implement in smal
 
 ## Continuation checkpoint — candidate combat milestone
 See [iteration 03](iteration-03.md). Combat tuning, directional armor, HUD/pickup and tests implemented in source; 55 tests passed, two virtual-browser tests skipped; explicit Chromium launch failed due to missing executable; client and worker builds passed. Not deployed. The next action is to solve version-specific validation, version metadata and legacy-client high-horde compatibility before publishing. The prior public version, data and passkeys are unchanged. Then implement remaining leaderboard, access, share and admin requirements; keep clubs and retirement policy deferred.
+
+## Continuation checkpoint — category and access candidate
+See [iteration 04](iteration-04.md). Source now includes passwordless access, category-specific global records, per-stat best ranks, gold leader styling and achievement PNG/native share. 57/59 tests passed (two browser tests unavailable); client and Worker compiled. No production release. Next implement version-aware writes/migration tests and owner-only audited administration; cannot claim complete cross-version ranks until cached v4 client validator limitation has a solution. Physical passkey, live persistence, UI and hardware checks remain release gates.

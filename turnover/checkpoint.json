@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "partial",
-  "reason": "Combat and armor candidate tested; preserve public v4 pending version compatibility and browser verification.",
-  "snapshot_sha256": "55038b3d1659cff1d451024b80509f5e956f2ec688fd809a7385c27f6f4024ce",
-  "turnover_sha256": "e05edb8298c51347393e4a97c3f9c2648ba2b82b757e5d3a67663aef1421adb2"
+  "reason": "Passwordless and independent category/share candidate verified in SQLite and builds; browser and deployment gates remain.",
+  "snapshot_sha256": "46f3706523d974dab870f1d9959d2483635c7a8cb70a6d0146d41dd6ad26d928",
+  "turnover_sha256": "f2ecb4a78b03287cbd4cfe5ffc5c75e8eee99e5e19dded30a67f27db05f39002"
 }

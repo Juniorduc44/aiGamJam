@@ -75,3 +75,15 @@
 .arc-ranks .arc-leader {background:linear-gradient(90deg,#78ffe817,transparent)}
 .arc-ranks .arc-leader td:first-child {color:var(--aqua);box-shadow:inset 3px 0 var(--aqua)}
 .arc-ranks td.arc-divider {padding:18px 10px 9px;text-align:left;color:#b8ccdc;font:500 14px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+
+.arc-ranks .arc-leader td:first-child,.arc-ranks .arc-leader .arc-name,.arc-gold{color:#ffd477!important}
+.arc-ranks .arc-leader td:first-child{box-shadow:inset 3px 0 #ffd477}
+.arc-ranks .arc-leader{background:linear-gradient(90deg,#ffd47719,transparent)}
+.arc-stat{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end;background:transparent;color:inherit;padding:2px 0;border:0;font:inherit;letter-spacing:normal;text-transform:none}
+.arc-stat-rank{color:#a7bfce;border:1px solid #acc7dc38;padding:2px 5px;font:500 12px/1.2 var(--mono)}
+.arc-stat:hover .arc-stat-rank,.arc-stat:focus-visible .arc-stat-rank{border-color:var(--aqua)}
+.arc-rank-note{font:500 12px/1.45 var(--mono);color:#b8ccdc;padding-top:8px}
+.arc-category-select{font:500 15px var(--mono);color:var(--ink);background:#162938;border:1px solid #acc7dc55;padding:8px 10px;max-width:100%}
+.arc-category-share,.arc-share button{font-size:13px;padding:6px 9px;letter-spacing:0}
+.arc-share{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.arc-share-status{font:500 11px/1.3 var(--mono);color:#b8ccdc;max-width:180px}
