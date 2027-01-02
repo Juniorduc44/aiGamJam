@@ -33,6 +33,27 @@ func check_frame(s) -> bool:
     print("Frame 19 verified: 16400 triangles, fitted bounds, UVs, tangents and two 2048 maps")
     return true
 
+func check_grip(s) -> bool:
+    var panel: Node3D = s.model.get_node("Grip panels")
+    var frame: Node3D = s.model.get_node("Frame")
+    var index: int = s.model.pieces.find(panel)
+    if index < 0 or panel.get_child_count() < 3:
+        return false
+    for cycle in 2:
+        if panel.visible or not frame.visible:
+            return false
+        s.flip()
+        s._process(1.0)
+        if not panel.visible or not s.cells[index].visible:
+            return false
+        s.cells[index].pressed.emit()
+        if not panel.visible or frame.visible or s.selected != index:
+            return false
+        s.flip()
+        s.flip()
+        s._process(1.0)
+    return not panel.visible and frame.visible and s.selected == -1
+
 func _initialize():
     call_deferred("run")
 func run():
@@ -54,6 +75,11 @@ func exercise(review:bool):
         push_error("Frame fit, focus or material regression")
         s.free()
         return false
+    if not check_grip(s):
+        push_error("Grip plate must be visible in grid and isolation only")
+        s.free()
+        return false
+    print("Frame 19 grip exposed, separate panel selection and two returns verified")
     var motion=preload("res://feedback.gd").new()
     s.add_child(motion)
     motion.set_process(false)
@@ -64,6 +90,7 @@ func exercise(review:bool):
             for tick in range(rate*2):
                 s.redraw()
                 motion._process(1.0/rate)
+                if s.model.get_node("Grip panels").visible: ok=false
                 for piece in s.model.pieces:
                     if piece.visible and not piece.transform.is_finite(): ok=false
                 if tick==rate/10: ok=ok and not rest.is_equal_approx(s.model.pieces[0].transform)

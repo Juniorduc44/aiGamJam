@@ -11,7 +11,9 @@ if [[ -z "$engine" ]]; then
 fi
 [[ -x "$engine" && "$("$engine" --version)" == 4.8.* ]] || { echo "Set GODOT_BIN to Godot 4.8" >&2; exit 1; }
 dir=experiments/inspection
-sha256sum -c "$dir/trial.sha256"
+# The archived Trial 01 replay runs its original script in its own checkout.
+# This viewer has its own studio visibility contract and the same camera locks.
+sha256sum -c "$dir/finish.sha256"
 base="$dir/views/trial-base"
 if [[ -n "${FRAME_CONTROL:-}" ]]; then
     [[ "$FRAME_CONTROL" =~ ^[a-zA-Z0-9_-]+$ ]]

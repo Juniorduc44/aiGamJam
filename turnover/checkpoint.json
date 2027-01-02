@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Clarify model credits by version and lock Frame 19 comparison cameras",
-  "snapshot_sha256": "7a77cc355fbc7e1ca1f09f7294842320eed27d3066f50bcc4d2d91f5e973a48e",
-  "turnover_sha256": "b70dc6d0f5a9739ee4025d0d0d96cc4a547fb7f2e1e909aa7de9613a8405791c"
+  "reason": "Show the baked Frame 19 grip in both assemblies and retain the panel in the grid",
+  "snapshot_sha256": "00407b5ba3451dbe5a76bafaccee3728972ce4a83fe4701cce5222d02bc8c970",
+  "turnover_sha256": "e6f2a5d048eea832f4d51de458229072b6b719cde75efd46d345e3b0db69e2af"
 }

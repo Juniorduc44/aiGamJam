@@ -8,7 +8,7 @@ Run `bash preview-glock.sh` or `bash play.sh --glock` from the experimental root
 
 ## Frame 19 · Default preview
 
-Run `bash preview-glock.sh --frame` to start with **Frame** alone, or `bash preview-glock.sh` to see the fit in the assembly. Drag to orbit and scroll to zoom. Press Space twice to return from isolation through the grid to the assembly. Other pieces can obscure the grip texture. The existing slide still carries the study label for 17.
+Run `bash preview-glock.sh --frame` to start with **Frame** alone, or `bash preview-glock.sh` to see the fit in the assembly. Drag to orbit and scroll to zoom. Press Space twice to return from isolation through the grid to the assembly. The separate grip panels are available in the grid and no longer cover the assembled frame. The existing slide still carries the study label for 17.
 
 [Fit procedure and checks](frame19.md) · [Fitted GLB](art/frame19.glb) · [Assembled Blender review](views/frame19/assembly.jpg)
 

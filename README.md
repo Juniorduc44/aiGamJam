@@ -22,7 +22,7 @@ An isolated Godot 4.8 observation range for developing our own characters and zo
 
 ## Frame 19 · Default preview
 
-Run `bash preview-glock.sh --frame` to start with **Frame** alone, or `bash preview-glock.sh` to see the fit in the assembly. Drag to orbit and scroll to zoom. Press Space twice to return from isolation through the grid to the assembly. Other pieces can obscure the grip texture. The existing slide still carries the study label for 17.
+Run `bash preview-glock.sh --frame` to start with **Frame** alone, or `bash preview-glock.sh` to see the fit in the assembly. Drag to orbit and scroll to zoom. Press Space twice to return from isolation through the grid to the assembly. The separate grip panels are available in the grid and no longer cover the assembled frame. The existing slide still carries the study label for 17.
 
 [Fit procedure and checks](experiments/inspection/frame19.md) · [Fitted GLB](experiments/inspection/art/frame19.glb) · [Assembled Blender review](experiments/inspection/views/frame19/assembly.jpg)
 

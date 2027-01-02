@@ -1,6 +1,8 @@
 # Current state
 
-**2027-01-02 · Frame 19 surface review · experimental.** [Review card and fixed views](../experiments/inspection/finish.md) · [Version credits](../experiments/inspection/gallery.md#plan-and-ai-attribution). Previous public head [e1b9756a](https://github.com/Juniorduc44/aiGamJam/commit/e1b9756a18f02848436e784773e27f610179a901259a0cbc5f3df0e82b4966db). The capture script exercises 15 views in headless mode. GitHub Actions supplies the real X11 images. No art has changed in this checkpoint. Verify the baseline, expose the original grip in both assembly modes, then review the upper and lower finishes from identical cameras. R2 remains open.
+**2027-01-02 · Frame 19 · experimental.** [Comparison and evidence](../experiments/inspection/finish.md) · [Model credits](../experiments/inspection/gallery.md#plan-and-ai-attribution) · [Prior checkpoint c762fc27](https://github.com/Juniorduc44/aiGamJam/commit/c762fc2716db7470c5051691b2b8b8c1be697914db0667723995a78ffb3671d6).
+
+The grip panel now stays out of the assembled and motion views while remaining selectable. Both old modes failed the new regression. Both corrected modes passed two grid cycles and the headless suite. The baseline run has 15 verified PNGs. Next, inspect the rendered grip and refine top and underside highlights under both lights. R2 and hardware performance remain open.
 
 ## Earlier review
 

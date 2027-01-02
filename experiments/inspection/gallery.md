@@ -33,7 +33,7 @@ The pattern and the 19 are visible when isolated. In the [complete assembly](vie
 | [Frame 19, study passes 1–4](frame19.md) | Astra 6.3 Extra High, credited by the owner for the study procedure and iteration history | Blender study, textured master and portable export |
 | [Frame 19, fitted release](https://github.com/Juniorduc44/aiGamJam/commit/7970ff8f0ede15db3d2dea2a502f298d5d6c31ae432f7b2d94212c1569db80c4) | OpenAI ChatGPT / Codex, exact setting unrecorded | Fitted the 16,400-triangle export in the Godot viewer |
 | [Parts review 02 and follow-up](parts02.md) | Astra 6.3 Medium, according to the owner’s recollection | Optional revised assembly, motion preview and framing corrections |
-| [Frame 19 surface review](finish.md) | OpenAI Codex, GPT-6 | Matched Godot capture setup and version history |
+| [Frame 19 surface review](finish.md) | OpenAI Codex, GPT-6 | Matched Godot captures and the assembly grip correction |
 
 The repository identifies the builds and their outputs. The earlier tools did not log the selected model or effort for each commit. Owner credits and requested settings are labeled accordingly.
 

@@ -163,11 +163,20 @@ func redraw():
     for i in model.pieces.size():
         var part:Node3D=model.pieces[i]
         cells[i].visible=grid
-        part.visible=i==selected if selected>=0 else (i<20 or phase>0)
-        if not part.visible: continue
+        # Frame 19 already carries the grip texture. Keep the old panel as a
+        # separate inspection sample, and only reveal it clear of the assembly.
+        var sample_only := part.name == &"Grip panels" and selected < 0
+        if sample_only:
+            part.visible = f > .55
+        else:
+            part.visible = i == selected if selected >= 0 else (i < 20 or phase > 0)
+        # Restore the hidden sample's pose too, so a new cycle starts at home.
+        if not part.visible and not sample_only: continue
         var factor:=(9.0 if i in [0,1,2,3,10,14,21,27,28,36,38] else 5.3)/sizes[i] if selected>=0 else lerpf(1.0,units*60/sizes[i],f)
         if selected<0 and sizes[i]>1.4:
             factor=lerpf(1.0,units*minf(136/sizes[i],56/maxf(.1,extent_y(i))),f)
+        if sample_only and part.visible:
+            factor *= maxf(.001, smoothstep(.55, .9, f))
         var home:Vector3=part.get_meta("home")
         var cell:=Vector3(105+(i%7)*178-640,360-(111+(i/7)*95),0)*units
         var dest:=Vector3.ZERO if selected>=0 else (basis3*(home+centers[i])).lerp(cell,f)
