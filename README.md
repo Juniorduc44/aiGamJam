@@ -1,6 +1,18 @@
 # Experimental — Character lab and parts studio
 
-**2027-01-02 · Parts review 02 · experimental only.** Use `bash preview-glock.sh --motion` for the separate review model. [Controls, evidence and per-piece ledger](experiments/inspection/parts02.md). Default and fitted frame views stay unchanged. Headless tests passed. Live window and visual acceptance remain open. The fitted frame sets the minimum standard. Next, review the slide finish against that standard before promotion.
+## Glock frame · Owner review and comparison gallery
+
+The owner supplied realistic references and found the result below the expected standard for a **$500 ChatGPT subscription**. The frame tests passed, but the owner did not accept the visual result. The later fitted version remains the baseline for further review.
+
+| Trial 01 · Earlier frame | Frame 19 · Fitted replacement |
+|:---:|:---:|
+| ![Earlier game mesh under neutral light](experiments/inspection/views/history/trial-above.jpg) | ![Replacement game mesh from the same angle and light](experiments/inspection/views/history/fitted-above.jpg) |
+
+[See the owner screenshots, rejected passes, plan and AI credits](experiments/inspection/gallery.md) · [Browse 88 Godot screenshots](experiments/inspection/studio-gallery.md) · [Review the changes to all 42 pieces](experiments/inspection/parts02.md)
+
+The two views use the same Blender lighting and gray material. The optional parts review passed the graphical retest. Run `bash preview-glock.sh --motion` to open it.
+
+## Experimental workspace
 
 An isolated Godot 4.8 observation range for developing our own characters and zombies. The branch starts from the reusable ICM skeleton and contains no main-game extraction or firing-range content. Do not merge it into main.
 

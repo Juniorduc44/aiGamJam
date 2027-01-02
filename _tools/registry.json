@@ -78,6 +78,19 @@
       "level": "V3",
       "evidence": "fresh clone and stale/material/partial/handoff synthetic tests; local check",
       "limitations": "semantic judgment, authorization and abrupt termination cannot be proven; Git index content must be staged"
+    },
+    {
+      "id": "compare-frame-views",
+      "path": "_tools/compare_frame_views.py",
+      "capability": "Render the two archived game meshes in gray from three matched directions",
+      "source": "this repository",
+      "license": "review repository terms before redistribution",
+      "requirements": "Blender 4.3.2 with Cycles, both published game meshes, fresh output path",
+      "cost": "local CPU",
+      "execution": "blender -b --factory-startup -t 8 --python-exit-code 1 -P _tools/compare_frame_views.py -- FRESH_DIRECTORY",
+      "level": "V3",
+      "evidence": "2027-01-02 Linux CPU. Six repeated views matched pixels. Existing destination refused. See experiments/inspection/gallery.md.",
+      "limitations": "Checks form only. Lighting, material and framing differ from Godot. Retest after mesh or renderer changes."
     }
   ]
 }

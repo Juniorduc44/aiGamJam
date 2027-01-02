@@ -1,5 +1,7 @@
 # Parts review 02 · 2027-01-02
 
+[Full Godot gallery](studio-gallery.md) · [Frame history and owner review](gallery.md)
+
 **Experimental review only.** The fitted Frame 19 is the minimum visual standard. No other piece has earned that verdict yet. The [previous build](https://github.com/Juniorduc44/aiGamJam/commit/7970ff8f0ede15db3d2dea2a502f298d5d6c31ae432f7b2d94212c1569db80c4) remains the normal startup. The review inherits its frame loader, geometry and two 2048 maps. All shapes are original, nonfunctional display art in arbitrary units.
 
 ## Review in Godot

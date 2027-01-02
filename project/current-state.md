@@ -1,5 +1,13 @@
 # Current state
 
+**2027-01-02 · Glock frame review · experimental only.** Read the [comparison and attribution record](../experiments/inspection/gallery.md) and [88 original Godot captures](../experiments/inspection/studio-gallery.md). The owner rejected the appearance in three supplied screenshots. Their exact build is unknown. Keep Frame 19 as the minimum comparison baseline and the parts review separate. R2 remains open. No change to game code, models or launch defaults.
+
+**Evidence.** Two graphics runs passed. All 176 image hashes matched their respective manifests. The later run corrected the clipped swap and crowded tall views. A repeat of the six neutral Blender comparisons showed zero changed pixels. The headless Godot suite and 23 workspace tests passed. The subscription price and model attributions are qualified in the gallery. Per-run usage and hardware performance remain unverified.
+
+**Next art review.** Compare the isolated pattern and 19 with the panel covering them in the assembly. Check both lights at matched scale and revisit the dark slide before promoting any candidate. Keep the earlier reports below as historical evidence.
+
+## Previous reports
+
 **2027-01-02 · Graphical retest passed.** [Verified 88 captures and test report](../experiments/inspection/parts02.md). Virtual X11 is working via GitHub Actions. The swap and tall views now fit. Keep the default intact until art quality improves. No local run needed to repeat basic coverage. Hardware performance remains device-specific.
 
 **Graphics retest · experimental.** The [88-image run](https://github.com/Juniorduc44/aiGamJam/actions/runs/53276835682) passed. Visual inspection caught swap clipping and overly large alternate captures. Retest the corrected framing before promotion.

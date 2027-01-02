@@ -1,6 +1,8 @@
 # Glock parts studio · G01
 
-**2027-01-02 · Parts review 02 · experimental only.** Use `bash preview-glock.sh --motion` for the separate review model. [Controls, evidence and per-piece ledger](parts02.md). Default and fitted frame views stay unchanged. Headless tests passed. Live window and visual acceptance remain open. The fitted frame sets the minimum standard. Next, review the slide finish against that standard before promotion.
+**2 January 2027 · Glock frame review** · The owner rejected the realism shown in the three supplied screenshots. The later Frame 19 is the comparison baseline. It has no R2 approval. The optional parts preview passed the virtual display retest and remains separate from the default.
+
+Open the [frame history and owner review](gallery.md) or browse [all 88 Godot screenshots](studio-gallery.md). Use `bash preview-glock.sh --frame` for the fitted frame and `bash preview-glock.sh --motion` for the review build. [Controls and 42-piece record](parts02.md).
 
 Run `bash preview-glock.sh` or `bash play.sh --glock` from the experimental root. The default launcher continues to open the character lab.
 
