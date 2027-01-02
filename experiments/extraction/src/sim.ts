@@ -3,18 +3,23 @@ import {Neighborhood} from './neighbors.ts'
 import {Field, inside, exit, cases, stop, slide, dist, clamp} from './layout.ts'
 import type {Point} from './layout.ts'
 export const weapons=[
- {name:'M4',type:'AUTO',mag:30,reserve:150,delay:.095,dmg:38,load:1.54},
- {name:'Glock',type:'SEMI',mag:17,reserve:85,delay:.145,dmg:52,load:1.04},
+ {name:'M4',type:'AUTO',mag:30,reserve:150,delay:.095,dmg:52,load:1.54},
+ {name:'Glock',type:'SEMI',mag:17,reserve:85,delay:.145,dmg:38,load:1.04},
  {name:'Knife',type:'MELEE',mag:0,reserve:0,delay:.36,dmg:110,load:0}
 ]
+export const shieldDirections=['Front','Back','Left','Right'] as const
+export const maxShield=25
+export const zombieHealth=(wave:number)=>Math.min(152,96+14*(wave-1))
+export const hordeSize=(wave:number)=>Math.min(80,10+3*(wave-1)+3*Math.max(0,wave-5))
 export type Enemy=Point&{hp:number,dir:number,speed:number,phase:number,attack:number,cool:number,pain:number,id:number,dead:number}
-export type Item=Point&{type:'ammo'|'heal'|'case',label:string}
+export type Item=Point&{type:'ammo'|'heal'|'case'|'shield',label:string}
 export type Event={type:string,x?:number,z?:number,y?:number,value?:number,weapon?:number,crit?:boolean,kill?:boolean,msg?:string}
 export type Mode='title'|'active'|'paused'|'countdown'|'dead'
 export class Game{
  private grid=new Neighborhood<Enemy>()
  mode:Mode='title'
  p={x:0,z:15.7};yaw=0;pitch=-.04;hp=100;meds=2;stamina=100
+ shields=[0,0,0,0]
  wave=1;secured=0;carry='';time=0;delay=0;clock=0;steps=0;walk=0;pace=0;hurt=0;inv=0
  slot=0;mag=weapons.map(w=>w.mag);ammo=weapons.map(w=>w.reserve);cool=[0,0,0];load=0;aim=0;recoil=0;flash=0;slash=0;lag=0
  down=new Set<string>();fire=false;tapped=false;ads=false
@@ -34,21 +39,21 @@ export class Game{
    const opts=zone.map((_,j)=>j).filter(j=>j!==this.prev[i]);this.prev[i]=opts[Math.floor(pick()*opts.length)]
    const [x,z]=zone[this.prev[i]];return {x,z,type:'case',label:'ABC'[i]}
   })
-  for(let i=0;i<9;i++){
+  for(let i=0;i<9+(this.wave>=3?2:0);i++){
    for(let n=0;n<150;n++){
     const x=pick()*29-14.5,z=pick()*41-20.5,p={x,z}
     if(!inside(x,z,.7)||dist(p,exit)<3||this.items.some(o=>dist(o,p)<2.6))continue
-    this.items.push({x,z,type:i%3===0?'heal':'ammo',label:''});break
+    this.items.push({x,z,type:i>=9?'shield':i%3===0?'heal':'ammo',label:''});break
    }
   }
   this.enemies=[]
-  const total=Math.min(64,7+3*this.wave)
+  const total=hordeSize(this.wave)
   for(let i=0;i<total;i++){
    for(let n=0;n<160;n++){
     let x=pick()*30-15,z=pick()*42-21
     if(this.wave===1&&i<3){[x,z]=[[-1.1,6.2],[1.75,2.2],[-4,3.6]][i]}
     if(!inside(x,z,.5)||dist({x,z},this.p)<8||this.enemies.some(o=>dist(o,{x,z})<1))continue
-    this.enemies.push({x,z,hp:96+14*(this.wave-1),dir:Math.atan2(this.p.x-x,this.p.z-z),speed:Math.min(4.6,.81+pick()*.61+.17*(this.wave-1)),phase:pick()*6.28,attack:0,cool:.3,pain:0,id:this.serial++,dead:0})
+    this.enemies.push({x,z,hp:zombieHealth(this.wave),dir:Math.atan2(this.p.x-x,this.p.z-z),speed:Math.min(4.6,.81+pick()*.61+.17*(this.wave-1)),phase:pick()*6.28,attack:0,cool:.3,pain:0,id:this.serial++,dead:0})
     break
    }
   }
@@ -83,7 +88,7 @@ export class Game{
   this.load=weapons[this.slot].load;this.events.push({type:'load'})
  }
  nearby(){
-  return this.items.find(o=>dist(this.p,o)<1.95&&stop(this.p,o.x-this.p.x,o.z-this.p.z,1)>=1&&
+  return this.items.find(o=>o.type!=='shield'&&dist(this.p,o)<1.95&&stop(this.p,o.x-this.p.x,o.z-this.p.z,1)>=1&&
     (o.type==='case'?!this.handsFull:o.type==='heal'?this.meds<this.medCapacity:true))
  }
  interact(){
@@ -111,6 +116,26 @@ export class Game{
   if(o.type==='heal'){this.meds++;this.notice('+1 MEDKIT')}
   if(o.type==='ammo'){this.ammo[0]+=60;this.ammo[1]+=17;this.notice('+77 ROUNDS')}
   this.events.push({type:'pickup',value:o.type==='ammo'?77:0})
+ }
+ collectShield(){
+  // Repair one equipped plate first; most damaged wins, ties follow HUD order.
+  let slot=-1
+  for(let i=0;i<4;i++)if(this.shields[i]>0&&this.shields[i]<maxShield&&(slot<0||this.shields[i]<this.shields[slot]))slot=i
+  if(slot<0)slot=this.shields.indexOf(0)
+  if(slot<0)return false
+  this.shields[slot]=maxShield
+  this.notice(shieldDirections[slot].toUpperCase()+' SHIELD RESTORED')
+  this.events.push({type:'pickup',value:0})
+  return true
+ }
+ hitFrom(attacker:Point){
+  const dx=attacker.x-this.p.x,dz=attacker.z-this.p.z
+  const f=dx*Math.sin(this.yaw)-dz*Math.cos(this.yaw),r=dx*Math.cos(this.yaw)+dz*Math.sin(this.yaw)
+  const slot=Math.abs(f)>=Math.abs(r)?(f>=0?0:1):(r>=0?3:2)
+  if(this.shields[slot]>0)this.shields[slot]=Math.max(0,this.shields[slot]-5)
+  else this.hp=Math.max(0,this.hp-9)
+  this.hurt=.45;this.inv=.53;this.events.push({type:'hurt'})
+  if(!this.hp){this.mode='dead';this.resetInput();this.events.push({type:'dead'})}
  }
  heal(){
   if(this.mode!=='active'||this.meds===0||this.hp===100)return
@@ -183,6 +208,9 @@ export class Game{
    const d=dist(e,this.p)
    if(e.hp>0&&d<.61&&d>0)slide(this.p,(this.p.x-e.x)*(.61-d)/d,(this.p.z-e.z)*(.61-d)/d)
   }
+  for(const o of this.items.filter(o=>o.type==='shield'&&dist(this.p,o)<.85&&stop(this.p,o.x-this.p.x,o.z-this.p.z,1)>=1)){
+   if(this.collectShield())this.items.splice(this.items.indexOf(o),1)
+  }
   const moved=dist(before,this.p)
   if(x||z)this.steps+=moved/.76
   this.walk+=moved*Math.PI/.76;this.pace+=(Math.min(1,moved/dt/4)-this.pace)*dt*12
@@ -215,8 +243,8 @@ export class Game{
    if(a.attack>0){
     a.attack=Math.max(0,a.attack-dt)
     if(!a.attack&&d<1.5&&!this.inv&&clear()){
-     this.hp=Math.max(0,this.hp-18);this.hurt=.45;this.inv=.53;this.events.push({type:'hurt'})
-     if(!this.hp){this.mode='dead';this.resetInput();this.events.push({type:'dead'});break}
+     this.hitFrom(a)
+     if(!this.hp)break
     }
    }else if(d<1.26&&a.cool<=0&&clear()){a.attack=.3;a.cool=1.25;this.events.push({type:'growl',x:a.x,y:1.54,z:a.z})}
   }

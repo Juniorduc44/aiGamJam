@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "kind": "material",
-  "reason": "Record the v4 public game, best-run rankings, passkey controls, XP upgrades and verification limits.",
-  "snapshot_sha256": "812627ded4e7ffb47f45aa1715a0d7358e0edac51310464fb1ffe0c0c2a0c521",
-  "turnover_sha256": "1309b080ccdd214fa2d4c947ce6738c370fa17a4aa7fbee256e8e0d8c17ec60f"
+  "kind": "partial",
+  "reason": "Combat and armor candidate tested; preserve public v4 pending version compatibility and browser verification.",
+  "snapshot_sha256": "55038b3d1659cff1d451024b80509f5e956f2ec688fd809a7385c27f6f4024ce",
+  "turnover_sha256": "e05edb8298c51347393e4a97c3f9c2648ba2b82b757e5d3a67663aef1421adb2"
 }

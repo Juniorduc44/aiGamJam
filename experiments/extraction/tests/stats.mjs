@@ -23,7 +23,7 @@ test('actual damage, headshot kills, misses, instant swaps and knife swings yiel
  assert.equal(blank.accuracyPct,0)
  place()
  g.pitch=-.4;g.attack();g.attack() // second press on cooldown
- g.switchTo(1);g.attack() // same target, 38 + 52
+ g.switchTo(1);g.attack() // same target, 52 + 38
  g.switchTo(2);g.attack() // only 6 HP left
  const first=read()
  assert.equal(first.damageDealt,96)

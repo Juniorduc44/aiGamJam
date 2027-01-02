@@ -10,10 +10,10 @@ test('seeded waves grow through both caps, replacing enemies only after three de
  for(let wave=1;wave<=26;wave++){
   const horde=g.enemies
   assert.equal(g.wave,wave)
-  assert.equal(horde.length,Math.min(64,10+3*(wave-1)))
+  assert.equal(horde.length,Math.min(80,10+3*(wave-1)+3*Math.max(0,wave-5)))
   const min=.81+.17*(wave-1)
   for(const a of horde){
-   assert.equal(a.hp,96+14*(wave-1))
+   assert.equal(a.hp,Math.min(152,96+14*(wave-1)))
    assert.ok(a.speed>=Math.min(min,4.6)&&a.speed<=Math.min(min+.61,4.6))
   }
   horde[0].hp=0

@@ -43,9 +43,11 @@ export async function validate(entry) {
   check(s.wavesLasted === 1 + Math.floor(s.briefcasesExtracted / 3), 'wave')
   check(s.shotsHit <= s.shotsFired && s.accuracyPct ===
     (s.shotsFired ? Math.round(s.shotsHit * 10000 / s.shotsFired) / 100 : 0), 'accuracy')
-  // Ten infected initially, then three more per wave, capped at 64.
-  const n = Math.min(s.wavesLasted, 19)
-  check(s.kills <= n * (20 + 3 * (n - 1)) / 2 + (s.wavesLasted - n) * 64, 'horde')
+  // Current horde bounds: waves 1–5 grow by three, 6–14 by six,
+  // and wave 15 onward caps at 80. Historical v4 runs remain valid.
+  const a = Math.min(s.wavesLasted, 5), b = Math.max(0, Math.min(s.wavesLasted, 14) - 5)
+  const maxKills = a * (20 + 3 * (a - 1)) / 2 + b * (56 + 6 * (b - 1)) / 2 + Math.max(0, s.wavesLasted - 14) * 80
+  check(s.kills <= maxKills, 'horde')
   check(s.totalTimeSeconds >= (s.wavesLasted - 1) * 3, 'wave countdown')
   check(s.healsUsed <= 2 + 3 * s.wavesLasted, 'medkit supply')
   fields(s.weaponUsage, weapons)

@@ -98,6 +98,7 @@ function update(){
  set('kills',String(g.kills).padStart(2,'0'))
  set('hp','<span style="color:#7ef2de">+</span> '+g.hp)
  el('life').style.width=g.hp+'%';el('energy').style.width=g.stamina+'%'
+ set('shieldHUD',g.shields.map((hp,i)=>`<span class="shieldSlot" title="${['Front','Back','Left','Right'][i]} shield: ${hp}/25"><i style="--charge:${hp/25*100}%"></i><small>${['F','B','L','R'][i]}</small></span>`).join(''))
  set('kits','<kbd>F</kbd> &nbsp; MEDKITS '+g.meds+' / '+g.medCapacity+'<div class="kitXp">'+g.combatXp+' XP &nbsp; · &nbsp; '+(g.nextMedXp-g.combatXp)+' TO +1 SLOT</div>')
  set('gun',g.handsFull?'<small>HANDS FULL &nbsp; / &nbsp; 2 CASES</small><br><kbd>G</kbd> DROP '+g.carry[1]+' &nbsp; · &nbsp; DRAW '+w.name:'<small>'+w.type+' &nbsp; / &nbsp; 0'+(g.slot+1)+'</small> &nbsp; <b>'+w.name+'</b><br>'+(g.slot===2?'':('<strong>'+String(g.mag[g.slot]).padStart(2,'0')+'</strong><em> / '+g.ammo[g.slot]+'</em>')))
  set('prompt',g.delay?'':g.carry&&dist(g.p,exit)<2.4?'<kbd>E</kbd> &nbsp; EXTRACT '+labels:o?'<kbd>E</kbd> &nbsp; '+(o.type==='case'?'TAKE CASE '+o.label+(g.carry?' · STOW WEAPON':''):o.type==='heal'?'TAKE MEDKIT':'TAKE AMMO'):g.handsFull?'':g.load?'RELOADING':g.slot!==2&&!g.mag[g.slot]?g.ammo[g.slot]?'<kbd>R</kbd> RELOAD':'OUT OF AMMO':'')

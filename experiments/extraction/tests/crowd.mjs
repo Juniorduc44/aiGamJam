@@ -71,7 +71,10 @@ test('six infected track a moving player past the bus without piling into one po
   g.down.add('KeyA')
   for (let frame = 0; frame < 90 * 16 && g.mode === 'active'; frame++) {
     if (frame === 108) { g.down.delete('KeyA'); g.down.add('KeyS') }
-    if (frame === 198) g.down.clear()
+    if (frame === 198) {
+      assert.ok(g.p.x < 0 && g.p.z > 11, 'player did not clear the bus and turn south')
+      g.down.clear()
+    }
     g.advance(1 / 90)
     checkBounds(g)
     for (const a of g.enemies) {
@@ -81,7 +84,6 @@ test('six infected track a moving player past the bus without piling into one po
       }
     }
   }
-  assert.ok(g.p.x < 0 && g.p.z > 11, 'player did not clear the bus and turn south')
   assert.equal(reached.size, starts.length, 'stragglers did not reach the new target')
   assert.ok(g.hp < 100)
 })

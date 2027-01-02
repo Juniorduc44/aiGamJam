@@ -76,7 +76,7 @@ export class World{
   }
   for(const a of lamps)glow(a.p.x,a.p.y,a.p.z,a.tone,a.r,a.ground)
   for(const o of g.items){
-   const ink=o.type==='case'?'#ffb013':o.type==='heal'?'#28ffbf':'#55acff'
+   const ink=o.type==='case'?'#ffb013':o.type==='heal'?'#28ffbf':o.type==='shield'?'#c5aeff':'#55acff'
    glow(o.x,.16,o.z,ink,1.1,true)
   }
   if(g.flash>0){
