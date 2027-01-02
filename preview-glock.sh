@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
-exec bash play.sh --glock
+if (( $# > 1 )); then
+    echo "Usage: bash preview-glock.sh [--frame|--check]" >&2
+    exit 2
+fi
+exec bash play.sh --glock "$@"

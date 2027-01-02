@@ -132,25 +132,35 @@ func texture_grid():
     part.add_child(mm)
     tri+=dots.instance_count*(s.get_faces().size()/3)
 
-# One baked, solid piece of display art. See ../art/frame.py.
+# One static, fitted display mesh. Trial 01's polymer shader would hide its UV bake.
+const FRAME_PATH := "res://../art/frame19.glb"
+
 func display_shell():
     var document:=GLTFDocument.new()
     var state:=GLTFState.new()
-    var path:=ProjectSettings.globalize_path("res://../art/frame.glb")
+    # Decode embedded maps in memory. No editor import or sidecar files.
+    state.handle_binary_image=GLTFState.HANDLE_BINARY_EMBED_AS_UNCOMPRESSED
+    var path:=ProjectSettings.globalize_path(FRAME_PATH)
     if document.append_from_file(path,state)!=OK:
-        push_error("Cannot load display shell: "+path)
+        push_error("Cannot load fitted display frame: "+path)
         return
     var scene:=document.generate_scene(state)
+    if scene==null:
+        push_error("Empty fitted frame scene")
+        return
     var shapes:=scene.find_children("*","MeshInstance3D",true,false)
-    if shapes.size()!=1:
+    if scene is MeshInstance3D: shapes.append(scene)
+    if shapes.size()!=1 or shapes[0].mesh==null:
         scene.free()
-        push_error("Display shell requires one mesh")
+        push_error("Frame 19 requires one baked display mesh")
         return
     var mesh:Mesh=shapes[0].mesh
     scene.free()
-    var polymer:=ShaderMaterial.new()
-    polymer.shader=preload("res://polymer.gdshader")
-    put(mesh,polymer,Vector3.ZERO)
+    var mat:=mesh.surface_get_material(0) as StandardMaterial3D
+    if mat==null or mat.albedo_texture==null or not mat.normal_enabled or mat.normal_texture==null:
+        push_error("Frame 19 is missing its color or normal texture")
+        return
+    put(mesh,null,Vector3.ZERO).name="Frame19_Studio"
 
 func build():
     start("Slide",Vector3(-.03,1.97,0))

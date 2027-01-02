@@ -1,8 +1,10 @@
-# Experimental turnover 011
+# Experimental turnover 012
 
-**Trial 01 · 2027-01-02 · experimental only.** [Frame results](../experiments/inspection/trial-01.md) and [rebuild SOP](../experiments/inspection/frame-sop.md). Clean source replay matched the 19,000-triangle GLB and all eight PNGs. Godot checks, live selection, F8 and reassembly passed. Next is owner review of Frame via `bash preview-glock.sh`. R2 remains open. No matched lower-effort comparison or credit telemetry. Leave other pieces, main and skeleton unchanged.
+**Frame 19 · 2027-01-02 · experimental only.** Open the fitted display with `bash preview-glock.sh --frame` or the full assembly with `bash preview-glock.sh`. [Fit procedure, render and checks](../experiments/inspection/frame19.md). The 16,400-triangle Frame retains both texture maps. Headless Godot checks passed, including focus, F8, spread and return. The other 41 pieces match the prior audit. The new renders use Blender. Live X11 and GPU appearance remain unverified here. Next is owner review in both modes. R2 remains open.
 
-Date — 2027-01-02. Branch experimental. Prior published checkpoint 53ff121e9522140e897b6bbdded1bfc4ca32b94d0af693c00768068d01383a45. Skeleton baseline 3622d5e23c65f0eb2c65b60b7c7a53e24c8dd03753371b0b2c7aac4195d1f0ec.
+**Archived Trial 01.** [Earlier 19,000-triangle study](../experiments/inspection/trial-01.md) and [historical replay](../experiments/inspection/frame-sop.md). Its Godot screenshots and live test results apply to that revision only.
+
+Previous public [checkpoint](https://github.com/Juniorduc44/aiGamJam/commit/4745ad50b8afee082df9c5c7cc6142b6c5371b712ccde8dd200352218a022395). Branch scope remains experimental only. The other 41 display pieces and the archived Trial 01 camera, lighting and replay stay unchanged.
 
 Read [START_HERE](../START_HERE.md). [Plan](../experiments/blood-zombie/CONTEXT.md) · [Identity contract](../experiments/blood-zombie/character-records.md) · [state](../project/current-state.md) · [README](../README.md).
 

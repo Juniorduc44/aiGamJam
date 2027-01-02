@@ -2,9 +2,17 @@
 
 Run `bash preview-glock.sh` or `bash play.sh --glock` from the experimental root. The default launcher continues to open the character lab.
 
-## Trial 01 · Frame comparison
+## Frame 19 · Current preview
 
-Run `bash preview-glock.sh`, then choose **Frame** from the menu. In the assembled view separate panels cover much of the new finish. This study changes only the isolated display frame. R2 awaits owner review.
+Run `bash preview-glock.sh --frame` to start with **Frame** alone, or `bash preview-glock.sh` to see the fit in the assembly. Drag to orbit and scroll to zoom. Press Space twice to return from isolation through the grid to the assembly. Other pieces can obscure the grip texture. The existing slide still carries the study label for 17.
+
+[Fit procedure and checks](frame19.md) · [Fitted GLB](art/frame19.glb) · [Assembled Blender review](views/frame19/assembly.jpg)
+
+![Fitted display mesh rendered in Blender with studio lighting](views/frame19/frame.jpg)
+
+## Trial 01 · Archived comparison
+
+The comparison below shows the earlier 19,000-triangle study. Its locked Godot images predate the active fitted asset.
 
 ![Original on left, revised frame on right. Same camera and light.](views/astra01/comparison.jpg)
 
@@ -37,11 +45,11 @@ Click **Disperse all** or press Space. The 42 pieces move into individually scal
 
 Original procedural display art based on the supplied photo and exploded diagram. The prior private range GLB was unavailable. No third-party model or maintenance material is embedded. The [mesh generator](game/model.gd) creates a beveled silhouette, raised texture instances, controls and decorative parts. Some internals are simplified stand-ins sharing a hidden display origin. Part groupings, positions and proportions are artistic. The viewer has no firing logic or mechanical simulation.
 
-Trial 01 loads a [generated display shell](art/frame.glb) built from [source](art/frame.py). Godot 4.8 reports 702,788 triangles (previously 761,788) summed across all model meshes with repeated instances counted. This includes hidden display meshes and excludes UI and lettering. The original GLB count is unknown. Use this as a close-up inspection experiment. The model still needs material and silhouette refinement and a lower-detail gameplay version.
+Trial 01 used a [generated display shell](art/frame.glb) built from [source](art/frame.py). That build reported 702,788 triangles (previously 761,788) summed across all model meshes with repeated instances counted. This includes hidden display meshes and excludes UI and lettering. The original GLB count is unknown. Use this as a close-up inspection experiment. The model still needs material and silhouette refinement and a lower-detail gameplay version.
 
 [Blood source](blood/main.blood) specifies the reversible spread curve. The [viewer](game/studio.gd) interpolates an offline [lookup table](game/motion.txt). The reference values were generated independently with integer arithmetic and verified against Blood 0.0.30 using all 101 samples and a monotonicity/symmetry test. Run `bash experiments/inspection/verify.sh` with Python 3 and Blood 0.0.30 installed, optionally setting BLOOD_BIN. Native Blood linking remains unverified. Godot handles geometry, materials, interaction and drawing.
 
-Run `bash play.sh --test` to include [viewer checks](game/check.gd). Verified 42 selection transitions, the isolated visibility of each piece, motion data and return to assembled state. Screenshots were captured from Godot on X11 software OpenGL. An injected F8 press in a disposable copy produced a root log with 42 entries and the requested selection. Local GPU performance and owner visual acceptance remain open.
+Run `bash play.sh --test` to include [viewer checks](game/check.gd). Verified 42 selection transitions, the isolated visibility of each piece, motion data and return to assembled state. Historical Trial 01 screenshots were captured from Godot on X11 software OpenGL. An injected F8 press in a disposable copy produced a root log with 42 entries and the requested selection. Local GPU performance and owner visual acceptance remain open.
 
 [Start here](../../START_HERE.md) · [Turnover](../../turnover/current.md)
 

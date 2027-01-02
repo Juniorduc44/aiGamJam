@@ -4,9 +4,17 @@ An isolated Godot 4.8 observation range for developing our own characters and zo
 
 [Start here](START_HERE.md) · [Experiment plan](experiments/blood-zombie/CONTEXT.md) · [Identity contract](experiments/blood-zombie/character-records.md) · [Turnover](turnover/current.md)
 
-## Trial 01 · Frame comparison
+## Frame 19 · Current preview
 
-Run `bash preview-glock.sh`, then choose **Frame** from the menu. In the assembled view separate panels cover much of the new finish. This study changes only the isolated display frame. R2 awaits owner review.
+Run `bash preview-glock.sh --frame` to start with **Frame** alone, or `bash preview-glock.sh` to see the fit in the assembly. Drag to orbit and scroll to zoom. Press Space twice to return from isolation through the grid to the assembly. Other pieces can obscure the grip texture. The existing slide still carries the study label for 17.
+
+[Fit procedure and checks](experiments/inspection/frame19.md) · [Fitted GLB](experiments/inspection/art/frame19.glb) · [Assembled Blender review](experiments/inspection/views/frame19/assembly.jpg)
+
+![Fitted display mesh rendered in Blender with studio lighting](experiments/inspection/views/frame19/frame.jpg)
+
+## Trial 01 · Archived comparison
+
+The comparison below shows the earlier 19,000-triangle study. Its locked Godot images predate the active fitted asset.
 
 ![Original on left, revised frame on right. Same camera and light.](experiments/inspection/views/astra01/comparison.jpg)
 
@@ -28,7 +36,7 @@ Previous mesh on the left, Blender worker on the right, both using the same lab 
 
 [Lighting trial](experiments/inspection/views/frame-light.png) uses a gray background, lower ambient light, rebalanced key and rim, and 4× MSAA. Geometry is unchanged. This is a presentation comparison only. Earlier captures below retain the previous lighting.
 
-Run `bash preview-glock.sh` to inspect the new procedural display model. Click **Disperse all**, select any of the 42 cells, then drag and zoom to inspect it. **All pieces** and **Reassemble** restore the full model. Press **F8** for a local snapshot. The [studio notes](experiments/inspection/CONTEXT.md) cover the Blood animation tests, model scope and controls.
+Run `bash preview-glock.sh` to inspect the assembled study. Click **Disperse all**, select any of the 42 cells, then drag and zoom to inspect it. **All pieces** and **Reassemble** restore the full model. Press **F8** for a local snapshot. The [studio notes](experiments/inspection/CONTEXT.md) cover the Blood animation tests, model scope and controls.
 
 ### G01.3 — Historical visual progress plan
 
@@ -117,4 +125,4 @@ Owner visual evaluation of the editor and local save/load, native Blood toolchai
 ## F8 experimental snapshots
 Press F8 at any time in the running character lab to immediately write a new timestamped JSON snapshot into the experimental worktree root `logs/` directory. Includes current appearance (even unsaved), character record when valid, identity, pose, camera, FPS and all 19 region transforms and local box sizes. Each press creates a separate file; holding the key does not repeat. No continuous recording or upload. Generated JSON is ignored by Git. The directory is relative to the Godot source project, not the shell working directory. This is a source-only checkpoint; runtime acceptance is pending. In observation mode the terminal prints the full path.
 
-[Capture script](experiments/inspection/game/record.gd) writes PNGs to STUDIO_CAPTURE on a graphical Godot run. The README GIF uses the rendered frames with extended holds at both endpoints. [Frame material](experiments/inspection/game/polymer.gdshader).
+[Capture script](experiments/inspection/game/record.gd) writes PNGs to STUDIO_CAPTURE on a graphical Godot run. The README GIF uses the rendered frames with extended holds at both endpoints. [Archived Trial 01 material](experiments/inspection/game/polymer.gdshader).

@@ -15,7 +15,15 @@ fi
 project="$PWD/experiments/blood-zombie/game"
 case "${1:-}" in
     --worker) exec "$engine" --path "$project" res://worker.tscn ;;
-    --glock) exec "$engine" --path "$PWD/experiments/inspection/game" ;;
+    --glock)
+        studio="$PWD/experiments/inspection/game"
+        case "${2:-}" in
+            "") exec "$engine" --path "$studio" ;;
+            --frame) exec "$engine" --path "$studio" --script res://open_frame.gd ;;
+            --check) unset STUDIO_CAPTURE
+                     exec "$engine" --headless --path "$studio" --script res://check.gd ;;
+            *) echo "Usage: bash preview-glock.sh [--frame|--check]" >&2; exit 2 ;;
+        esac ;;
     "") exec "$engine" --path "$project" ;;
     --test)
         profile="$(mktemp -d)"

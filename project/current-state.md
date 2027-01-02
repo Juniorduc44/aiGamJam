@@ -1,6 +1,8 @@
 # Current state
 
-**Trial 01 · 2027-01-02 · experimental only.** [Frame results](../experiments/inspection/trial-01.md) and [rebuild SOP](../experiments/inspection/frame-sop.md). Clean source replay matched the 19,000-triangle GLB and all eight PNGs. Godot checks, live selection, F8 and reassembly passed. Next is owner review of Frame via `bash preview-glock.sh`. R2 remains open. No matched lower-effort comparison or credit telemetry. Leave other pieces, main and skeleton unchanged.
+**Frame 19 · 2027-01-02 · experimental only.** Open the fitted display with `bash preview-glock.sh --frame` or the full assembly with `bash preview-glock.sh`. [Fit procedure, render and checks](../experiments/inspection/frame19.md). The 16,400-triangle Frame retains both texture maps. Headless Godot checks passed, including focus, F8, spread and return. The other 41 pieces match the prior audit. The new renders use Blender. Live X11 and GPU appearance remain unverified here. Next is owner review in both modes. R2 remains open.
+
+**Archived Trial 01.** [Earlier 19,000-triangle study](../experiments/inspection/trial-01.md) and [historical replay](../experiments/inspection/frame-sop.md). Its Godot screenshots and live test results apply to that revision only.
 
 Status — BZ01d character creator playable on experimental, building on the owner-approved stationary BZ01 preview. Main is independent.
 Evidence — Godot 4.8 rig and character tests pass; separate-process restoration of exact record; independently cross-checked SHA-256; four real editor screenshots. 14 base swatches plus custom RGB, complexion, facial/body proportions, hair/eyes/clothing, immutable local saved revisions and stable region IDs. Existing Blood 0.0.30 check/lint and four VM tests passed; native build blocked by absent Clang. Idle data remains explicitly reference labeled.

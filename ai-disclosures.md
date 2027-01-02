@@ -7,3 +7,5 @@
 
 - OpenAI ChatGPT / Codex prepared the frame-only handoff, Godot capture harness and ImageMagick comparisons. No frame art was changed in this preparation.
 - Trial 01. OpenAI ChatGPT / Codex authored a synthetic display sculpt in Python with NumPy, Pillow, SciPy and VTK, the Godot loader and material, verification scripts and documentation. Godot produced the images, ImageMagick generated comparisons. The supplied tabletop photo guided surface appearance. No external model, embedded photo, or imported trademark artwork was added. Blood remains limited to earlier motion research.
+
+- Frame 19, 2027-01-02. At the project owner’s direction, OpenAI ChatGPT / Codex created an original Blender display study, adapted its silhouette in Python with NumPy and SciPy, and integrated the fitted mesh and baked maps in Godot. Blender Cycles produced the new review images. Headless Godot ran the interaction and asset tests. No third-party mesh or reference photo is included in this change. [Fit record](experiments/inspection/frame19.md).
