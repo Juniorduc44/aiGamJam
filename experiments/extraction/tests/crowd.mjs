@@ -87,3 +87,22 @@ test('six infected track a moving player past the bus without piling into one po
   assert.equal(reached.size, starts.length, 'stragglers did not reach the new target')
   assert.ok(g.hp < 100)
 })
+
+test('80-infected stress fixture remains finite and inside collision bounds across twelve seeds',()=>{
+ const timings=[]
+ for(let seed=1;seed<=12;seed++){
+  const g=new Game(rng(seed));g.wave=15;g.spawnWave();g.resume()
+  // Keep the fixed target alive specifically to exercise the full crowd for ten simulated seconds.
+  g.inv=1e6
+  assert.equal(g.enemies.length,80)
+  const start=performance.now()
+  for(let frame=0;frame<900;frame++){
+   g.advance(1/90)
+   checkBounds(g)
+   assert.ok(g.enemies.every(a=>Number.isFinite(a.x)&&Number.isFinite(a.z)))
+  }
+  timings.push(Math.round(performance.now()-start))
+ }
+ // Timing varies on hardware; test only correctness, not render FPS.
+ console.log('80-infected simulation CPU ms for 10 simulated seconds:',timings.join(', '))
+})

@@ -12,3 +12,6 @@ The public v4 state above is unchanged. The branch adds the [candidate implement
 
 ## Candidate continuation: data and owner administration
 [Iteration 05](../experiments/extraction/iteration-05.md) records the additive game_version migration, legacy/new score limits, gated owner reset/delete, transaction audit and stale-write barriers. 60/62 tests passed; seven root validators passed; client/Worker builds passed; virtual-authenticator/browser suite not run. Existing public v4 remains live, no production data touched. Resume by resolving legacy cached-client refresh decision, testing actual browsers and passkeys, target performance and D1 backup/migration before deployment. Admin secret must be provisioned securely by owner; no destructive operation authorized.
+
+## Latest candidate verification
+[Iteration 06](../experiments/extraction/iteration-06.md) records the managed browser checks and 80-infected CPU/collision stress fixture. 61/63 automated game/service tests passed (zero failures, two virtual-authenticator cases unavailable); seven root validator/relay tests passed. UI visually verified with synthetic disposable read-only data. PNG download observed. No production migration, reset, registration or deployment; preview stopped. Release decision and remaining gates are documented in the newest handoff.

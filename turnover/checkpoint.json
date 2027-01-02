@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "partial",
-  "reason": "Versioned record metadata and owner administration candidate pass local migration and atomic reset tests; no production release or data changes.",
-  "snapshot_sha256": "1df48e0da0088007ab3c2871ad6382467b073c2f3b77a52c60aec192cb2e41dc",
-  "turnover_sha256": "15a73d0b40a852cf4061513c55536240d7d91de70bfc71d786501a320e51ab8a"
+  "reason": "Managed read-only browser checks and 80-infected simulation stress evidence; preserve live v4 until remaining release gates.",
+  "snapshot_sha256": "1d32baf9f87d5785145ea5ca8ffa075bf242caaa58e1badfe5501851a3876022",
+  "turnover_sha256": "99cd42ad82a32dc706e80752ec791318507ad89012fb3fb0fb16806f4a8e5004"
 }
