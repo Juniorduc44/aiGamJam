@@ -121,12 +121,19 @@ func _unhandled_input(event):
         visual.aiming = active and event.pressed
     if active and event.is_action_pressed("dash"):
         var allow := free_to_move() and dash_cooldown<=0
-        get_parent().report.record("dash",{"allowed":allow,"cooldown":dash_cooldown,"pose":pose()})
+        var warnings := []
+        for actor in get_parent().subjects:
+            if actor.state=="windup":
+                warnings.append(actor.strike_id)
+        get_parent().report.record("dash",{"allowed":allow,"warnings":warnings,"cooldown":dash_cooldown,"pose":pose()})
         if not allow:
             last = "Dash needs standing, grounded and ready"
             return
     var old_yaw := yaw
+    var old_view := third_person
     super(event)
+    if third_person!=old_view:
+        get_parent().report.record("view",{"before":3 if old_view else 1,"after":3 if third_person else 1})
     if prone and yaw != old_yaw:
         var angle := yaw-old_yaw
         var count := ceili(absf(angle)/.025)
@@ -195,6 +202,7 @@ func try_fire() -> bool:
         contacts += 1
         info.lane = subject.lane
         info.kind = subject.kind
+        info.target_state = subject.state
         info.hp_before = subject.hp
         info.merge(subject.impact(hit.collider))
         info.event = info.attack+"-impact"
@@ -204,7 +212,10 @@ func try_fire() -> bool:
         last = "%s  /  %s   %.2f HP dealt   %.2f left%s" % [info.lane+" "+info.victim.left(4),info.region,info.damage,info.remaining,"   KILL" if info.kill else ""]
     elif hit:
         last = "Surface hit"
+        var course = get_parent().course
+        info.lip = course!=null and hit.collider==course.lip
     info.result = last
+    info.stance = "prone" if prone else "crouched" if crouched else "standing"
     info.ammo_before = ammo+1
     info.ammo_after = ammo
     info.aimed = visual.blend>.95

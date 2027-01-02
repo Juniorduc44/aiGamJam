@@ -9,6 +9,8 @@ import sys
 import zipfile
 import zlib
 
+import playtest_progress as progress
+
 ROOT = Path(__file__).resolve().parents[1]
 LIMIT = 32 * 1024 * 1024
 
@@ -43,9 +45,17 @@ def check_clearance(events, metrics, findings):
                    F01_under_roof=any(p["low"] and abs(p["x"])<1.4 and 1.35<p["z"]<4.65 for p in poses),
                    F01_long_hold=any(e["type"] == "c_release" and e["data"]["duration"]>=500 for e in rows),
                    F01_pause_low=any(e["type"] == "f01_pause" and e["data"]["low"] and e["data"]["paused"] for e in rows))
+    for start, end in zip(starts, starts[1:] + [len(events)]):
+        step = clearance_attempt(events[start:end])
+    metrics["F01_steps"] = f"{step}/{len(F01)}"
+    findings.append("PASS — F01 recorded sequence" if step == len(F01)
+                    else f"NOT_TESTED — F01 next step {step+1} {F01[step]}")
+
+
+def clearance_attempt(events):
     step = 0
     recent = []
-    for e in events[starts[-1]:]:
+    for e in events:
         if e["drill"] != 4:
             break
         kind, d = e["type"], e["data"]
@@ -94,12 +104,10 @@ def check_clearance(events, metrics, findings):
         if step in (13, 14):
             require(any(r["data"]["paused"] == (step == 13) for r in records("f01_pause")), label)
         recent.clear()
-    metrics["F01_steps"] = f"{step}/{len(F01)}"
-    findings.append("PASS — F01 recorded sequence" if step == len(F01)
-                    else f"NOT_TESTED — F01 next step {step+1} {F01[step]}")
+    return step
 
 
-CRAWL = "stand_flat flat_low low_flat left right back turn view enter deny_low deny_up exit stand reset".split()
+CRAWL = list(progress.CRAWL)
 
 
 def check_crawl(events, metrics, findings):
@@ -344,6 +352,8 @@ def evaluate(path):
                            current_run_kills=state["kills"])
             findings.append("NOT_TESTED — Extraction lacks range impact details.")
         return dict(session=session, export=int(number), mode=mode, metrics=metrics,
+                    origin=progress.origin(events[0]["data"]),
+                    actions=progress.actions(events, metrics) if mode == "range" else {},
                     checks="PASS", findings=findings)
 
 
@@ -362,7 +372,8 @@ def scan(paths):
         if key not in latest or latest[key]["export"] < result["export"]:
             latest[key] = result
     report = dict(archives=len(paths), sessions=list(latest.values()), failures=failures)
-    trials = [r["metrics"]["F02_observed"] for r in latest.values() if "F02_observed" in r["metrics"]]
+    report["progress"] = progress.combine(report["sessions"])
+    trials = [r["metrics"]["F02_observed"] for r in latest.values() if "F02_observed" in r["metrics"] and r["origin"] != "automation"]
     if len(trials) > 1:
         report["F02_missing_across_sessions"] = sorted(set(CRAWL).difference(*trials))
     return report
@@ -372,11 +383,30 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", nargs="?", type=Path, default=ROOT / "logs")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--progress", action="store_true", help="Refresh playtest-progress.md in a private log directory")
+    parser.add_argument("--quiet", action="store_true", help="Suppress session details for automatic F8 checks")
     args = parser.parse_args()
-    paths = ([args.source] if args.source.is_file() else
-             sorted(p for p in args.source.glob("*.zip") if p.is_file()))
-    report = scan(paths)
-    if args.json:
+    if args.progress and not args.source.is_dir():
+        parser.error("--progress needs a directory of cumulative exports")
+    def read_reports():
+        paths = ([args.source] if args.source.is_file() else
+                 sorted(p for p in args.source.glob("*.zip") if p.is_file()))
+        return paths, scan(paths)
+
+    if args.progress:
+        # Serialize the scan as well as the rename for rapidly repeated F8 saves.
+        with (args.source / ".progress.lock").open("a") as lock:
+            if sys.platform.startswith("linux"):
+                import fcntl
+                fcntl.flock(lock, fcntl.LOCK_EX)
+            paths, report = read_reports()
+            progress.write(args.source, report)
+    else:
+        paths, report = read_reports()
+    if args.quiet:
+        if report["failures"]:
+            print("Review excluded F8 reports in playtest-progress.md", file=sys.stderr)
+    elif args.json:
         print(json.dumps(report, indent=2))
     else:
         print(f"{len(paths)} archives, {len(report['sessions'])} sessions (latest valid F8 each)")
@@ -390,6 +420,9 @@ def main():
                 print(" ", finding)
         if "F02_missing_across_sessions" in report:
             print("F02 missing across sessions (independent evidence)", report["F02_missing_across_sessions"])
+        if args.progress:
+            print(f"Player checklist · {len(report['progress']['verified'])} recorded, "
+                  f"{len(report['progress']['remaining'])} open · playtest-progress.md")
         if not paths:
             print("NOT_TESTED — Supply an F8 ZIP or directory.")
     return 2 if not paths else int(bool(report["failures"]))

@@ -22,6 +22,7 @@ var has_route := false
 var retry := 0.0
 var plans := 0
 var strike_id := ""
+var warning_position := Vector3.ZERO
 var swings := 0
 var fall := 0.0
 var seen_part := ""
@@ -299,7 +300,8 @@ func step(player, dt: float):
             state = "recovery"
             phase = 1.5
         elif phase <= 0:
-            get_parent().report.record("evaded",{"strike":strike_id,"source":actor_id})
+            var offset: Vector3 = player.position-warning_position
+            get_parent().report.record("evaded",{"strike":strike_id,"source":actor_id,"moved":Vector2(offset.x,offset.z).length()})
             state = "recovery"
             phase = 1.5
     elif state == "recovery":
@@ -323,6 +325,7 @@ func step(player, dt: float):
         else:
             rotation.y = atan2(gap.x,gap.z)
             if state == "alert" and gap.length() < 1.22 and cue == "sight" and not seen_part.is_empty():
+                warning_position = player.position
                 swings += 1
                 strike_id = actor_id+"-"+str(swings)
                 get_parent().report.record("windup",{"strike":strike_id,"source":actor_id,"target":player.body.actor_id})

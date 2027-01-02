@@ -22,6 +22,7 @@
 **F03–09, working tree from 72827f0.** [Automated cases](../e01-survival-loop/game/range/foundation_test.gd) via `bash play.sh --range-test` use fixed 60 Hz physics. 342 checks passed with proxy and compact GLB. Standing, crouched and prone steady speeds, reverse, brake, jumps, dash, gate, step and slope controls, wall push, rig queries, shoulder lip, ammo and token checks reproduced. A small vertical seam stopped prone travel. Lengthening the bevel fixed it. Reloading prone previously replaced the standing collider. Added a regression case. Four earlier F8 archives still pass. Human timing and presentation pending. F07 detailed presentation follows the combined course.
 
 ## Player pass
+Use the [running checklist](../../analysis/player-progress.md). The order below is optional. F8 updates logs/playtest-progress.md when launched from the workspace root.
 
 Run `bash play.sh`. Esc shows the field guide. Resume with Esc before choosing a number. T repeats the drill. F8 once at the end is enough for one session. F9 opens the private folder.
 

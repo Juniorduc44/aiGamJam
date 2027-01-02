@@ -34,6 +34,8 @@ If Godot isn't on your PATH, the [launcher](play.sh) also checks `$HOME/Download
 
 ## Firing range
 
+[Player progress](analysis/player-progress.md) updates in `logs/playtest-progress.md` after F8. Play in any order and keep your ZIPs.
+
 [Compact prop plan](experiments/compact-prop-plan.md) · [Foundation field sheet](experiments/e02-range/foundation.md) · 6 course · 7 bench · 8 solo · 9 pair · 0 circuit · Esc guide · H regions · C crouch · Z prone · T reset. Use F8 to save.
 
 **5 · Crawl** — [Try the 14 prone checks](experiments/e02-range/crawl.md). T keeps progress.

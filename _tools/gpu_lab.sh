@@ -40,6 +40,7 @@ for i in {1..50}; do
     sleep .1
 done
 [[ "$(xdotool getdisplaygeometry)" == '1280 720' ]]
+export DEAD_SIGNAL_AUTOMATED=1
 export RANGE_FRAMES="$out" E01_FRAMES="$out" DEAD_SIGNAL_LOGS="$out"
 if [[ -z "${GLOCK_GLB:-}" && -f "$PWD/.local-assets/avigora.glb" ]]; then
     export GLOCK_GLB="$PWD/.local-assets/avigora.glb"

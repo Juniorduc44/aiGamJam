@@ -93,7 +93,7 @@ func reset_drill(number: int, retry := false):
         crawl = null
     if player.crouched or player.prone:
         player.apply_pose(false)
-    report.record("reset",{"next":number,"reload_cancelled":player.reload_left>0})
+    report.record("reset",{"next":number,"retry":retry,"reload_cancelled":player.reload_left>0})
     report.actors.clear()
     resolved.clear()
     for old in subjects:
@@ -172,7 +172,12 @@ func show_regions():
 func noise(at: Vector3, radius: float, reason: String):
     for actor in subjects:
         if actor.hear(at,radius,reason):
-            report.record("heard",{"id":actor.actor_id,"reason":reason,"position":report.point(at)})
+            var heard := {"id":actor.actor_id,"reason":reason,"position":report.point(at)}
+            if reason=="shot" and not player.history.is_empty():
+                heard.attack = player.history.back().get("attack","")
+            if reason=="call" and course and course.gate:
+                heard.closed = course.gate.position.y<3
+            report.record("heard",heard)
 
 func wound(actor, region: String):
     if not player.active or actor.hp<=0 or actor.state!="swing" or actor.strike_id.is_empty():
@@ -198,6 +203,8 @@ func _physics_process(dt):
         lane.update()
     clock += dt
     var diff := player.position-previous
+    if course and drill in [0,6]:
+        course.observe(previous,dt)
     previous = player.position
     if player.is_on_floor():
         metres += Vector2(diff.x,diff.z).length()
@@ -265,6 +272,7 @@ func _unhandled_input(event):
                 KEY_H:
                     regions_visible = not regions_visible
                     show_regions()
+                    report.record("regions",{"visible":regions_visible})
                 KEY_B:
                     if drill in [8,9] and player.active:
                         course.toggle_gate()

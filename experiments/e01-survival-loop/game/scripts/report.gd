@@ -28,7 +28,8 @@ func _ready():
     layer.add_child(feedback)
     feedback.position = Vector2(22,105)
     scene._font(feedback,19,Color("#ffdf83"))
-    record("start",{"mode":"range" if ranged else "extraction","visual":scene.player.art if ranged else "E01","sound":audio.source,"audio":AudioServer.get_driver_name()})
+    var automated := OS.get_environment("DEAD_SIGNAL_AUTOMATED")=="1" or DisplayServer.get_name()=="headless" or "--script" in OS.get_cmdline_args()
+    record("start",{"automated":automated,"mode":"range" if ranged else "extraction","visual":scene.player.art if ranged else "E01","sound":audio.source,"audio":AudioServer.get_driver_name()})
 
 func record(kind: String, details: Dictionary = {}):
     sequence += 1
@@ -141,5 +142,10 @@ func export_zip() -> String:
         DirAccess.remove_absolute(path+".tmp")
         note("F8 failed. Check disk space and permissions")
         return ""
+    var evaluator := OS.get_environment("DEAD_SIGNAL_EVALUATOR")
+    if not evaluator.is_empty() and not events[0].data.automated and FileAccess.file_exists(evaluator):
+        var pid := OS.create_process("python3",PackedStringArray([evaluator,folder,"--progress","--quiet"]))
+        if pid==-1:
+            push_warning("Checklist refresh unavailable. The F8 archive was saved.")
     note("Saved logs/"+file+"    /    F9 opens folder")
     return path

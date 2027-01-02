@@ -18,6 +18,8 @@ flowchart TD
  H -- No --> J[Owner checks feel, sight readability and mix]
 ```
 
+[Track actions across sessions](../analysis/player-progress.md) · G06 remains a player judgment.
+
 ## G00 · Source inspection, 2027-01-02
 
 Local inputs in experiments are compact-prop_38.blend and compact-prop_38.glb. The GLB matches the pinned private preview byte for byte. Keep both out of source control and distribution. Blender 5.3.1 with auto-execution disabled found 98 mesh objects, 11 empties, seven text objects and one 120-frame controls action. The slide and trigger each have one driver, the magazine has three. There are no sound clips or armature. The exported GLB has 112 nodes, 101 meshes, 14 materials and zero animation clips. Godot displays 96 meshes after filtering authoring helpers. The frame, grip, magazine and slide are sibling assemblies. The trigger and slide stop belong to the frame. The sights and front detail belong to the upper. This is a modular visual prop with no independent internal simulation or hand rig.

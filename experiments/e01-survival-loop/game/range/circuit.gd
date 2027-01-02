@@ -50,7 +50,7 @@ func route(armed: bool) -> Dictionary:
     verify(p.prone and p.position.z<2 and p.position.z>1,"passage "+str(p.position))
     key(KEY_Z)
     key(KEY_E)
-    p.set_view(true)
+    action("switch_view")
     await frames(12)
     verify(not p.prone and bay.course.held!=null and p.third_person,"use and view")
     if armed:

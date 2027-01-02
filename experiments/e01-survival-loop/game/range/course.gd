@@ -34,10 +34,13 @@ func build(scene):
                 var gap := .50 if i else 1.4
                 var tint := GOLD if i else TEAL
                 for side in [-1,1]:
-                    solid(Vector3(x+side*(.5+gap/2),1,-1.5),Vector3(1,2,.4))
+                    var post = solid(Vector3(x+side*(.5+gap/2),1,-1.5),Vector3(1,2,.4))
+                    if i:
+                        post.set_meta("course","narrow")
                 label("%.2f m"%gap,Vector3(x,2.3,-1.5),tint)
                 var h := 1.2 if i else .18
-                solid(Vector3(x,h/2,-8),Vector3(3,h,2),tint)
+                var step = solid(Vector3(x,h/2,-8),Vector3(3,h,2),tint)
+                step.set_meta("course","high" if i else "step")
                 if not i:
                     ramp(x,-6.70,20,.74,tint)
                 label("%.2f m"%h,Vector3(x,h+.4,-7),tint)
@@ -66,6 +69,8 @@ func ramp(x: float, z: float, angle: float, length_m: float, tint: Color):
     var a := deg_to_rad(angle)
     var block = solid(Vector3(x,sin(a)*length_m/2-.085,z),Vector3(3,.12,length_m),tint)
     block.rotation.x = a
+    if length_m>1:
+        block.set_meta("course","steep" if angle>45 else "slope")
 
 func token(kind: String, at: Vector3):
     var obj = bay._mesh_box(self,at,Vector3(.32,.34,.32),TEAL if kind=="tag" else GOLD)
@@ -142,3 +147,52 @@ func toggle_gate():
                 return
     gate.position.y = 1.3 if closing else 4.2
     bay.report.record("gate",{"closed":closing})
+
+var measured := {}
+var in_tunnel := false
+var entry_side := 0
+
+func measure(action: String):
+    if measured.has(action):
+        return
+    measured[action] = true
+    bay.report.record("course",{"action":action,"at":bay.report.point(bay.player.position)})
+
+func observe(previous: Vector3, dt: float):
+    var p = bay.player
+    var at: Vector3 = p.position
+    if bay.drill==0:
+        if p.prone and absf(at.x)<1.1 and at.z>4 and at.z<5.4:
+            in_tunnel = true
+        if in_tunnel and (not p.prone or absf(at.x)>1.1 or at.z>5.7):
+            in_tunnel = false
+        if in_tunnel and at.z<3.6:
+            bay.report.record("passage",p.pose())
+            in_tunnel = false
+        return
+    if not p.is_on_floor():
+        if p.velocity.y>1 and Input.is_action_pressed("jump"):
+            measure("jump")
+        return
+    var speed := Vector2(at.x-previous.x,at.z-previous.z).length()/dt
+    if p.dash_left>0 and speed>1:
+        measure("dash")
+    elif p.fast() and speed>6:
+        measure("sprint")
+    if absf(at.x+7.5)>.7:
+        entry_side = 0
+    elif absf(at.z+1.5)>.25:
+        var side := 1 if at.z> -1.5 else -1
+        if entry_side==-side:
+            measure("wide")
+        entry_side = side
+    for i in p.get_slide_collision_count():
+        var contact = p.get_slide_collision(i)
+        var wall = contact.get_collider()
+        if wall and wall.has_meta("course"):
+            var key: String = wall.get_meta("course")
+            var up: float = contact.get_normal().y
+            if key in ["step","slope"] and up>.7 and at.y>.13:
+                measure(key)
+            elif key in ["narrow","high","steep"] and up<.7 and absf(contact.get_normal().z)>.4:
+                measure(key)
