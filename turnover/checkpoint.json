@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Add F02 prone and crawling drill with independent action checks and NVIDIA replay",
-  "snapshot_sha256": "c998ae37178b748dbb7be3666a25d91994c99013cd3ce5068b84b40f2be87884",
-  "turnover_sha256": "aed9ec6272c9c4dd44a2caa949525243791a935e8cacd694aefc1a81f3c7cb1f"
+  "reason": "Record F02 owner evidence and two missing direct rise checks",
+  "snapshot_sha256": "f214c016cf349d9c175d97ec94c928fb885c50740fb0f8ca6d4e81ae588b3d15",
+  "turnover_sha256": "f7283f4fe85f7e1dc92e707ed655aa1aa87139ba364b1681ae941e031907cbe7"
 }

@@ -1,7 +1,7 @@
-# Turnover 021
-Date: 2027-01-02 UTC · main · previous local checkpoint 03eff73.
+# Turnover 022
+Date: 2027-01-02 UTC · main · previous local checkpoint c25b253.
 
-**F02 built.** [Crawl checklist](../experiments/e02-range/crawl.md). GPU replay 14 of 14, F01 tap 19 of 19, F00 passed. 79 range, 23 extraction, six launcher and 31 tool checks passed. Next review the owner ZIP and visible pose before F03.
+**F02 built.** [Crawl checklist](../experiments/e02-range/crawl.md). GPU replay 14 of 14, F01 tap 19 of 19, F00 passed. 79 range, 23 extraction, six launcher and 31 tool checks passed. Owner 12 of 14. Retain results and verify deny_up and stand via Z in a supplemental ZIP. Visual feedback pending.
 **F01 built.** [Checklist and evidence](../experiments/e02-range/clearance.md). Run 4 from the range. NVIDIA replay completed 19/19. F00 and 71 range, 23 extraction, six launcher and 30 workspace tests passed. Owner F8 reviewed. Best 2 of 19, latest 1 of 19. Two blocked rises verified. Owner accepted partial evidence. Taps advance the guide and the evaluator retains independent observations. Crouch in drills 4 and 5 only. Camera feedback pending.
 
 **Display follow-up.** [R004 evidence](../setup/graphics.md#display-review) confirms live kernel module and missing container device. [R005](../research/sources/R005.md) supersedes scalar calibration. Test signed relative motion separately. Continue F01 on OpenGL.
