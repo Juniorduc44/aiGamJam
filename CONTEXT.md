@@ -3,6 +3,7 @@ Form: an umbrella over a research/QA shelf, a repeatable experiment process and 
 
 | Task | Route |
 |---|---|
+| Browser game development or debugging | [Test flow](quality/browser-games.md) · [Symptoms and repairs](quality/browser-fixes.md) · [Run record](_templates/browser-run.json) |
 | Initial setup or engine evaluation | [setup/CONTEXT.md](setup/CONTEXT.md) |
 | Plan or resume character, environment and infected tests | [Foundation iterations](experiments/foundation-plan.md) |
 | Trace zombie awareness, routes or crowd tests | [Awareness and navigation](experiments/awareness-navigation.md) |

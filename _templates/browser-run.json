@@ -1,0 +1,34 @@
+{
+  "build": "",
+  "scenario": "",
+  "browser": "",
+  "renderer": "",
+  "hardware": "",
+  "backend": null,
+  "foreground": null,
+  "fixed_resolution": null,
+  "width": null,
+  "height": null,
+  "count": null,
+  "target": {
+    "backend": null,
+    "width": null,
+    "height": null,
+    "count": null,
+    "fps": null,
+    "p95_ms": null,
+    "p99_ms": null,
+    "min_seconds": null,
+    "min_frames": null
+  },
+  "frames_ms": [],
+  "checks": {
+    "render": {"status": "NOT_TESTED", "evidence": [], "reason": "No rendering capture yet"},
+    "input": {"status": "NOT_TESTED", "evidence": [], "reason": "No input trace yet"},
+    "console": {"status": "NOT_TESTED", "evidence": [], "reason": "No console report yet"},
+    "freeze": {"status": "NOT_TESTED", "evidence": [], "reason": "Pause and resume unverified"},
+    "ai": {"status": "NOT_TESTED", "evidence": [], "reason": "Agent behavior unverified"},
+    "animation": {"status": "NOT_TESTED", "evidence": [], "reason": "Animation playback unverified"},
+    "audio": {"status": "NOT_TESTED", "evidence": [], "reason": "Audio behavior unverified"}
+  }
+}

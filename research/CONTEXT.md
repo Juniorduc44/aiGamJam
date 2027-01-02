@@ -1,4 +1,5 @@
 # Research intake
+For previously integrated browser techniques use [local methods](browser-methods.md) and the [repair guide](../quality/browser-fixes.md). Reading the original sources is optional for implementation.
 Purpose: turn source material into traceable, reviewable improvements to the shared QA standard, not a generic summary. Any AI that can read these instructions and the source can follow this process. A shell is useful but optional; no background watcher is implied.
 
 ## Inputs
