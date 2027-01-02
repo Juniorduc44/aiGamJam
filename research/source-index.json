@@ -62,6 +62,18 @@
       "redistribution": "not-established",
       "record": "research/sources/R005.md",
       "status": "proposed"
+    },
+    {
+      "id": "R006",
+      "title": "Zombie routing and environment tools (descriptive title)",
+      "publisher": "User-supplied zombieSurvival AI discussion",
+      "url": null,
+      "sha256": null,
+      "fingerprint_unavailable_reason": "Pasted table without original file bytes or retained exact copy",
+      "access": "user-pasted-review",
+      "redistribution": "not-established",
+      "record": "research/sources/R006.md",
+      "status": "proposed"
     }
   ]
 }

@@ -5,6 +5,7 @@ Form: an umbrella over a research/QA shelf, a repeatable experiment process and 
 |---|---|
 | Initial setup or engine evaluation | [setup/CONTEXT.md](setup/CONTEXT.md) |
 | Plan or resume character, environment and infected tests | [Foundation iterations](experiments/foundation-plan.md) |
+| Trace zombie awareness, routes or crowd tests | [Awareness and navigation](experiments/awareness-navigation.md) |
 | Review compact pistol sound, sights or moving parts | [Compact prop plan](experiments/compact-prop-plan.md) |
 | Discover gameplay; prototype and test | [experiments/CONTEXT.md](experiments/CONTEXT.md) |
 | Evaluate F8 ZIPs or compare playtests | [Playtest log evaluation](analysis/CONTEXT.md) |

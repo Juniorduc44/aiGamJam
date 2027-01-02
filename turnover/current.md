@@ -1,5 +1,7 @@
-# Turnover 032
-Date: 2027-01-02 UTC · main · previous checkpoint ac3f065.
+# Turnover 033
+Date: 2027-01-02 UTC · main · previous checkpoint 430a88d.
+
+**[Awareness and navigation](../experiments/awareness-navigation.md)** — Baseline 430a88d reproduced a failed detour around unfamiliar furniture in Solo. One clear control reached a warning, the obstructed case failed after 45 plans in 12 seconds. [R006](../research/sources/R006.md) records the discussion. Native classes present. Implementation and runtime verification pending.
 
 **[Zombie detection](../experiments/e02-range/foundation.md#zombie-detection)** — Shared senses now drive the range and extraction. The owner’s posture, visibility, hearing, suspicion, search and strike rules passed 96 isolated checks headlessly and on NVIDIA. Controls, 67 sweep checks, two F8 reviews and both extraction replays passed. Sun rays approximate projected shadows. Nearby confirmed memory can persist per the supplied rule. Only the pistol has a live weapon emitter. The first Listener and Circuit cover were adjusted to preserve the drills.
 
@@ -11,7 +13,7 @@ The range now covers F00–15. Run bash play.sh and press Esc for the guide. [Co
 
 **[Player checklist](../analysis/player-progress.md).** Root launcher F8 automatically refreshes `logs/playtest-progress.md`. Six player sessions validated, 31 of 91 actions recorded. The [low sweep trial](../experiments/e02-range/foundation.md#f12-follow-up--prone-and-repeated-attacks) passed 64 headless and 67 NVIDIA checks. The marker remains separate from QA approval.
 
-**Next.** Review Solo gate and posture comparisons from the next player F8. Check shadow suspicion and retained contact before changing memory behavior. Review player logs in any order with `python3 _tools/evaluate_logs.py --progress`. Check new action evidence and collect G06 and F15 feedback, including low warning readability and prone camera comfort. Accept older builds where the event evidence is sufficient.
+**Next.** Run phases A–E of the awareness and navigation plan, beginning with a physical clearance test. Review Solo gate and posture comparisons from the next player F8. Check shadow suspicion and retained contact before changing memory behavior. Review player logs in any order with `python3 _tools/evaluate_logs.py --progress`. Check new action evidence and collect G06 and F15 feedback, including low warning readability and prone camera comfort. Accept older builds where the event evidence is sufficient.
 
 **Open.** Solo and Pair now test a low follow-up after a high miss. Listeners remains the high-only control. The glove and bodies remain proxies. No authored off-hand motion. The hall routing is specific to these fixtures. Desktop listening and player review remain open. Owner accepted partial F01. Owner F02 12/14, direct Z rises open. Local binaries and logs remain private. Human feel, physical audio and competition eligibility pending. OpenGL via the [graphics lab](../setup/graphics.md) works. Vulkan presentation remains blocked on this virtual display. No release or extraction design decision.
 

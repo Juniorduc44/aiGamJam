@@ -4,7 +4,7 @@
 
 **Purpose.** Use the range as a repeatable place to prove that movement, equipment, surroundings and infected behave consistently. A player should be able to predict what will happen, explain what happened and repeat it deliberately. Keep the setting, story, win conditions and final balance open.
 
-**Resume here.** [Field sheet and results](e02-range/foundation.md). F03–15 built. See the [compact prop plan](compact-prop-plan.md) and collect [player actions in any order](../analysis/player-progress.md). Keep F00–02 as controls. Owner accepted partial F01. Direct Z rises remain open for owner review.
+**Resume here.** [Awareness and navigation trials](awareness-navigation.md) extend F10–15. [Field sheet and results](e02-range/foundation.md). F03–15 built. See the [compact prop plan](compact-prop-plan.md) and collect [player actions in any order](../analysis/player-progress.md). Keep F00–02 as controls. Owner accepted partial F01. Direct Z rises remain open for owner review.
 
 ## Choose the next playable change
 

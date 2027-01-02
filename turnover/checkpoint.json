@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Apply shared zombie sight, hearing, shadow and memory rules with F8 verification",
-  "snapshot_sha256": "1701fec1269a59c43274ed72a858bf69a18b6d4dabb63e9d0c1ca98c8ee4fcbe",
-  "turnover_sha256": "8f8a94d81ea2a8f540ad8f458d29e9c7ae4d1f0d3d3e06d07f3edd079173acbe"
+  "reason": "Plan zombie navigation trials and document the reproduced Solo routing failure",
+  "snapshot_sha256": "94fb5a11ae5b3d35bbec4268ae6f8e54a27c5ed5dce8c87231a6698413e66273",
+  "turnover_sha256": "b59580b7d75e6ef341c4756eca51975d41d970680468464feefc1ae68d158e73"
 }
