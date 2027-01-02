@@ -10,7 +10,8 @@ var clock := 0.0
 var info_panel: Label
 var result_panel: Label
 var prompt: Label
-var drill_name := ["","ANATOMY","CROSSING","LISTENERS","CLEARANCE"]
+var drill_name := ["","ANATOMY","CROSSING","LISTENERS","CLEARANCE","CRAWL"]
+var crawl
 var lane
 
 func _ready():
@@ -52,7 +53,13 @@ func reset_drill(number: int, retry := false):
     if lane and not halfway:
         lane.free()
         lane = null
-    if player.crouched:
+    var moving_reset: bool = crawl != null and retry and player.prone and Vector2(player.velocity.x,player.velocity.z).length()>.2
+    if moving_reset:
+        report.record("crawl_reset",{"pose":player.pose(),"speed":Vector2(player.velocity.x,player.velocity.z).length()})
+    if crawl and number!=5:
+        crawl.free()
+        crawl = null
+    if player.crouched or player.prone:
         player.apply_pose(false)
     report.record("reset",{"next":number,"reload_cancelled":player.reload_left>0})
     report.actors.clear()
@@ -77,6 +84,14 @@ func reset_drill(number: int, retry := false):
         spots.append_array([Vector3(-2.6,0,2),Vector3(2.6,0,1),Vector3(-1.85,0,-2),Vector3(1.85,0,-3),Vector3(2.05,0,-10)])
     if drill == 3:
         spots = [Vector3(-3,0,-11),Vector3(5,0,-12)]
+    if drill == 5:
+        spots.clear()
+        if not crawl:
+            crawl = preload("res://range/crawl.gd").new()
+            add_child(crawl)
+            crawl.build(self,true)
+            crawl.bay_ref = self
+        crawl.start_attempt(moving_reset)
     if drill == 4:
         spots.clear()
         if halfway:
@@ -114,6 +129,8 @@ func wound(actor, region: String):
 func _physics_process(dt):
     if status != "running":
         return
+    if crawl:
+        crawl.observe()
     if lane:
         lane.update()
     clock += dt
@@ -137,7 +154,7 @@ func _physics_process(dt):
 func _process(_dt):
     info_panel.text = "RANGE   /   %s       HP %d       P%d   %02d / %02d       PRESSES %d    SHOTS %d    HITS %d    KILLS %d" % [drill_name[drill],player.health,player.slot+1,player.ammo,player.reserve,player.presses,player.shots,player.contacts,player.kills]
     result_panel.text = player.art+"   "+player.copies[player.slot].id.left(6)+"     |     "+player.last
-    prompt.text = "1   Anatomy       2   Crossing       3   Listeners       4   Clearance       E   Refill reserve       T   Fresh targets"
+    prompt.text = "1   Anatomy       2   Crossing       3   Listeners       4   Clearance      5   Crawl     E   Refill reserve       T   Fresh targets"
     if drill==3:
         for a in subjects:
             prompt.text += "     %s / %s" % [a.state,a.cue]
@@ -145,6 +162,8 @@ func _process(_dt):
         info_panel.text = "F01    /    CLEARANCE       %s       %s PERSON       %02d / 19" % ["CROUCHED" if player.crouched else "STANDING","THIRD" if player.third_person else "FIRST",lane.step]
         result_panel.text = "%s     |     Height %.2f m     Eye %.2f m     Shot %.2f m" % [lane.notice,player.movement_shape.shape.height,player.pivot.position.y,player.shot_height()]
         prompt.text = lane.STEPS[lane.step]+"      /      4   Restart test"
+    if crawl:
+        crawl.show_progress()
     if status != "running":
         prompt.text = "DOWN    /    T to retry" if status=="down" else "PAUSED    /    Esc to resume"
 
@@ -160,7 +179,10 @@ func _unhandled_input(event):
             Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if player.active else Input.MOUSE_MODE_VISIBLE
         elif status!="paused":
             match event.keycode:
-                KEY_1, KEY_2, KEY_3, KEY_4: reset_drill(event.keycode-KEY_0)
+                KEY_1, KEY_2, KEY_3, KEY_4, KEY_5: reset_drill(event.keycode-KEY_0)
+                KEY_C, KEY_Z:
+                    if crawl:
+                        crawl.request(event.keycode)
                 KEY_T: reset_drill(drill,true)
                 KEY_E:
                     report.record("restock",{"added":72-player.reserve})

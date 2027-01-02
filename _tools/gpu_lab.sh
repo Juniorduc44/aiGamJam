@@ -6,8 +6,8 @@ r="$PWD/.verification/graphics"
 game="$PWD/experiments/e01-survival-loop/game"
 mode=${1:-capture}
 case "$mode" in
-    capture|input|clearance|fight|evade|benchmark|vulkan) ;;
-    *) echo 'Usage: bash _tools/gpu_lab.sh [capture|input|clearance|fight|evade|benchmark|vulkan]' >&2; exit 2 ;;
+    capture|input|crawl|clearance|fight|evade|benchmark|vulkan) ;;
+    *) echo 'Usage: bash _tools/gpu_lab.sh [capture|input|crawl|clearance|fight|evade|benchmark|vulkan]' >&2; exit 2 ;;
 esac
 if [[ ! -x "$r/x11/Xvfb" || ! -x "$r/vgl/opt/VirtualGL/bin/vglrun" || ! -f "$r/nvidia/nvidia_icd.json" ]]; then
     echo 'Missing private runtime. See setup/graphics.md.' >&2
@@ -51,22 +51,35 @@ case "$mode" in
 esac
 log="$out/run.log"
 case "$mode" in
-    input|clearance)
+    input|crawl|clearance)
         "${cmd[@]}" res://range/bay.tscn >"$log" 2>&1 &
         child=$!
         window=$(timeout 15 xdotool search --sync --onlyvisible --pid "$child" | tail -1)
         xdotool windowfocus "$window"
         sleep 2
-        if [[ "$mode" == clearance ]]; then
+        if [[ "$mode" == clearance || "$mode" == crawl ]]; then
             tap_key() { xdotool key "$1"; sleep .2; }
             hold_key() { xdotool keydown "$1"; sleep "$2"; xdotool keyup "$1"; sleep .2; }
-            tap_key 4
-            hold_key w .85; hold_key s .32; hold_key c .75
-            hold_key w 1.8; tap_key c; tap_key v; hold_key s 1.48
-            tap_key c; tap_key c; tap_key t
-            hold_key w .9; tap_key c; tap_key Escape; tap_key Escape
-            hold_key w 1.1; tap_key c; tap_key c
-            hold_key w 2.1; tap_key c; hold_key w .8
+            if [[ "$mode" == crawl ]]; then
+                tap_key 5; tap_key z; tap_key c; tap_key z
+                hold_key a .45
+                xdotool mousemove_relative -- 55 0
+                sleep .2
+                xdotool mousemove_relative -- -55 0
+                sleep .2
+                hold_key d .45; hold_key s .35; tap_key v
+                hold_key w 3.7; tap_key c; tap_key z
+                hold_key w 2.9; tap_key z; tap_key z
+                xdotool keydown w; sleep .4; tap_key t; xdotool keyup w
+            else
+                tap_key 4
+                hold_key w .85; hold_key s .32; tap_key c
+                hold_key w 1.8; tap_key c; tap_key v; hold_key s 1.48
+                tap_key c; tap_key c; tap_key t
+                hold_key w .9; tap_key c; tap_key Escape; tap_key Escape
+                hold_key w 1.1; tap_key c; tap_key c
+                hold_key w 2.1; tap_key c; hold_key w .8
+            fi
         else
             xdotool click --repeat 2 --delay 80 1
             sleep .5
@@ -84,6 +97,8 @@ case "$mode" in
         python3 _tools/evaluate_logs.py "$out" | tee "$out/evaluation.txt"
         if [[ "$mode" == clearance ]]; then
             grep -q "F01_steps 19/19" "$out/evaluation.txt"
+        elif [[ "$mode" == crawl ]]; then
+            grep -q "F02_checks 14/14" "$out/evaluation.txt"
         else
         python3 - "$out" <<'PY'
 import json, pathlib, sys, zipfile

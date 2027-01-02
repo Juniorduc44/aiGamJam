@@ -4,7 +4,9 @@
 
 [Foundation plan](../foundation-plan.md) · [Review F8 exports](../../analysis/CONTEXT.md) · [First session findings](../../analysis/range-review.md)
 
-## Try four drills
+## Try five drills
+
+**5 · Crawl.** [Prone movement and clearance](crawl.md). Tap Z to lie down or stand, C to crouch.
 
 **4 · Clearance.** [Playable crouch checklist and results](clearance.md). C toggles posture here only.
 

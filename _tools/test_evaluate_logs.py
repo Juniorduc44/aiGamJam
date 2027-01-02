@@ -76,6 +76,17 @@ class LogChecks(unittest.TestCase):
             with self.assertRaises(logs.Invalid):
                 logs.check_clearance([start, dict(type=kind, drill=4, data=data)], {}, [])
 
+    def test_crawl_partial_and_invalid_block(self):
+        standing = dict(prone=False, low=False, z=8)
+        start = dict(type="crawl_start", drill=5, data=standing)
+        metrics, notes = {}, []
+        logs.check_crawl([start], metrics, notes)
+        self.assertEqual(metrics["F02_checks"], "0/14")
+        self.assertIn("deny_up", notes[0])
+        bad = dict(before=standing, after=dict(standing, z=7), allowed=False)
+        with self.assertRaises(logs.Invalid):
+            logs.check_crawl([start, dict(type="crawl_request", drill=5, data=bad)], {}, [])
+
     def test_cli(self):
         def run(code):
             result = subprocess.run([sys.executable, logs.__file__, str(self.root), "--json"],

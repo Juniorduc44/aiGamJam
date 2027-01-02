@@ -9,6 +9,8 @@ var last := "Aim at the chest or either leg"
 var model_id := "dead-signal/range/pistol/v1".sha256_text()
 var copies := []
 var slot := 0
+var standing_shape: CapsuleShape3D
+var crawl_box := BoxShape3D.new()
 var pending := false
 var art := "TRAINER"
 var fallback_slide: Node3D
@@ -17,6 +19,8 @@ var slide_home := Vector3.ZERO
 
 func _ready():
     super()
+    standing_shape = movement_shape.shape
+    crawl_box.size = Vector3(.86,.54,2.06)
     for i in 2:
         copies.append({"id":(model_id + Crypto.new().generate_random_bytes(32).hex_encode()).sha256_text(),"mag":12})
     for child in model.get_children():
@@ -102,15 +106,27 @@ func begin_reload() -> bool:
 func finish_reload():
     var before := ammo
     super()
+    standing_shape = movement_shape.shape
+    crawl_box.size = Vector3(.86,.54,2.06)
     copies[slot].mag = ammo
     get_parent().report.record("reload_finish",{"loaded":ammo-before})
     get_parent().report.audio.cue("lock")
     last = "Loaded %d rounds" % (ammo-before)
 
 func _unhandled_input(event):
-    if crouched and event.is_action_pressed("dash"):
+    if (crouched or prone) and event.is_action_pressed("dash"):
         return
+    var old_yaw := yaw
     super(event)
+    if prone and yaw != old_yaw:
+        var angle := yaw-old_yaw
+        var count := ceili(absf(angle)/.025)
+        for i in range(1,count+1):
+            if not fits_flat(old_yaw+angle*i/count):
+                yaw = old_yaw
+                rotation.y = yaw
+                get_parent().crawl.note = "Turn blocked   /   Move away from the wall"
+                break
     if active and event.is_action_pressed("fire"):
         pending = true
 
@@ -124,7 +140,9 @@ func _physics_process(dt):
         try_fire()
     var dist := Vector2(position.x-start.x,position.z-start.z).length()
     body.animate(dist,dt)
-    if crouched:
+    if prone:
+        body.crawl_pose(dist)
+    elif crouched:
         body.bend_knees()
     if not third_person:
         camera.fov = 54 if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) else 82
@@ -186,9 +204,16 @@ func trace(start: Vector3, end: Vector3) -> Dictionary:
     return get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(start,end,1|8))
 
 func shot_height() -> float:
+    if prone:
+        return .30
     return .86 if crouched else 1.43
 
 func apply_pose(low: bool):
+    if prone:
+        prone = false
+        movement_shape.shape = standing_shape
+        model.transform = Transform3D.IDENTITY
+        body.animate(0,0)
     crouched = low
     dash_left = 0
     movement_shape.shape.height = 1.40 if low else 1.75
@@ -196,20 +221,20 @@ func apply_pose(low: bool):
     body.set_low(low)
     set_view(third_person)
 
-func can_rise() -> bool:
+func can_rise(to_crouch := false) -> bool:
     # Reserve the visible head height plus 2 cm. Lift the bottom off the floor.
     var test := PhysicsShapeQueryParameters3D.new()
     var cap := CapsuleShape3D.new()
-    cap.radius = movement_shape.shape.radius
-    cap.height = 1.89
+    cap.radius = standing_shape.radius
+    cap.height = 1.40 if to_crouch else 1.89
     test.shape = cap
-    test.transform = Transform3D(Basis.IDENTITY,global_position+Vector3.UP*.965)
+    test.transform = Transform3D(Basis.IDENTITY,global_position+Vector3.UP*(cap.height/2+.02))
     test.collision_mask = 1
     return get_world_3d().direct_space_state.intersect_shape(test,1).is_empty()
 
 func pose() -> Dictionary:
-    return {"low":crouched,"view":3 if third_person else 1,"feet":position.y,
-        "x":position.x,"z":position.z,"height":movement_shape.shape.height,
+    return {"prone":prone,"low":crouched,"view":3 if third_person else 1,"feet":position.y,
+        "x":position.x,"z":position.z,"height":.54 if prone else movement_shape.shape.height,
         "eye":pivot.position.y,"camera_y":camera.global_position.y,
         "shot_y":shot_height(),"yaw":yaw,"ammo":ammo}
 
@@ -217,3 +242,20 @@ func pose() -> Dictionary:
 func guide_stop() -> bool:
     var lane = get_parent().lane
     return lane != null and lane.step in [4,5,15,17] and Input.is_action_pressed("move_forward")
+
+func fits_flat(angle: float) -> bool:
+    var query := PhysicsShapeQueryParameters3D.new()
+    query.shape = crawl_box
+    query.collision_mask = 1
+    query.transform = Transform3D(Basis(Vector3.UP,angle),global_position+Vector3.UP*.28)
+    return get_world_3d().direct_space_state.intersect_shape(query,1).is_empty()
+
+func lie_down():
+    apply_pose(false)
+    prone = true
+    movement_shape.shape = crawl_box
+    movement_shape.position.y = .27
+    model.rotation.x = -PI/2
+    model.position = Vector3(0,.265,.94)
+    body.crawl_pose(0)
+    set_view(third_person)

@@ -278,3 +278,10 @@ func set_low(low: bool):
             parts[side+" shin"].position = Vector3(0,-.565,0)
     if low:
         bend_knees()
+
+func crawl_pose(distance: float):
+    var stroke := sin(stride)*.12 if distance>.0001 else 0.0
+    for side in ["left","right"]:
+        var sign_x := 1 if side == "left" else -1
+        joints[side+" leg"].rotation.x = sign_x*stroke
+        joints[side+" arm"].rotation.x = -.12+sign_x*stroke

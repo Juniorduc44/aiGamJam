@@ -4,10 +4,10 @@ const LOW := Color("#ed993c")
 const HIGH := Color("#46cec3")
 var roof: StaticBody3D
 
-func build(bay):
+func build(bay, crawl := false):
     for low in [true,false]:
         var z := 3.0 if low else -2.0
-        var h := 1.50 if low else 2.55
+        var h := (.78 if crawl else 1.50) if low else 2.55
         var depth := 4.0 if low else .60
         var tint := LOW if low else HIGH
         var top = bay._solid(Vector3(0,h+.25,z),Vector3(3.2,.5,depth),Color("#223337"))
@@ -15,7 +15,7 @@ func build(bay):
         if low:
             roof = top
         bay._mesh_box(top,Vector3(0,-.22,depth/2),Vector3(3.2,.06,.03),tint,true)
-        var label = bay._label3d(top,"C   /   LOW    1.50 m" if low else "STAND    2.55 m",Vector3(0,.03,depth/2+.03),tint)
+        var label = bay._label3d(top,("Z   /   CRAWL    0.78 m" if crawl else "C   /   LOW    1.50 m") if low else "STAND    2.55 m",Vector3(0,.03,depth/2+.03),tint)
         label.pixel_size = .006
         label.billboard = BaseMaterial3D.BILLBOARD_DISABLED
         for side in [-1,1]:

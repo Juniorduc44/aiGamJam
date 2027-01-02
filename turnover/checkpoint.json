@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Separate F01 observations across retries and allow tap to crouch",
-  "snapshot_sha256": "3968874dddd5ec8ace8089ae31488d691a1f80a422c9067b6cb2dc2cc46d156d",
-  "turnover_sha256": "3ca64937fee268da53ffecfc13f0a96fe9a362d5a0bd7f0323f39062ea085074"
+  "reason": "Add F02 prone and crawling drill with independent action checks and NVIDIA replay",
+  "snapshot_sha256": "c998ae37178b748dbb7be3666a25d91994c99013cd3ce5068b84b40f2be87884",
+  "turnover_sha256": "aed9ec6272c9c4dd44a2caa949525243791a935e8cacd694aefc1a81f3c7cb1f"
 }

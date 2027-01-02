@@ -34,6 +34,10 @@ If Godot isn't on your PATH, the [launcher](play.sh) also checks `$HOME/Download
 
 ## Firing range
 
+**5 · Crawl** — [Try the 14 prone checks](experiments/e02-range/crawl.md). T keeps progress.
+
+![Third-person crawl test](experiments/e02-range/crawl.png)
+
 **4 · Clearance** — [Follow the crouch checklist](experiments/e02-range/clearance.md). Save F8 at 19/19.
 
 ![Low and high gates in the clearance lane](experiments/e02-range/clearance.png)

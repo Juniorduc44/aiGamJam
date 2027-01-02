@@ -99,6 +99,66 @@ def check_clearance(events, metrics, findings):
                     else f"NOT_TESTED — F01 next step {step+1} {F01[step]}")
 
 
+CRAWL = "stand_flat flat_low low_flat left right back turn view enter deny_low deny_up exit stand reset".split()
+
+
+def check_crawl(events, metrics, findings):
+    done = set()
+    started = entered = moving = False
+    request = None
+    for e in events:
+        if e.get("drill") != 5:
+            continue
+        kind, d = e["type"], e["data"]
+        if kind == "crawl_reset":
+            moving = d["pose"]["prone"] and d["speed"] > .2
+        if kind == "crawl_start":
+            started, entered, request = True, False, None
+            require(not d["prone"] and not d["low"] and d["z"] == 8, "Bad crawl spawn")
+        if kind == "crawl_request":
+            request = d
+            a, b = d["before"], d["after"]
+            if d["allowed"]:
+                require((b["prone"], b["low"]) == (d["target"] == "flat", d["target"] == "low")
+                        and a["feet"] == b["feet"], "Unexpected posture after transition")
+                if b["prone"]:
+                    entered = False
+            else:
+                require(a == b, "Obstruction changed posture or equipment")
+        if kind != "crawl_check":
+            continue
+        task = d["task"]
+        require(started and task in CRAWL, "Unknown crawl check")
+        prone = task not in ("flat_low", "stand", "reset")
+        require(d["prone"] == prone and d["low"] == (task == "flat_low"), "Wrong pose for " + task)
+        if prone:
+            require(abs(d["height"]-.54)<.001 and abs(d["shot_y"]-.30)<.001, "Wrong prone height")
+        dx, dz = d["travel"]
+        under = abs(d["x"]) < 1.45 and 1.35 < d["z"] < 4.65
+        checks = {"left": dx < -.25, "right": dx > .25, "back": dz > .25,
+                  "turn": abs(d["turn"]) > .08, "view": d["view"] != d["start_view"],
+                  "enter": under, "exit": entered and d["z"] < -.1 and abs(d["x"]) < 1.4,
+                  "reset": moving and d["z"] == 8}
+        if task in checks:
+            require(checks[task], "Missing evidence for " + task)
+        else:
+            target = {"stand_flat":"flat", "low_flat":"flat", "flat_low":"low",
+                      "deny_low":"low", "deny_up":"stand", "stand":"stand"}[task]
+            denied = task.startswith("deny")
+            require(request and request["target"] == target and request["allowed"] != denied
+                    and (not denied or under), "Missing transition for " + task)
+            old = request["before"]
+            require(old["prone"] if target != "flat" else old["low"] == (task == "low_flat"),
+                    "Wrong starting pose for " + task)
+        done.add(task)
+        if task == "enter":
+            entered = True
+    if started:
+        metrics["F02_checks"] = f"{len(done)}/{len(CRAWL)}"
+        missing = [name for name in CRAWL if name not in done]
+        findings.append("NOT_TESTED — F02 " + ", ".join(missing) if missing else "PASS — F02 recorded actions")
+
+
 def check_range(events, state, archive, metrics, findings):
     actions = [e for e in events if e["type"] in ("shot", "rejected")]
     incoming = [e["data"] for e in events if e["type"] == "incoming"]
@@ -150,7 +210,8 @@ def check_range(events, state, archive, metrics, findings):
                    reloading=reasons["Reloading"], incoming=len(incoming),
                    completed_reloads=sum(e["type"] == "reload_finish" for e in events))
     check_clearance(events, metrics, findings)
-    if "F01_steps" in metrics and not actions:
+    check_crawl(events, metrics, findings)
+    if ("F01_steps" in metrics or "F02_checks" in metrics) and not actions:
         return
     for number, name in enumerate(("Anatomy", "Crossing", "Listeners"), 1):
         metrics[name + "_shots"] = drills[number]
