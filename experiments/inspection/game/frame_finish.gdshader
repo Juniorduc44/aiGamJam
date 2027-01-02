@@ -75,7 +75,9 @@ void fragment() {
     slope.y += sign(p.z) * (0.29 * rim + p.z * sign(p.z) * 0.28 * (field + foot));
     // Optional study. Let the inner panel roll into the existing edge.
     // Limit the gradient to the top and filter the grain at a distance.
-    if (crown_review && field > 0.0) {
+    vec3 up = normalize((VIEW_MATRIX * MODEL_MATRIX * vec4(0.0,1.0,0.0,0.0)).xyz);
+    float detail = field * smoothstep(.60,.95,n.y) * smoothstep(.02,.38,dot(up,VIEW));
+    if (crown_review && detail > 0.0) {
         float roll = smoothstep(-0.14, -0.045, crown.x);
         float inner = band(crown.x + 0.087, 0.010, aa) * resolve;
         vec2 cell = floor(p.xz * 86.0);
@@ -83,9 +85,9 @@ void fragment() {
         h += dot(h, h.yzx + 33.33);
         float fleck = (fract((h.x + h.y) * h.z) - .5)
                     * (1.0 - smoothstep(.007, .019, pixel));
-        color *= 1.0 + field * (.18 - .32 * roll + .16 * inner + .17 * fleck);
-        slope += field * (.27 * roll * crown.yz + vec2(0.0, p.z * .32));
-        grain += field * fleck;
+        color *= 1.0 + detail * (.18 - .32 * roll + .16 * inner + .094 * fleck);
+        slope += detail * (.27 * roll * crown.yz + vec2(0.0, p.z * .32));
+        grain += detail * fleck;
     }
     vec3 tilt = normalize((VIEW_MATRIX * MODEL_MATRIX * vec4(1.0, 0.0, 0.0, 0.0)).xyz) * slope.x
               + normalize((VIEW_MATRIX * MODEL_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz) * slope.y;

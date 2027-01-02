@@ -59,3 +59,7 @@ Owner reported liking BZ01 and requested character customization and saved uniqu
 - Blood status unchanged: VM-verified reference idle, native compiler unavailable. Existing original procedural rig remains stylized; true continuous skinned mesh and native Blood validation remain next phases. No merging into main.
 
 [BZ02 worker](worker.md) is a separate GLB trial. Start with `bash play.sh --worker`.
+
+## Native evidence · 2 January 2027
+
+[Linux run](https://github.com/Juniorduc44/aiGamJam/actions/runs/53316162988) on [ee5c57e](https://github.com/Juniorduc44/aiGamJam/commit/ee5c57e49defccf52237cde306b67baf52304daa30ba639145c1287d207b38ff) supersedes the earlier Clang blocker for BZ01c. The [pinned workflow](../../.github/workflows/pose.yml) verified the Linux compiler archive before executing [the rebuild](../../rebuild-blood.sh). Four tests passed on each of the VM and native paths, lint reported zero findings, and the native output matched all 120 rows of [idle.csv](game/idle.csv) byte for byte. SHA-256 `faefe323a97fcec33db833ac5f12ad8c84f35330dfd13452e0c5a929c15f485e`. The committed data remains the original reference fixture. Its display label now records both checks. No compiler is required to play it.

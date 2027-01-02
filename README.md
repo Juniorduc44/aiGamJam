@@ -146,7 +146,7 @@ bash rebuild-blood.sh
 
 The launcher runs anatomy, pose, appearance, all hash fields, duplicate identity, per-region IDs, save/load, tamper rejection and separate-process persistence checks using an isolated temporary profile. Independent Python SHA-256 cross-check also passed on a generated fixture. The X11 capture run saved two characters and restored a verified record via the library.
 
-Blood 0.0.30 is pinned. The existing idle pose generator type-checks and passed four VM tests, including comparison of every reference CSV row. Native generation requires Clang 16+ and remains unverified/blocked in this environment. Playback uses the VM-verified reference fixture and labels it accordingly. Editor and identity hashing use Godot; no runtime Blood integration or state proof is claimed.
+Blood 0.0.30 is pinned. The existing idle pose generator type-checks and passed four VM tests, including comparison of every reference CSV row. The [Linux native check](experiments/blood-zombie/CONTEXT.md#native-evidence--2-january-2027) matched the entire fixture. Playback uses the original verified CSV. Editor and identity hashing use Godot; no runtime Blood integration or state proof is claimed.
 
 ## Next iteration
 

@@ -59,3 +59,24 @@ Protect all 13 fixed default images, including the control. Inspect the candidat
 Self-review · The broad side is lighter and the front and rear grooves are visible under the second light. The top edge is quite bright at this angle. The label remains readable. The shader approximates a studio reflection with a small additive term. Review under other environments before using it in a game. Keep this pass optional. The fresh Godot run changed only the six relevant studio views and two motion assemblies. All 95 protected views were byte-identical. The archived baseline used as a fake candidate correctly failed the required-change test.
 
 [Cached rerun](https://github.com/Juniorduc44/aiGamJam/actions/runs/53315731096) · All 103 P1 images matched S1 byte for byte, including the grid and both motion samples. Both interaction suites passed. During F1 setup the dry run initially tried to read a headless texture when only CROWN_OUT was set. The corrected script checks all 25 views without requesting pixels in headless mode.
+
+## Iteration record · C1
+
+[ee5c57e](https://github.com/Juniorduc44/aiGamJam/commit/ee5c57e49defccf52237cde306b67baf52304daa30ba639145c1287d207b38ff) · Six abstract display miniatures in the optional grid share the same box or bent strip. Their [original pictures and names](parts02.md#piece-ledger) are the design reference, with no mechanical accuracy target. Each is an isolated artistic study. Keep their names, home transforms, scale convention, child counts and total source triangle count. No moving interfaces or gameplay behavior. Use the same 1280 × 720 Godot harness as S1 and retain the original detail at each corner. Require visible change in both angles for each study, with no changes to the assembly, motion, Frame 19 or the other 36 isolated pieces relative to F1. The grid may change.
+
+| Gallery cell | Visual defect | Intended correction |
+|---|---|---|
+| 28 | Bright white strip | Broader satin reflection and tapered end |
+| 35 | Three rectangular masses | Sloping shoulders around a darker center |
+| 36 | Two stacked boxes | Slanted overlapping silhouettes and a charcoal finish |
+| 37 | Flat reflection overwhelms the side | Softer blue-gray facets with a rounded accent |
+| 39 | Duplicated shape and white glare | Low curved silhouette and brushed graphite |
+| 40 | Uniform block | Swept contrasting cap over a tapered dark base |
+
+Review both projections separately. Reject cropped outlines, loss of labels, conspicuous gaps and unintended changes to surrounding pieces. These original miniatures remain abstract representations.
+
+### F1 rejection and F2 correction target
+
+The [first run](https://github.com/Juniorduc44/aiGamJam/actions/runs/53316048230) produced all 113 images. The [top](views/review03/f1/high.png) gained a more defined center. Four low and lower views were identical. The [side](views/review03/f1/side.png) and its alternate each changed one pixel at (439,73) where the upper bevel met the silhouette. ImageMagick AE returned 1 on both pairs. [Manifest](views/review03/f1/manifest.txt). The strict comparison rejected this candidate.
+
+F2 uses the same baseline, target, rights, lighting and checks as F1. Limit the extra roughness and shading to the upward face and fade the detail at grazing angles. Reduce the bright grain visible in the F1 close crop. Keep the original zero-pixel tolerance. Compare C1 against F1 separately for all non-frame grid cells and use S1 as the motion control.

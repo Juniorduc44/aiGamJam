@@ -80,4 +80,4 @@ jobs:
       - name: Check declared changes against 103 archived views
         run: |
           set -o pipefail
-          python3 _tools/inspection_delta.py "$RUNNER_TEMP/shots" "$RUNNER_TEMP/finish" --pieces 0 --crown "$RUNNER_TEMP/crown" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 _tools/inspection_delta.py "$RUNNER_TEMP/shots" "$RUNNER_TEMP/finish" --pieces 0 27 34 35 36 38 39 --crown "$RUNNER_TEMP/crown" | tee -a "$GITHUB_STEP_SUMMARY"

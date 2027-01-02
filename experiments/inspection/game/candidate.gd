@@ -214,14 +214,29 @@ func build():
             if i==11: block(.2,0,0,.065,.31,.28,rubber)
             if i==5: rod(-.15,0,0,.17,.08,silver)
         elif i in [7,16,18]:
-            profile([Vector2(-.59,-.11),Vector2(-.51,.11),Vector2(.23,.11),Vector2(.39,.29),Vector2(.56,.24),Vector2(.36,-.11)],.12,.03,silver)
-            if i==7: block(-.48,.11,0,.18,.31,.28,steel)
-            if i==16: block(.42,-.16,0,.18,.56,.17,edge).rotation.z=.20
-            if i==18: block(-.78,-.09,0,.62,.12,.14,steel).rotation.z=.22
+            # Distinct abstract study silhouettes. These pieces remain grid only.
+            var ribbon := {
+                7: [Vector2(-.59,-.06),Vector2(-.48,.08),Vector2(.19,.15),Vector2(.41,.29),Vector2(.56,.19),Vector2(.28,-.11)],
+                16: [Vector2(-.59,-.07),Vector2(-.37,.12),Vector2(.17,.12),Vector2(.36,.29),Vector2(.56,.16),Vector2(.33,-.11)],
+                18: [Vector2(-.59,-.10),Vector2(-.47,.07),Vector2(.12,.13),Vector2(.45,.29),Vector2(.56,.15),Vector2(.28,-.11)]
+            }
+            var tint := {7:"69727b",16:"636f81",18:"505c69"}
+            profile(ribbon[i],.12,.065,finish(tint[i],.42,.56))
+            if i==7: block(-.48,.11,0,.18,.31,.28,steel,.062)
+            if i==16: block(.42,-.16,0,.18,.56,.17,edge,.069).rotation.z=.20
+            if i==18: block(-.78,-.09,0,.62,.12,.14,steel,.047).rotation.z=.22
+        elif i==14:
+            profile([Vector2(-.42,-.10),Vector2(-.34,.145),Vector2(.34,.145),Vector2(.42,-.10)],.42,.076,steel)
+            for sign_x in [-1,1]:
+                var shoulder := [Vector2(-.085,-.145),Vector2(-.056,.10),Vector2(.065,.145),Vector2(.085,-.145)]
+                for k in shoulder.size(): shoulder[k].x *= sign_x
+                profile(shoulder,.42,.052,finish("55616b",.49,.50),Vector3(sign_x*.32,.17,0))
+        elif i==15:
+            profile([Vector2(-.42,-.11),Vector2(-.32,.145),Vector2(.42,.10),Vector2(.34,-.145)],.42,.095,rubber)
+            profile([Vector2(-.21,-.16),Vector2(-.23,.19),Vector2(.23,.18),Vector2(.13,-.195)],.36,.089,finish("374049",.14,.58),Vector3(.16,-.26,0))
+        elif i==19:
+            profile([Vector2(-.42,-.085),Vector2(-.32,.145),Vector2(.42,.11),Vector2(.33,-.145)],.42,.083,rubber)
+            profile([Vector2(-.335,-.054),Vector2(-.21,.07),Vector2(.335,.043),Vector2(.27,-.07)],.27,.045,edge,Vector3(-.07,.17,.03)).rotation.z=.13
         else:
-            block(0,0,0,.84,.29,.42,steel if i==14 else rubber,.058)
-            if i==14:
-                for x in [-.32,.32]: block(x,.17,0,.17,.29,.42,edge)
-            if i==15: block(.16,-.26,0,.46,.39,.36,frame)
-            if i==19: block(-.07,.17,.03,.67,.14,.27,edge).rotation.z=.13
+            block(0,0,0,.84,.29,.42,rubber,.058)
             if i==21: rod(0,.19,0,.065,.15,steel,1)

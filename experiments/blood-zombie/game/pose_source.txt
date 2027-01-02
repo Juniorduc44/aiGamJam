@@ -1,1 +1,1 @@
-REFERENCE FIXTURE / Blood VM verified
+REFERENCE FIXTURE / Blood 0.0.30 VM + native verified

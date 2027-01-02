@@ -1,8 +1,8 @@
 # Current state
 
-**2 January 2027 · experimental** · [Previous revision c4f75fdf](https://github.com/Juniorduc44/aiGamJam/commit/c4f75fdfa0cb766c528f6eda755b2f1b2188ded8cc0a594ae11b8485ece2d25f) · [Iteration log and plan](../experiments/inspection/review03.md)
+**2 January 2027 · experimental** · [Previous revision ee5c57e4](https://github.com/Juniorduc44/aiGamJam/commit/ee5c57e49defccf52237cde306b67baf52304daa30ba639145c1287d207b38ff) · [Iteration log and plan](../experiments/inspection/review03.md)
 
-F1 graphics review is running. The independent zombie pose workflow checks the pinned Linux compiler digest, VM and native tests and exact CSV equality. Verified shell syntax and the 120-row Python fixture locally. Native status remains open until runner evidence arrives. Keep the existing label until verified.
+The independent native Blood run passed all 120 rows. The first crown review changed one protected pixel on each side shot and was rejected. F2 narrows the treatment. C1 revises six optional display silhouettes. Both preserve the triangle budget. The headless suite passed. Verify the 113 images and inspect each changed study. Owner review and hardware timing remain open.
 
 ## Skeleton sync record
 

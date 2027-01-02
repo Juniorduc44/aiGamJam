@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Verify pinned Blood native output against the full zombie idle fixture on Linux",
-  "snapshot_sha256": "c92fb9ed31da9ae71b184f1264d5c16429d025f63c08904adb869b939d751650",
-  "turnover_sha256": "75e0706ed421a9f72595e70a2112acc4e2ca02486887f78280b13df6089ed7d3"
+  "reason": "Protect side views during top shading and revise six display studies with native pose evidence",
+  "snapshot_sha256": "a0788025a17c2b293dcbdedb1384af7b098ab3c4f0fd4545341f47395fe40903",
+  "turnover_sha256": "f449b34032db290ede573a5d4028f0e7b621cae2a5c2b79658843c005ec100ac"
 }
