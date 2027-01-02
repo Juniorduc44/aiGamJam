@@ -1,5 +1,7 @@
 # Current state
 
+**Graphics retest · experimental.** The [88-image run](https://github.com/Juniorduc44/aiGamJam/actions/runs/53276835682) passed. Visual inspection caught swap clipping and overly large alternate captures. Retest the corrected framing before promotion.
+
 **2027-01-02 · Inspection validation 03.** GitHub job 53276687045 failed to fetch the 64-character ref via checkout v4. The retry uses native Git branch negotiation and verifies HEAD before testing. [Test results and display limits](../experiments/inspection/parts02.md). Godot event routing exposed a lost F8 message, fixed and retested. Run `bash preview-glock.sh --graphics` on a desktop or verify the graphics CI result. Keep review art isolated. Prior experimental head 7a3d787a6cd7ca6d720b319f1598fb78bc8897726683e4573a10f6679322b37c.
 
 **2027-01-02 · Parts review 02 · experimental only.** Use `bash preview-glock.sh --motion` for the separate review model. [Controls, evidence and per-piece ledger](../experiments/inspection/parts02.md). Default and fitted frame views stay unchanged. Headless tests passed. Live window and visual acceptance remain open. The fitted frame sets the minimum standard. Next, review the slide finish against that standard before promotion.

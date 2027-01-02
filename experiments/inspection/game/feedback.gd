@@ -52,6 +52,9 @@ func _process(delta):
     var shift := smoothstep(0.,.13,t)*(1.-smoothstep(.13,.49,t)) if active=="pulse" else 0.
     var dip := sin(PI*t)*sin(PI*t) if active=="swap" else 0.
     var travel := smoothstep(.08,.44,t)*(1.-smoothstep(.56,.92,t)) if active=="swap" else 0.
+    # Keep the full gesture within the central canvas at the default zoom.
+    s.camera.size *= 1.0 + .49*dip
+    s.camera.position.y -= 1.65*dip
     var basis := Basis(Vector3.RIGHT,s.pitch)*Basis(Vector3.UP,s.yaw)
     var tilt := basis*Basis(Vector3.BACK,-.112*kick+.096*dip)*basis.inverse()
     for piece in s.model.pieces:

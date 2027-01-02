@@ -35,7 +35,7 @@ jobs:
           bash preview-glock.sh --check
           export REVIEW_IMAGES="$RUNNER_TEMP/shots"
           mkdir "$REVIEW_IMAGES"
-          timeout 600 xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT_BIN" --display-driver x11 --rendering-driver opengl3 --audio-driver Dummy --fixed-fps 60 --path experiments/inspection/game --script res://review_test.gd 2>&1 | tee "$RUNNER_TEMP/review.log"
+          timeout 600 xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT_BIN" --disable-render-loop --display-driver x11 --rendering-driver opengl3 --audio-driver Dummy --fixed-fps 60 --path experiments/inspection/game --script res://review_test.gd 2>&1 | tee "$RUNNER_TEMP/review.log"
           grep -qx 'REVIEW_FAILURES=0' "$RUNNER_TEMP/review.log"
           ! grep -q 'ERROR:' "$RUNNER_TEMP/review.log" || exit 1
           cd "$REVIEW_IMAGES"

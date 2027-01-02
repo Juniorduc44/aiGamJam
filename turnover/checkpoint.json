@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Use native Git negotiation for the experimental graphics runner",
-  "snapshot_sha256": "ad6a7b67f7c20bf3431f50dc116798eb5c5f3309b6922b157bde85e1fae00a95",
-  "turnover_sha256": "88309732c3348ab02f23893210621f913ae1db3ecb00862b994952437191147c"
+  "reason": "Keep the swap and tall review views inside the inspection canvas",
+  "snapshot_sha256": "49030f7a124ceabb0f04aa446fa6e8d8d95b839a0410ab707aef876097620507",
+  "turnover_sha256": "ddea69c1f37dd10aa65b2ae0abd53525aad9ba2e376701b9f80d848a285691fa"
 }
