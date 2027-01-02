@@ -1,0 +1,21 @@
+# EXTRACTION — January 2 playtest handoff
+
+Status: requirements captured; implementation, tests and deployment pending. Submission horizon: 27 days as reported by owner. Continue from browser-edition; read START_HERE.md and applicable workflow/SOP before changes. Preserve existing functionality and public scores.
+
+## Immediate gameplay
+- Swap game damage values: rifle 52, pistol 38; headshot multiplier 4. Cap zombie HP at 152 (wave five); thereafter scale horde population, not health. Tune multiplier and simultaneous active counts with performance tests; target larger hordes (50–80 discussed, not a fixed cap).
+- Four directional armor slots (front/rear/left/right), 25 points each; small independent shield icons, no armor bar. Pickups start wave 3, auto-equip on contact. Protected direction loses 5 armor per hit, no health damage; unprotected direction loses 9 health. Constant across waves. One pickup repairs one damaged equipped shield first; only if none damaged, fill one empty slot. No spillover or simultaneous repair/expansion. Decide deterministic tie/slot order and document it; test broken directions and full inventory.
+- Preserve three-second countdown, wave and total kills, two-case weapon tradeoff, medkit XP progression and settings.
+
+## Leaderboard
+- Independent global rank beside each displayed statistic; golden #1. Clicking statistic opens its own sorted board; first-place username gold only in that category. Define metric direction, ties, eligibility and whether best per metric or best-run snapshot; document decisions and avoid double counting.
+- Share achievement image with public username, rank, metric, date, branding and game URL; native sharing where supported, PNG and copy-link fallback. No private credential data.
+- Dedicated Passwordless Leaderboard Access screen for unregistered players entering leaderboard; explain passkey and upcoming device prompt before invoking it. Username field, compact Continue button, returning-player sign-in and skip/browse public board. Guest play remains available.
+- Verify real device passkey registration and cross-browser public persistence; earlier virtual-authenticator tests are not proof of physical-device flow. Preserve username uniqueness and existing records.
+
+## Exploratory / not finalized
+- Composite clubs mixing normalized kills, survival time and precision; illustrative 1000-point formula only, not approved thresholds. Avoid duplicate accuracy metrics, minimum sample sizes, exploit testing, version qualification standards and reevaluate if standards change.
+- Encrypted case contents, evidence/key fragments, branching intelligence access tree, revisitable levels, voluntary extraction risk, technological conspiracy story. Back burner until submission-critical work is stable.
+
+## Completion gates
+Read existing project workflow and source; establish baseline; implement in small checkpoints; add unit, integration, browser regression and load/performance tests; verify UI and public persistence; document results, screenshots, commits and blockers. Publish only verified build to existing public site when deployment capability is available. Do not claim completion with pending tests or unverified deployment. Resume from first unresolved gate; no restart required.
