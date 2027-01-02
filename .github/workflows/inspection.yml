@@ -13,9 +13,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
+      - name: Clone public experimental and verify the triggering revision
+        run: |
+          git clone --branch experimental --depth 1 --single-branch "https://github.com/$GITHUB_REPOSITORY.git" .
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Verify Godot 4.8 and install virtual display
         run: |
           sudo apt-get update

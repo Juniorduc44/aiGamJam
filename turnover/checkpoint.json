@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Run event regression, repair snapshot feedback and add graphical evidence capture. Keep promotion blocked on actual visual evidence.",
-  "snapshot_sha256": "c92947030f25cbb4ef1d0d37ae5e70937b8c383084902fcec2a5ca9e80ad4aff",
-  "turnover_sha256": "9b5a2d6ac511669c2bf54804169df64b5d332b409eb4b708ac171e58304a95e3"
+  "reason": "Use native Git negotiation for the experimental graphics runner",
+  "snapshot_sha256": "ad6a7b67f7c20bf3431f50dc116798eb5c5f3309b6922b157bde85e1fae00a95",
+  "turnover_sha256": "88309732c3348ab02f23893210621f913ae1db3ecb00862b994952437191147c"
 }
