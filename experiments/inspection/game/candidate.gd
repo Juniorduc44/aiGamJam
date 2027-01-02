@@ -127,6 +127,9 @@ func build():
     coil(2.92,.119,20,.026)
     start("Frame",Vector3(0,.0,0))
     display_shell()
+    var display := part.get_node("Frame19_Studio") as MeshInstance3D
+    var finish_mat := display.get_active_material(0) as ShaderMaterial
+    finish_mat.set_shader_parameter("crown_review", true)
     start("Grip panels",Vector3(2.13,-1.15,0))
     for side in [-1,1]:
         block(0,0,side*.472,1.22,2.44,.084,rubber,.135).rotation.z=.291

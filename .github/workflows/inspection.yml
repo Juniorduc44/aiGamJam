@@ -35,10 +35,12 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           export FINISH_OUT="$RUNNER_TEMP/finish"
-          mkdir "$FINISH_OUT"
+          export CROWN_OUT="$RUNNER_TEMP/crown"
+          mkdir "$FINISH_OUT" "$CROWN_OUT"
           timeout 180 xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT_BIN" --disable-render-loop --display-driver x11 --rendering-driver opengl3 --audio-driver Dummy --fixed-fps 60 --path experiments/inspection/game --script res://finish_capture.gd 2>&1 | tee "$RUNNER_TEMP/finish.log"
-          grep -qx 'FINISH_VIEWS=15 pixels=true' "$RUNNER_TEMP/finish.log"
+          grep -qx 'FINISH_VIEWS=25 pixels=true' "$RUNNER_TEMP/finish.log"
           ! grep -q 'ERROR:' "$RUNNER_TEMP/finish.log" || exit 1
+          (cd "$CROWN_OUT" && sha256sum *.png > manifest.txt)
           cd "$FINISH_OUT"
           test "$(find . -name '*.png' | wc -l)" -eq 15
           for img in *.png; do
@@ -72,9 +74,10 @@ jobs:
           name: inspection-graphics
           path: |
             ${{ runner.temp }}/shots/
+            ${{ runner.temp }}/crown/
             ${{ runner.temp }}/review.log
           retention-days: 14
       - name: Check declared changes against 103 archived views
         run: |
           set -o pipefail
-          python3 _tools/inspection_delta.py "$RUNNER_TEMP/shots" "$RUNNER_TEMP/finish" --pieces 0 | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 _tools/inspection_delta.py "$RUNNER_TEMP/shots" "$RUNNER_TEMP/finish" --pieces 0 --crown "$RUNNER_TEMP/crown" | tee -a "$GITHUB_STEP_SUMMARY"

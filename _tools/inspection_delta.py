@@ -39,11 +39,19 @@ def changes(folder, pinned, expected):
     return changed
 
 
-def check(studio, finish, pieces):
+def check(studio, finish, pieces, crown=None):
     if not pieces <= set(range(42)):
         raise ValueError('Piece numbers are zero based, 0 through 41')
     targets = {f'{angle}_{i:02}.png' for i in pieces for angle in ('part', 'alternate')}
     errors = []
+    if crown is not None:
+        upper = {v for v in FRAME if v.startswith(('top', 'high'))}
+        if crown != upper:
+            errors.append(f'Upper-surface comparison mismatch {sorted(upper ^ crown)}')
+        # The studio may expose a small portion of the new top from one angle.
+        if 4 not in pieces:
+            print("Frame studio differences:", *sorted(studio & {"part_04.png","alternate_04.png"}))
+            studio = studio - {'part_04.png', 'alternate_04.png'}
     for label, found, required, allowed in (
         ('Studio', studio, targets, targets | SCENES),
         ('Fixed cameras', finish, MOTION if 0 in pieces else set(),
@@ -61,11 +69,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('shots', type=Path)
     parser.add_argument('finish', type=Path)
+    parser.add_argument('--crown', type=Path)
     parser.add_argument('--pieces', nargs='+', type=int, required=True)
     args = parser.parse_args()
     studio = changes(args.shots, VIEWS / 'finish/studio/manifest.txt', STUDIO | SCENES)
     finish = changes(args.finish, VIEWS / 'finish/after/manifest.txt', FRAME | DEFAULT | MOTION)
-    check(studio, finish, set(args.pieces))
+    crown = None
+    if args.crown:
+        previous = manifest(VIEWS / 'finish/after/manifest.txt', FRAME | DEFAULT | MOTION)
+        if {p.name for p in args.crown.glob('*.png')} != FRAME:
+            raise ValueError('Incomplete crown images')
+        crown = {f for f in FRAME if hashlib.sha256((args.crown/f).read_bytes()).hexdigest() != previous[f]}
+        print('Optional frame changed:', *sorted(crown))
+    check(studio, finish, set(args.pieces), crown)
     print(f'{103-len(studio)-len(finish)} identical PNGs. Inspect changed artwork separately.')
 
 

@@ -36,3 +36,26 @@ Use [asset refinement](../../quality/asset-refinement.md), [the iteration templa
 | Selection at rest | 58.16 | 0.65 |
 
 Run `godot --headless --path experiments/inspection/game --script res://profile_studio.gd`. For the original, use the same profiling script in a clean checkout of S1. The stationary cases cleared the target. Continuous orbit still recalculates positions. These figures describe one CPU run. They do not measure graphics performance. The regression now checks both static and moving ticks through the production update path.
+
+## Iteration record · F1
+
+[ad9386b](https://github.com/Juniorduc44/aiGamJam/commit/ad9386bfe69f4a684681fe74d701440a7dd9fd023d8226f3adc3831ea87d18b8) is the working baseline and rollback point. The original [top](views/finish/after/high.png) has a single value across much of the panel. Aim for a visible change of plane inside the border, a soft central highlight and fine molded grain. Keep the same outline. Use the same project reference and locked camera settings as S1. Restrict this treatment to the optional preview. Keep the old finish accessible in the normal viewer. No physical specifications or changes to the model.
+
+Protect all 13 fixed default images, including the control. Inspect the candidate from above, below and the reverse under both lights. Require both pairs of upper views to change and the low, lower and side views to match the previous frame exactly. Check the original baked maps, grip and heel independently. Keep the 16,400-triangle frame budget. The same shader source must reopen on both viewer paths.
+
+### S1 evidence
+
+[Source](https://github.com/Juniorduc44/aiGamJam/commit/9ef8eb330e44a90a786ade6cfa10fc34aee4d958e990e3e59597ca80cb359f33) · [Godot graphics run](https://github.com/Juniorduc44/aiGamJam/actions/runs/53315541395) · [Studio hashes](views/review03/s1/studio.txt) · [Fixed hashes](views/review03/s1/fixed.txt)
+
+| Before | S1 · Optional satin material |
+|:---:|:---:|
+| ![Original side finish](views/run-53277800773/part_00.png) | ![Revised side finish](views/review03/s1/part_00.png) |
+| ![Side detail disappears in the second light](views/run-53277800773/alternate_00.png) | ![Grooves stay dark against a graphite side](views/review03/s1/alternate_00.png) |
+| ![Assembly under the second light](views/finish/after/motion-alt.png) | ![Assembly under matching light](views/review03/s1/motion-alt.png) |
+| ![Assembly in studio light](views/finish/after/motion.png) | ![Assembly with the optional finish](views/review03/s1/motion.png) |
+
+[Equal blend](views/review03/s1/overlay.png) · [Absolute difference](views/review03/s1/difference.png)
+
+Self-review · The broad side is lighter and the front and rear grooves are visible under the second light. The top edge is quite bright at this angle. The label remains readable. The shader approximates a studio reflection with a small additive term. Review under other environments before using it in a game. Keep this pass optional. The fresh Godot run changed only the six relevant studio views and two motion assemblies. All 95 protected views were byte-identical. The archived baseline used as a fake candidate correctly failed the required-change test.
+
+[Cached rerun](https://github.com/Juniorduc44/aiGamJam/actions/runs/53315731096) · All 103 P1 images matched S1 byte for byte, including the grid and both motion samples. Both interaction suites passed. During F1 setup the dry run initially tried to read a headless texture when only CROWN_OUT was set. The corrected script checks all 25 views without requesting pixels in headless mode.

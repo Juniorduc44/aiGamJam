@@ -32,12 +32,13 @@ func take(studio, subject: int, view: Array, label: String):
         RenderingServer.force_draw()
         RenderingServer.force_draw()
         var image := root.get_texture().get_image()
-        if image.get_size() != Vector2i(1280,720) or image.save_png(output.path_join(label + ".png")) != OK:
+        if image == null or image.get_size() != Vector2i(1280,720) or image.save_png(output.path_join(label + ".png")) != OK:
             failed = true
     print("VIEW ", label, " ", view)
     count += 1
 
 func run():
+    var extra := OS.get_environment("CROWN_OUT")
     for review in [false,true]:
         var studio = preload("res://studio.tscn").instantiate()
         if review:
@@ -59,11 +60,14 @@ func run():
                     if lamp is DirectionalLight3D:
                         lamp.rotation.y += 1.2
             await take(studio, -1, ASSEMBLY, ("motion" if review else "assembly") + suffix)
-            if not review:
+            if not review or not extra.is_empty():
+                var previous := output
+                if review and not previous.is_empty(): output = extra
                 for key in FRAME_VIEWS:
                     await take(studio, frame, FRAME_VIEWS[key], key + suffix)
+                output = previous
         studio.free()
-    if failed or count != 15:
+    if failed or count != (15 if extra.is_empty() else 25):
         quit(1)
         return
     print("FINISH_VIEWS=", count, " pixels=", not output.is_empty())

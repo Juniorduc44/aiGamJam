@@ -1,8 +1,8 @@
 # Current state
 
-**2 January 2027 · experimental** · [Previous revision 9ef8eb33](https://github.com/Juniorduc44/aiGamJam/commit/9ef8eb330e44a90a786ade6cfa10fc34aee4d958e990e3e59597ca80cb359f33) · [Iteration log and plan](../experiments/inspection/review03.md)
+**2 January 2027 · experimental** · [Previous revision ad9386bf](https://github.com/Juniorduc44/aiGamJam/commit/ad9386bfe69f4a684681fe74d701440a7dd9fd023d8226f3adc3831ea87d18b8) · [Iteration log and plan](../experiments/inspection/review03.md)
 
-P1 caches stationary poses. Headless tests passed at all three rates and the stationary script timings fell below half of baseline. Compare the P1 Godot captures with S1 and inspect the slide before any visual decision. Physical GPU performance and independent review remain open.
+S1 restored slide contrast in the second light. P1 matched S1 byte for byte across all 103 shots. The optional F1 study adds upper surface shading. Dry capture and headless tests passed. Inspect the 10 additional frame captures against the protected grip and heel before a decision. Physical GPU and owner review remain open.
 
 ## Skeleton sync record
 
