@@ -1,6 +1,6 @@
 # Start here
 
-**Active handoff · Frame only · 2027-01-02.** On experimental follow [Astra trial 01](experiments/inspection/astra-frame.md). Four locked control views reproduced byte for byte on Godot 4.8 software OpenGL. Next capture a local control before editing, improve the visual frame alone, test and deliver a clean-replay SOP. R2 and owner acceptance pending. Worker and other pieces are outside this task. No changes to main or skeleton.
+**Trial 01 · 2027-01-02 · experimental only.** [Frame results](experiments/inspection/trial-01.md) include the corrected 19,000-triangle display sculpt, two-view comparison and clean replay. Godot checks, live selection, F8 and reassembly passed. Remaining handoff task is the detailed reproduction SOP. R2 awaits owner review. Leave all other pieces, main and skeleton unchanged.
 
 **Experimental branch.** Use the [Blood zombie plan](experiments/blood-zombie/CONTEXT.md) and [branch turnover](turnover/current.md). Confirm the Git branch is experimental before any write or publish. Do not merge or push to main. The standard steps below still apply.
 1. Open [CONTEXT.md](CONTEXT.md). Route incoming transcripts, articles or research material directly to [research intake](research/CONTEXT.md) instead of default gameplay work in this session; independent game work continues; no special phrase is required. For game development, read the [project profile](project/profile.md).

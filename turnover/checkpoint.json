@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "kind": "handoff",
-  "reason": "Frame-only Astra trial with verified four-view baseline, comparison runner and final SOP replay criteria",
-  "snapshot_sha256": "fd23c4b49f8ae4ae07536f957b56627114d2f8dfd680bcf146794928d46cd8e9",
-  "turnover_sha256": "1499387ca6da4ad035a00cbe745f3ef1d2065360df7b7c28cfebce101a257dbb"
+  "kind": "material",
+  "reason": "Frame-only visual trial and byte-identical clean replay verified. SOP follows.",
+  "snapshot_sha256": "ef343dec2fc0054fe37949bb96e7e3d6b6da47eff6700f7146c1955a6459f2e2",
+  "turnover_sha256": "2cecae08ac2de69f11693ba0c848533472b933b601817f174c2630cf2f8b1029"
 }

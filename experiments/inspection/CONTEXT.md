@@ -2,9 +2,17 @@
 
 Run `bash preview-glock.sh` or `bash play.sh --glock` from the experimental root. The default launcher continues to open the character lab.
 
-### G01.3 — R2 visual progress plan
+## Trial 01 · Frame comparison
 
-Owner feedback: the last two iterations show insufficient visible progress. [Progressive comparison plan](realism-progress-plan.md) defines frozen captures, version overlays and reference appearance boards. R2 is the target, not accepted; the current build is unchanged. No new reference or overlay images yet.
+Run `bash preview-glock.sh`, then choose **Frame** from the menu. In the assembled view separate panels cover much of the new finish. This study changes only the isolated display frame. R2 awaits owner review.
+
+![Original on left, revised frame on right. Same camera and light.](views/astra01/comparison.jpg)
+
+[Full views, overlays and test results](trial-01.md) · [Original assignment](astra-frame.md)
+
+### G01.3 — Historical visual progress plan
+
+Owner feedback: the last two iterations show insufficient visible progress. [Progressive comparison plan](realism-progress-plan.md) defines frozen captures, version overlays and reference appearance boards. Trial 01 above implements the frame comparison.
 
 ### G01.2 — Historical frame study
 
@@ -29,7 +37,7 @@ Click **Disperse all** or press Space. The 42 pieces move into individually scal
 
 Original procedural display art based on the supplied photo and exploded diagram. The prior private range GLB was unavailable. No third-party model or maintenance material is embedded. The [mesh generator](game/model.gd) creates a beveled silhouette, raised texture instances, controls and decorative parts. Some internals are simplified stand-ins sharing a hidden display origin. Part groupings, positions and proportions are artistic. The viewer has no firing logic or mechanical simulation.
 
-Godot 4.8 reported 761,788 triangles summed across all model meshes with repeated instances counted. This includes hidden display meshes and excludes UI and lettering. The original GLB count is unknown. Use this as a close-up inspection experiment. The model still needs material and silhouette refinement and a lower-detail gameplay version.
+Trial 01 loads a [generated display shell](art/frame.glb) built from [source](art/frame.py). Godot 4.8 reports 702,788 triangles (previously 761,788) summed across all model meshes with repeated instances counted. This includes hidden display meshes and excludes UI and lettering. The original GLB count is unknown. Use this as a close-up inspection experiment. The model still needs material and silhouette refinement and a lower-detail gameplay version.
 
 [Blood source](blood/main.blood) specifies the reversible spread curve. The [viewer](game/studio.gd) interpolates an offline [lookup table](game/motion.txt). The reference values were generated independently with integer arithmetic and verified against Blood 0.0.30 using all 101 samples and a monotonicity/symmetry test. Run `bash experiments/inspection/verify.sh` with Python 3 and Blood 0.0.30 installed, optionally setting BLOOD_BIN. Native Blood linking remains unverified. Godot handles geometry, materials, interaction and drawing.
 

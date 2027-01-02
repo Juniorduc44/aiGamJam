@@ -1,8 +1,8 @@
-# Experimental turnover 009
+# Experimental turnover 010
 
-**Active handoff · Frame only · 2027-01-02.** On experimental follow [Astra trial 01](../experiments/inspection/astra-frame.md). Four locked control views reproduced byte for byte on Godot 4.8 software OpenGL. Next capture a local control before editing, improve the visual frame alone, test and deliver a clean-replay SOP. R2 and owner acceptance pending. Worker and other pieces are outside this task. No changes to main or skeleton.
+**Trial 01 · 2027-01-02 · experimental only.** [Frame results](../experiments/inspection/trial-01.md) include the corrected 19,000-triangle display sculpt, two-view comparison and clean replay. Godot checks, live selection, F8 and reassembly passed. Remaining handoff task is the detailed reproduction SOP. R2 awaits owner review. Leave all other pieces, main and skeleton unchanged.
 
-Date — 2027-01-02. Branch experimental. Prior published checkpoint 23d85c04b5ab82386dfa0cd32c0906d7e5675719bf3bff1ae9988a5be41ed1a8. Skeleton baseline 3622d5e23c65f0eb2c65b60b7c7a53e24c8dd03753371b0b2c7aac4195d1f0ec.
+Date — 2027-01-02. Branch experimental. Prior published checkpoint 46df51da05a0e27f8be2021dcb7a206faf5e9ae012f330e577adce86d15130fb. Skeleton baseline 3622d5e23c65f0eb2c65b60b7c7a53e24c8dd03753371b0b2c7aac4195d1f0ec.
 
 Read [START_HERE](../START_HERE.md). [Plan](../experiments/blood-zombie/CONTEXT.md) · [Identity contract](../experiments/blood-zombie/character-records.md) · [state](../project/current-state.md) · [README](../README.md).
 

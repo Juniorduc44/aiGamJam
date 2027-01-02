@@ -1,10 +1,16 @@
 # Experimental — Character lab and parts studio
 
-[Active frame-only trial and replay instructions](experiments/inspection/astra-frame.md) · [Locked baseline](experiments/inspection/views/trial-base/side.png)
-
 An isolated Godot 4.8 observation range for developing our own characters and zombies. The branch starts from the reusable ICM skeleton and contains no main-game extraction or firing-range content. Do not merge it into main.
 
 [Start here](START_HERE.md) · [Experiment plan](experiments/blood-zombie/CONTEXT.md) · [Identity contract](experiments/blood-zombie/character-records.md) · [Turnover](turnover/current.md)
+
+## Trial 01 · Frame comparison
+
+Run `bash preview-glock.sh`, then choose **Frame** from the menu. In the assembled view separate panels cover much of the new finish. This study changes only the isolated display frame. R2 awaits owner review.
+
+![Original on left, revised frame on right. Same camera and light.](experiments/inspection/views/astra01/comparison.jpg)
+
+[Full views, overlays and test results](experiments/inspection/trial-01.md) · [Original assignment](experiments/inspection/astra-frame.md)
 
 ## BZ02 · Infected worker
 
@@ -24,9 +30,9 @@ Previous mesh on the left, Blender worker on the right, both using the same lab 
 
 Run `bash preview-glock.sh` to inspect the new procedural display model. Click **Disperse all**, select any of the 42 cells, then drag and zoom to inspect it. **All pieces** and **Reassemble** restore the full model. Press **F8** for a local snapshot. The [studio notes](experiments/inspection/CONTEXT.md) cover the Blood animation tests, model scope and controls.
 
-### G01.3 — R2 visual progress plan
+### G01.3 — Historical visual progress plan
 
-Owner feedback: the last two iterations show insufficient visible progress. [Progressive comparison plan](experiments/inspection/realism-progress-plan.md) defines frozen captures, version overlays and reference appearance boards. R2 is the target, not accepted; the current build is unchanged. No new reference or overlay images yet.
+Owner feedback: the last two iterations show insufficient visible progress. [Progressive comparison plan](experiments/inspection/realism-progress-plan.md) defines frozen captures, version overlays and reference appearance boards. Trial 01 above implements the frame comparison.
 
 ### G01.2 — Historical frame study
 

@@ -132,92 +132,25 @@ func texture_grid():
     part.add_child(mm)
     tri+=dots.instance_count*(s.get_faces().size()/3)
 
-# Sculpted display shell. All contour samples are in the studio's arbitrary art space.
-func molded(path:Array,depth:float,bevel:float,mat:Material):
-    var outline:=PackedVector2Array()
-    var point:Vector2=path[0]
-    outline.append(point)
-    for section in path.slice(1):
-        if section is Vector2:
-            point=section
-            outline.append(point)
-        else:
-            for j in range(1,17):
-                outline.append(point.bezier_interpolate(section[0],section[1],section[2],j/16.0))
-            point=section[2]
-    if Geometry2D.is_polygon_clockwise(outline): outline.reverse()
-    var cap:=Geometry2D.triangulate_polygon(outline)
-    assert(cap.size()>0)
-    var st:=SurfaceTool.new()
-    st.begin(Mesh.PRIMITIVE_TRIANGLES)
-    var count:=outline.size()
-    for i in count:
-        var p:=outline[i]
-        var tangent:=((p-outline[i-1]).normalized()+(outline[(i+1)%count]-p).normalized()).normalized()
-        var outward:=Vector3(tangent.y,-tangent.x,0)
-        for side in [-1.0,1.0]:
-            for k in 13:
-                var t:=k*PI/24
-                var n:Vector3=outward*cos(t)+Vector3.BACK*side*sin(t)
-                st.set_normal(n)
-                st.add_vertex(Vector3(p.x,p.y,side*(depth*.5-bevel))+n*bevel)
-        var a:=i*26
-        var c:=((i+1)%count)*26
-        for k in 12:
-            for idx in [a+k,c+k,c+k+1,a+k,c+k+1,a+k+1,a+13+k,a+14+k,c+14+k,a+13+k,c+14+k,c+13+k]:
-                st.add_index(idx)
-        for idx in [a,a+13,c+13,a,c+13,c]: st.add_index(idx)
-    for idx in cap: st.add_index(idx*26+12)
-    cap.reverse()
-    for idx in cap: st.add_index(idx*26+25)
-    put(st.commit(),mat,Vector3.ZERO)
-
+# One baked, solid piece of display art. See ../art/frame.py.
 func display_shell():
+    var document:=GLTFDocument.new()
+    var state:=GLTFState.new()
+    var path:=ProjectSettings.globalize_path("res://../art/frame.glb")
+    if document.append_from_file(path,state)!=OK:
+        push_error("Cannot load display shell: "+path)
+        return
+    var scene:=document.generate_scene(state)
+    var shapes:=scene.find_children("*","MeshInstance3D",true,false)
+    if shapes.size()!=1:
+        scene.free()
+        push_error("Display shell requires one mesh")
+        return
+    var mesh:Mesh=shapes[0].mesh
+    scene.free()
     var polymer:=ShaderMaterial.new()
     polymer.shader=preload("res://polymer.gdshader")
-    var grip_finish:=polymer.duplicate() as ShaderMaterial
-    grip_finish.set_shader_parameter("tactile_zone",1.0)
-    var trim:=finish("191c1e",.05,.68)
-    var recess:=finish("090c0d",.04,.74)
-    molded([Vector2(-3.26,1.345),Vector2(3.21,1.345),
-        [Vector2(3.43,1.35),Vector2(3.49,1.12),Vector2(3.24,1.08)],
-        [Vector2(2.68,1.01),Vector2(2.50,.70),Vector2(2.69,.10)],
-        Vector2(3.20,-1.57),
-        [Vector2(3.30,-1.96),Vector2(3.63,-2.40),Vector2(3.26,-2.52)],
-        Vector2(1.68,-2.59),
-        [Vector2(1.49,-2.60),Vector2(1.64,-2.34),Vector2(1.51,-2.12)],
-        [Vector2(1.44,-1.96),Vector2(1.31,-1.90),Vector2(1.25,-1.84)],
-        [Vector2(1.14,-1.72),Vector2(1.40,-1.74),Vector2(1.27,-1.46)],
-        [Vector2(1.21,-1.31),Vector2(1.07,-1.28),Vector2(1.02,-1.20)],
-        [Vector2(.93,-1.08),Vector2(1.18,-1.09),Vector2(1.04,-.80)],
-        [Vector2(.97,-.64),Vector2(.87,-.60),Vector2(.80,-.54)],
-        [Vector2(.67,-.43),Vector2(.98,-.39),Vector2(.80,-.08)],
-        [Vector2(.61,.25),Vector2(.74,.86),Vector2(.08,.86)],
-        Vector2(-2.98,.86),
-        [Vector2(-3.22,.86),Vector2(-3.29,.94),Vector2(-3.29,1.18)]],.91,.069,polymer)
-    molded([Vector2(-1.395,.95),Vector2(-1.24,.95),
-        [Vector2(-1.28,.68),Vector2(-1.32,.14),Vector2(-1.21,-.055)],
-        [Vector2(-1.13,-.21),Vector2(-.93,-.20),Vector2(-.66,-.20)],
-        Vector2(.10,-.20),
-        [Vector2(.59,-.20),Vector2(.68,.16),Vector2(.51,.68)],
-        Vector2(.86,.45),Vector2(.93,-.22),
-        [Vector2(.58,-.16),Vector2(.54,-.365),Vector2(.14,-.365)],
-        Vector2(-1.09,-.365),
-        [Vector2(-1.22,-.37),Vector2(-1.27,-.46),Vector2(-1.45,-.41)],
-        [Vector2(-1.39,-.06),Vector2(-1.37,.40),Vector2(-1.395,.75)]],.53,.046,polymer)
-    for side in [-1,1]:
-        block(-2.43,1.107,.455*side,1.65,.108,.015,recess,.05)
-        block(-2.43,1.062,.465*side,1.57,.018,.012,trim)
-        block(-.51,1.32,.457*side,5.43,.023,.009,recess)
-        block(1.65,.61,.46*side,1.02,.176,.029,trim,.083).rotation.z=.072
-        block(1.65,.63,.477*side,.91,.10,.011,recess,.049).rotation.z=.072
-        # Raised border merges with the original detachable texture panels.
-        block(2.13,-1.15,side*.445,1.31,2.52,.044,trim,.16).rotation.z=.291
-        block(2.13,-1.15,side*.465,1.23,2.45,.012,grip_finish,.14).rotation.z=.291
-        for j in 3:
-            rod([.17,2.47,.13][j],[.986,.63,1.25][j],side*.459,.093 if j==0 else .070,.011,recess,2)
-    for i in 7:
-        block(-1.432,.027+i*.088,0,.061,.020,.38,trim,.008)
+    put(mesh,polymer,Vector3.ZERO)
 
 func build():
     start("Slide",Vector3(-.03,1.97,0))
