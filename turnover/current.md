@@ -1,5 +1,5 @@
-# Browser Edition · 2027-01-02 · Capture checkpoint
+# Browser Edition · 2027-01-02 · Round One
 
-Previous verified browser-edition head `032ae0b6da44b0f8dfab83434c4612f4c5bc7f68c082ccf60c629e76c07ed5ba`. The first TypeScript and Three.js production build opened in Chrome. Deployment into the map and Escape to pause worked. The [original frame](../experiments/extraction/Extraction_Round_1.jpg) is preserved on the [branch README](../README.md).
+Previous verified browser-edition checkpoint `d8b7560c63613d340f92ee2e81368fac8226e1b06c6eec23503f9cb7eadf4ceb`. Preserve this [first prompt source and screenshot](../experiments/extraction/README.md) in history. The static build passed and all five simulation tests passed. Browser evidence and known limits are in the experiment record. No target GPU measurements or human acceptance yet.
 
-This checkpoint records the baseline image only. Next, freeze the playable source and tests, then layer the second and third prompts. The preview browser used the software path. GPU speed and owner playtest remain open. Use [project state](../project/current-state.md).
+Continue with prompt two feedback, Crosshair Studio and telemetry, then arcade storage. Keep the main project separate. See [state](../project/current-state.md).

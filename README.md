@@ -2,7 +2,7 @@
 
 ![Round One gameplay on a rainy London street with the M4, infected, three cases and extraction marker](experiments/extraction/Extraction_Round_1.jpg)
 
-**Round One** · [Open the original gameplay screenshot](experiments/extraction/Extraction_Round_1.jpg) · [Start here](START_HERE.md) · [Latest handoff](turnover/current.md)
+**Round One** · [Open the original gameplay screenshot](experiments/extraction/Extraction_Round_1.jpg) · [Play locally](experiments/extraction/README.md) · [Start here](START_HERE.md) · [Latest handoff](turnover/current.md)
 
 Captured in the first playable browser build on 2 January 2027, before combat feedback, Crosshair Studio and the arcade scoreboard. The cloud browser used software rendering. [1440p at 60 FPS](setup/browser-quality.md) remains a target for hardware testing.
 

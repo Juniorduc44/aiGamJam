@@ -1,0 +1,20 @@
+You are building a high-quality 3D browser FPS zombie survival game called "EXTRACTION" (Three.js + modern ES modules/TypeScript/Vite, deployable as a static site). Prioritize silky-smooth 60fps performance, crisp lighting/atmosphere, and rock-solid architecture.
+### 1. Visual Direction & Map (Rain-Soaked London)
+- Create a compact, atmospheric, rain-soaked London street/alleyway map (inspired by the tight, moody nighttime feel of Black Rain: Requiem): cobblestones, brick storefronts, puddles reflecting muzzle flash and streetlamps, wrought-iron railings, fog, and falling rain particles.
+- Ensure strong navigation readability with lit doorways, streetlamps, and clear collision boundaries.
+- Spawn random pickups around the map every wave (Medkits/Heals and Ammo crates) marked with subtle pools of light/glow so players can spot them while running.
+### 2. Core Gameplay Loop: 3-Briefcase Extraction
+- Single-life arcade survival ("one death" ends the run).
+- Wave 1 starts with 3 briefcases placed at 3 distinct locations around the map, marked with subtle diegetic beacons/compass pings so players can always locate them.
+- The player must grab and extract each briefcase to the Extraction Zone.
+- As soon as all 3 briefcases are extracted, immediately start the next wave with a **10-second intermission countdown** on screen (zombies hold/respawn and ramp up in speed, count, and health). New briefcase locations and pickups spawn each wave.
+- **Strict Pause Rule:** Pressing `Esc` opens the Menu and **completely freezes all simulation time, physics, AI zombies, timers, and audio**—except during the 10-second wave transition countdown, when pausing is explicitly disabled.
+### 3. Weapons & Bodycam-Style Gunplay
+- Fixed loadout (cannot drop or pick up other weapons):
+  - `1` — M4 / AR-style rifle (tactical automatic/burst rifle, crisp recoil & muzzle flash).
+  - `2` — Glock sidearm (Bodycam-style dual aiming: loose free-aim/sway hip-fire for panic close-quarters when zombies are on top of you, and tight, high-precision ADS iron sights when right-clicking with subtle peripheral focus blur).
+  - `3` — Tactical Knife (fast melee slash for tight spots).
+- Switching between `1`, `2`, and `3` must be **instant** (zero swap-lock delay).
+- Add procedural weapon bob, realistic muzzle flash lighting, bullet tracers/impacts, shell casings, and punchy synthesized Web Audio API sound effects.
+### Deliverable for Round 1
+Build the playable core loop with the London map, zombie AI (chasing, pathing around obstacles, attacking), 3-briefcase extraction + 10-second wave countdown (pause disabled during countdown), `Esc` true-pause menu, random ammo/heal pickups, and the 3 fixed weapons with instant switching. Verify there are no console errors before stopping.
