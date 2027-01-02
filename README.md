@@ -34,7 +34,7 @@ If Godot isn't on your PATH, the [launcher](play.sh) also checks `$HOME/Download
 
 ## Firing range
 
-[Foundation field sheet](experiments/e02-range/foundation.md) · 6 course · 7 bench · 8 solo · 9 pair · 0 circuit · Esc guide · H regions · C crouch · Z prone · T reset. Use F8 to save.
+[Compact prop plan](experiments/compact-prop-plan.md) · [Foundation field sheet](experiments/e02-range/foundation.md) · 6 course · 7 bench · 8 solo · 9 pair · 0 circuit · Esc guide · H regions · C crouch · Z prone · T reset. Use F8 to save.
 
 **5 · Crawl** — [Try the 14 prone checks](experiments/e02-range/crawl.md). T keeps progress.
 

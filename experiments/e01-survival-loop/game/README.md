@@ -22,7 +22,7 @@ This is an original source-project playtest, not a standalone Windows export or 
 
 Run `bash play.sh --range` for the range or `bash play.sh --range-test` for its checks. Use 1 for a trainer, 2 for a crossing target, 3 for two infected. Try a miss in drill 3 and watch both listeners. Move behind the dividers to break sight. Dash during WINDUP. You can practice without killing anything.
 
-RMB zooms in first person. F swaps two separately tracked pistols. Each holds 12 rounds. R reloads from shared reserve. E refills the reserve outside Bench and Circuit, T replaces targets and resets health. Ammunition and session counters survive T. Progress resets when you quit. The range uses the same movement controls as extraction. The sensing and anatomy experiments are confined to this scene.
+Hold RMB to align the sights or narrow the shoulder view. F swaps two separately tracked pistols. Each holds 12 rounds. R reloads from shared reserve. E refills the reserve outside Bench and Circuit, T replaces targets and resets health. Ammunition and session counters survive T. Progress resets when you quit. The range uses the same movement controls as extraction. The sensing and anatomy experiments are confined to this scene.
 
 Press Esc to open the field guide. 4 and 5 teach clearance and crawl. Use C to crouch and Z to lie down or rise. Press H to see regions, 6 for traversal, 7 for cover and item tests (E take, G drop), 8 or 9 for one or two infected (B gate, N call), 0 for the combined route. F8 saves a private report beside the launcher and F9 opens that folder.
 

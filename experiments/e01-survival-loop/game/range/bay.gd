@@ -10,6 +10,7 @@ var resolved := {}
 var clock := 0.0
 var info_panel: Label
 var result_panel: Label
+var cross: Label
 var prompt: Label
 var help_panel := ColorRect.new()
 var drill_name := ["CIRCUIT","ANATOMY","CROSSING","LISTENERS","CLEARANCE","CRAWL","COURSE","BENCH","SOLO","PAIR"]
@@ -37,8 +38,8 @@ func _ready():
     info_panel = caption(layer,12,22,Color("#ffc477"))
     result_panel = caption(layer,53,18,Color.WHITE)
     prompt = caption(layer,639,18,Color("#ffe1a9"))
-    caption(layer,676,17,Color("#a1c1d5")).text = "WASD   Shift sprint   Q dash   RMB zoom   LMB fire   R reload   F swap   V view   Esc guide      F8 ZIP   F9 logs"
-    var cross := caption(layer,343,22,Color.WHITE)
+    caption(layer,676,17,Color("#a1c1d5")).text = "WASD   Shift sprint   Q dash   RMB aim   LMB fire   R reload   F swap   V view   Esc guide      F8 ZIP   F9 logs"
+    cross = caption(layer,343,22,Color.WHITE)
     cross.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     cross.text = "+"
     layer.add_child(help_panel)
@@ -107,6 +108,8 @@ func reset_drill(number: int, retry := false):
     player.reset_player()
     player.ammo = mag
     player.reserve = reserve
+    player.visual.aiming = false
+    player.visual.clear_motion()
     player.body.actor_id = Crypto.new().generate_random_bytes(16).hex_encode()
     report.record("life",{"id":player.body.actor_id})
     if drill in [0,6,7,8,9]:
@@ -235,6 +238,7 @@ func _process(_dt):
         prompt.text = lane.STEPS[lane.step]+"      /      4   Restart test"
     if crawl:
         crawl.show_progress()
+    cross.visible = player.third_person or player.visual.blend<.93 or player.ammo==0
     help_panel.visible = status=="paused"
     if status != "running":
         prompt.text = "DOWN    /    T to retry" if status=="down" else "PAUSED    /    Esc to resume"
@@ -245,6 +249,7 @@ func _unhandled_input(event):
     if event is InputEventKey and event.pressed and not event.echo:
         if event.keycode==KEY_ESCAPE and status!="down":
             player.active = not player.active
+            player.visual.aiming = false
             if lane:
                 lane.pause_changed(not player.active)
             status = "running" if player.active else "paused"

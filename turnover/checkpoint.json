@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Add observer and combined range trials with life, strike and pacing verification",
-  "snapshot_sha256": "4f9cdf06442c65538270f284bec5a1bc7e6948841ab646b54333ab0aca8358b7",
-  "turnover_sha256": "aeb0357b2659d6fd017b8e7889a7f3786ff128cc68fe2a0050e9c95526428e12"
+  "reason": "Bind private compact prop controls to sight, slide, reload and sound states",
+  "snapshot_sha256": "a3d2ce2c527f92ba46650477c28790b30a9e76341d15c93b0bbff2a2762e8e81",
+  "turnover_sha256": "c3e912354bc9e0f2458371b708519d4db5554f4e2d5510c1abd1c2078e98cb1f"
 }

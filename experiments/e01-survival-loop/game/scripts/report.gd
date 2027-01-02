@@ -74,6 +74,9 @@ func observe(force := false):
         last_sample = now
         if ranged:
             record("pose",p.pose())
+        if ranged:
+            var v = p.visual
+            record("presentation",{"compact":v.compact,"aim":v.blend,"locked":v.locked,"travel":v.travel,"item":p.copies[p.slot].id})
         record("movement",{"at":point(p.position),"velocity":point(p.velocity),"aim":point(-p.camera.global_basis.z),"actors":positions,"fps":Engine.get_frames_per_second()})
 
 func _physics_process(_dt):

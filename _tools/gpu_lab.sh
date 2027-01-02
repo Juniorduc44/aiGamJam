@@ -6,8 +6,8 @@ r="$PWD/.verification/graphics"
 game="$PWD/experiments/e01-survival-loop/game"
 mode=${1:-capture}
 case "$mode" in
-    capture|input|crawl|clearance|fight|evade|benchmark|circuit|vulkan) ;;
-    *) echo 'Usage: bash _tools/gpu_lab.sh [capture|input|crawl|clearance|fight|evade|benchmark|circuit|vulkan]' >&2; exit 2 ;;
+    capture|input|crawl|clearance|fight|evade|benchmark|prop|circuit|vulkan) ;;
+    *) echo 'Usage: bash _tools/gpu_lab.sh [capture|input|crawl|clearance|fight|evade|benchmark|prop|circuit|vulkan]' >&2; exit 2 ;;
 esac
 if [[ ! -x "$r/x11/Xvfb" || ! -x "$r/vgl/opt/VirtualGL/bin/vglrun" || ! -f "$r/nvidia/nvidia_icd.json" ]]; then
     echo 'Missing private runtime. See setup/graphics.md.' >&2
@@ -117,6 +117,10 @@ print('PASS: X11 mouse, keyboard, F00 shot sequence, camera and movement')
 PY
         fi
         ;;
+    prop)
+        timeout 90 "${cmd[@]}" --fixed-fps 60 --script res://range/prop_test.gd 2>&1 | tee "$log"
+        grep -q "^Prop checks: .*failures: 0" "$log"
+        python3 _tools/evaluate_logs.py "$out" ;;
     circuit)
         for cap in 30 60 120; do
             timeout 130 "${cmd[@]}" --max-fps "$cap" --script res://range/circuit.gd 2>&1 | tee -a "$log"

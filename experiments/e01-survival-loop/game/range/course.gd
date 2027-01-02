@@ -24,6 +24,8 @@ func build(scene):
     match bay.drill:
         6:
             bay.player.position.z = 2
+            label("←  1.40 m  /  PASS",Vector3(-2.4,1.5,-1.6))
+            label("STOP  /  0.50 m  →",Vector3(2.4,1.5,-1.6),GOLD)
             for i in 8:
                 var spoke = bay._mesh_box(self,Vector3(0,.022,-1.25).rotated(Vector3.UP,i*PI/4)+Vector3.BACK*2,Vector3(.04,.012,2.5),TEAL)
                 spoke.rotation.y = i*PI/4
@@ -67,7 +69,8 @@ func ramp(x: float, z: float, angle: float, length_m: float, tint: Color):
 
 func token(kind: String, at: Vector3):
     var obj = bay._mesh_box(self,at,Vector3(.32,.34,.32),TEAL if kind=="tag" else GOLD)
-    var sign_node = label(kind.to_upper(),at+Vector3.UP*.41)
+    var sign_node = label(kind.to_upper(),at+Vector3.UP*.84,TEAL if kind=="tag" else GOLD)
+    sign_node.pixel_size = .0022
     sign_node.reparent(obj)
     tokens.append({"id":Crypto.new().generate_random_bytes(8).hex_encode(),"kind":kind,"node":obj})
 

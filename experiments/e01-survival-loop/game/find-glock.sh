@@ -8,6 +8,8 @@ cache="${XDG_CACHE_HOME:-$HOME/.cache}/dead-signal/$blob"
 file="$cache/$name"
 # The pinned zombieSurvival blobs use SHA-1 even in a SHA-256 workspace.
 valid() { [[ -s "$1" ]] && [[ "$(git -C / hash-object --no-filters -- "$(realpath -- "$1")")" == "$blob" ]]; }
+compact="$1/experiments/compact-prop_38.glb"
+if [[ "$name" == glock.glb ]] && valid "$compact"; then echo "$compact"; exit 0; fi
 local_model="$1/.local-assets/avigora.glb"
 if [[ "$name" == glock.glb ]] && valid "$local_model"; then echo "$local_model"; exit 0; fi
 if valid "$file"; then echo "$file"; exit 0; fi

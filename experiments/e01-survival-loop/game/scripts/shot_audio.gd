@@ -18,7 +18,7 @@ func _ready():
         if sample:
             clips.shot = sample
             source = "sidearm.wav"
-    var spec := {"shot":[.56,92],"dry":[.065,1190],"mag":[.21,590],"lock":[.14,420],"plate":[.23,1190],"impact":[.16,93],"warning":[.075,2550],"draw":[.17,300],"step":[.12,75]}
+    var spec := {"cycle":[.092,820],"catch":[.08,1360],"seat":[.115,370],"shot":[.56,92],"dry":[.065,1190],"mag":[.21,590],"lock":[.14,420],"plate":[.23,1190],"impact":[.16,93],"warning":[.075,2550],"draw":[.17,300],"step":[.12,75]}
     for key in spec:
         if not clips.has(key):
             clips[key] = synth(key,spec[key][0],spec[key][1])
@@ -45,6 +45,12 @@ func synth(key: String, duration: float, freq: float) -> AudioStreamWAV:
                 for delay in [.032,.057,.096,.142]:
                     if t>delay:
                         value += noise*.16*exp(-75*(t-delay)-7*delay)
+            "cycle","catch","seat","lock","mag":
+                var second := maxf(0,t-.024)
+                value = (.44*noise+.19*sin(TAU*freq*t))*exp(-145*t)
+                value += (.3*noise+.22*sin(TAU*freq*.68*t))*exp(-86*second) if t>.024 else 0.0
+                if key in ["mag","seat"]:
+                    value += .35*low*exp(-21*t)
             "warning":
                 value = .34*sin(TAU*freq*t)*exp(-110*(t-.022)) if t>.022 else 0
             "plate":

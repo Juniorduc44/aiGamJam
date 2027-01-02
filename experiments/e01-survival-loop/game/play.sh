@@ -101,6 +101,7 @@ case "$mode" in
     --range-test)
         "$engine" --headless --fixed-fps 60 --path "$project" --script res://range/check.gd
         "$engine" --headless --fixed-fps 60 --path "$project" --script res://range/foundation_test.gd
+        "$engine" --headless --fixed-fps 60 --path "$project" --script res://range/prop_test.gd
         exec "$engine" --headless --fixed-fps 60 --path "$project" --script res://range/circuit.gd ;;
     --test) exec "$engine" --headless --path "$project" --script res://tests/smoke.gd ;;
     --import) exec "$engine" --headless --path "$project" --editor --import --quit ;;

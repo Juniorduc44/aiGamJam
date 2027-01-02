@@ -14,8 +14,8 @@ var crawl_box := BoxShape3D.new()
 var pending := false
 var art := "TRAINER"
 var fallback_slide: Node3D
-var slide: Node3D
-var slide_home := Vector3.ZERO
+var imported: Node3D
+var visual := preload("res://range/presentation.gd").new()
 
 func _ready():
     super()
@@ -36,6 +36,8 @@ func _ready():
             load_visual(path)
     if not art.begins_with("LOCAL GLB"):
         fallback_slide = preload("res://range/training_pistol.gd").build(self)
+    add_child(visual)
+    visual.bind(self,imported)
 
 # Local visual preview only. No model bytes are saved into the project.
 func load_visual(path: String):
@@ -77,9 +79,7 @@ func load_visual(path: String):
     mount.scale = Vector3.ONE*scale_factor
     mount.rotation.y = PI/2
     mount.position = Vector3(-.07,.012,.08)
-    slide = scene.find_child("*Slide*",true,false) as Node3D
-    if slide:
-        slide_home = slide.position
+    imported = scene
     art = "LOCAL GLB / Glock / %d meshes" % count
 
 func swap():
@@ -90,6 +90,7 @@ func swap():
     slot = 1-slot
     get_parent().report.audio.cue("draw")
     ammo = copies[slot].mag
+    visual.clear_motion()
     last = "Pistol "+str(slot+1)+"  /  "+copies[slot].id.left(8)
     pending = false
 
@@ -99,6 +100,7 @@ func begin_reload() -> bool:
         return false
     get_parent().report.record("reload_start")
     get_parent().report.audio.cue("mag")
+    visual.seated = false
     reload_left = 1.35
     last = "Reloading"
     return true
@@ -108,10 +110,14 @@ func finish_reload():
     super()
     copies[slot].mag = ammo
     get_parent().report.record("reload_finish",{"loaded":ammo-before})
-    get_parent().report.audio.cue("lock")
+    if before==0:
+        visual.release_time = 0
+        get_parent().report.audio.cue("lock")
     last = "Loaded %d rounds" % (ammo-before)
 
 func _unhandled_input(event):
+    if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_RIGHT:
+        visual.aiming = active and event.pressed
     if active and event.is_action_pressed("dash"):
         var allow := free_to_move() and dash_cooldown<=0
         get_parent().report.record("dash",{"allowed":allow,"cooldown":dash_cooldown,"pose":pose()})
@@ -150,16 +156,7 @@ func _physics_process(dt):
         body.crawl_pose(dist)
     elif crouched:
         body.bend_knees()
-    if third_person:
-        body.joints["right arm"].rotation.x = 0 if prone else -1.36-pitch
-        weapon.global_basis = pivot.global_basis.scaled(Vector3.ONE*.58)
-        weapon.global_position = body.parts["right hand"].global_position + pivot.global_basis*Vector3(.04,.07,-.13)
-    else:
-        camera.fov = 54 if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) else 82
-    if fallback_slide:
-        fallback_slide.position.z = .056 if shot_left>.15 or ammo==0 else 0.0
-    if slide:
-        slide.position = slide_home - Vector3.RIGHT*.03/slide.get_parent_node_3d().global_transform.basis.x.length() if shot_left > .15 or ammo == 0 else slide_home
+    visual.update_pose(dt)
 
 func try_fire() -> bool:
     # The shared controller also polls held fire. Only consume a fresh press.
@@ -175,11 +172,13 @@ func try_fire() -> bool:
         info.rejected = last
         get_parent().report.record("rejected",info)
         if ammo==0 and reload_left<=0 and shot_left<=0:
+            visual.dry_time = 0
             get_parent().report.audio.cue("dry")
         return false
     ammo -= 1
     copies[slot].mag = ammo
     shot_left = .23
+    visual.cycle_time = 0
     shots += 1
     info.attack = body.actor_id+"-"+str(shots)
     var from := camera.global_position
@@ -204,6 +203,8 @@ func try_fire() -> bool:
         last = "Surface hit"
     info.result = last
     info.ammo_after = ammo
+    info.aimed = visual.blend>.95
+    info.locked = ammo==0
     info.origin = get_parent().report.point(eye)
     info.aim = get_parent().report.point(aim)
     get_parent().report.record("shot",info)
@@ -297,7 +298,9 @@ func set_view(third: bool) -> void:
     if body:
         show_body()
         weapon.visible = true
-        weapon.reparent(self if third else camera,false)
+        var mount: Node3D = self if third else camera
+        if weapon.get_parent()!=mount:
+            weapon.reparent(mount,false)
         weapon.transform = Transform3D(Basis.IDENTITY,Vector3(.27,-.26,-.58))
 
 func show_body():

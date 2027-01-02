@@ -6,7 +6,7 @@
 
 ## Range drills
 
-[Foundation field sheet](foundation.md) · 6 movement course · 7 cover and pickups · 8 solo · 9 pair · 0 circuit · Esc guide · H diagnostic regions · C crouch · Z prone outside the guided clearance lesson.
+[Compact prop plan](../compact-prop-plan.md) · [Foundation field sheet](foundation.md) · 6 movement course · 7 cover and pickups · 8 solo · 9 pair · 0 circuit · Esc guide · H diagnostic regions · C crouch · Z prone outside the guided clearance lesson.
 
 **5 · Crawl.** [Prone movement and clearance](crawl.md). Tap Z to lie down or stand, C to crouch.
 
