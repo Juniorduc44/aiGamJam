@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "G01.1 frame surface and form with captured disperse and return GIF",
-  "snapshot_sha256": "2d552233e39d1393f136aca6a4d77ebff64e67a984ea576564e15bdfa991f471",
-  "turnover_sha256": "f147c49b4646f1842ded9c14f57905bfcef1be5a395337247291fd514377afd2"
+  "reason": "Add reusable visual realism tier rubric; assess and refine frame material; record evidence and R3 gaps",
+  "snapshot_sha256": "d3889ac50372323dcab37d46da3252afb43d8e0f54d90fb3bcca8f39a6a77649",
+  "turnover_sha256": "fa885ecb62ac95f18af7a3d684eca3cc1e4f879eb90e84f7357fc4ea7312baf3"
 }

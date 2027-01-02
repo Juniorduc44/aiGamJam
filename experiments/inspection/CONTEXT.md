@@ -2,13 +2,17 @@
 
 Run `bash preview-glock.sh` or `bash play.sh --glock` from the experimental root. The default launcher continues to open the character lab.
 
-### G01.1 — Frame study
+### G01.2 — Visual realism standard and frame study
 
-![Studio dispersing all 42 pieces and returning to the assembled view](views/disperse.gif)
+![G01.1 historical capture: studio dispersing all 42 pieces and returning to assembled view](views/disperse.gif)
 
-Choose **Frame** from the menu, then scroll to zoom and drag to rotate. The revised exterior has continuous finger contours, a rounded guard, softer transitions at the rear and a fine polymer surface. The other 41 pieces retain their original definitions. This is a visual game prop with a solid display shell.
+Choose **Frame** from the menu, then scroll to zoom and drag to rotate. The [visual realism standard](../../quality/visual-realism.md) defines cumulative R0–R4 gates. This frame is preliminarily **R2 (crafted realism)**, targeting R3. The revised finish has filtered polymer grain, a darker tactile zone and controlled highlights. Other 41 part definitions and frame geometry are unchanged. [Assessment and before/after evidence](realism-assessment.md). The GIF above is the prior G01.1 animation; screenshots below show G01.2.
 
 ![Isolated frame](views/frame.png)
+
+![Oblique frame inspection](views/frame-oblique.png)
+
+[Previous finish](views/frame-before.png) · [Opposite side](views/frame-opposite.png) · [Closer view](views/frame-close.png)
 
 ![Assembled study](views/assembled.png)
 

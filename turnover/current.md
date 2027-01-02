@@ -1,8 +1,8 @@
-# Experimental turnover 005
+# Experimental turnover 006
 
-G01.1 · 2027-01-02 · experimental only. [Parts studio](../experiments/inspection/CONTEXT.md) runs via `bash preview-glock.sh`. Select Frame for the revised visual shell. Other 41 definitions unchanged. Godot selection, reassembly and character regression tests passed. 31 X11 frames show dispersion and return with identical start and end PNGs. Owner visual assessment and GPU performance pending. The default character lab remains available.
+G01.2 · 2027-01-02 · experimental only. [Visual realism standard](../quality/visual-realism.md) and [frame assessment](../experiments/inspection/realism-assessment.md) added. Frame shader only: filtered grain, tactile zone and restrained highlights; geometry and other 41 part definitions unchanged. Preliminary R2, R3 target blocked on close-up defects and missing alternate lighting evidence. Godot tests and 31 X11 animation samples passed; identical endpoints. Owner acceptance and GPU performance remain pending; run `bash preview-glock.sh` and choose Frame.
 
-Date — 2027-01-02. Branch experimental. Prior published checkpoint 8b88727435af1cb4bf8f231e84cae86daf68c682431fd99d02f42983989c736a. Skeleton baseline 3622d5e23c65f0eb2c65b60b7c7a53e24c8dd03753371b0b2c7aac4195d1f0ec.
+Date — 2027-01-02. Branch experimental. Prior published checkpoint c634cf6594d6918f6dadbcce5cdac9714c320dbe18a5cfeb25e95ffca7fe4965. Skeleton baseline 3622d5e23c65f0eb2c65b60b7c7a53e24c8dd03753371b0b2c7aac4195d1f0ec.
 
 Read [START_HERE](../START_HERE.md). [Plan](../experiments/blood-zombie/CONTEXT.md) · [Identity contract](../experiments/blood-zombie/character-records.md) · [state](../project/current-state.md) · [README](../README.md).
 

@@ -15,3 +15,6 @@ assessment.json (create from template, unrecorded questions are NOT_TESTED)
 Run `python3 _tools/workspace_check.py`; separately review truth and adequacy of evidence. The checker validates records, not actual outcomes.
 
 For relationship assessments follow [workspace continuity](../_shared/workspace-continuity.md); structural evidence is not semantic QA.
+
+## Asset visual-quality assessment
+For realistic visual assets, follow the [visual realism standard](visual-realism.md). This experimental rubric records the earned tier, evidence and unresolved visual and performance gates separately from workspace integrity.

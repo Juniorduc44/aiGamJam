@@ -175,6 +175,8 @@ func molded(path:Array,depth:float,bevel:float,mat:Material):
 func display_shell():
     var polymer:=ShaderMaterial.new()
     polymer.shader=preload("res://polymer.gdshader")
+    var grip_finish:=polymer.duplicate() as ShaderMaterial
+    grip_finish.set_shader_parameter("tactile_zone",1.0)
     var trim:=finish("191c1e",.05,.68)
     var recess:=finish("090c0d",.04,.74)
     molded([Vector2(-3.26,1.345),Vector2(3.21,1.345),
@@ -211,7 +213,7 @@ func display_shell():
         block(1.65,.63,.477*side,.91,.10,.011,recess,.049).rotation.z=.072
         # Raised border merges with the original detachable texture panels.
         block(2.13,-1.15,side*.445,1.31,2.52,.044,trim,.16).rotation.z=.291
-        block(2.13,-1.15,side*.465,1.23,2.45,.012,polymer,.14).rotation.z=.291
+        block(2.13,-1.15,side*.465,1.23,2.45,.012,grip_finish,.14).rotation.z=.291
         for j in 3:
             rod([.17,2.47,.13][j],[.986,.63,1.25][j],side*.459,.093 if j==0 else .070,.011,recess,2)
     for i in 7:

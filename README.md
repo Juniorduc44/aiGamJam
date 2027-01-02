@@ -8,13 +8,17 @@ An isolated Godot 4.8 observation range for developing our own characters and zo
 
 Run `bash preview-glock.sh` to inspect the new procedural display model. Click **Disperse all**, select any of the 42 cells, then drag and zoom to inspect it. **All pieces** and **Reassemble** restore the full model. Press **F8** for a local snapshot. The [studio notes](experiments/inspection/CONTEXT.md) cover the Blood animation tests, model scope and controls.
 
-### G01.1 — Frame study
+### G01.2 — Visual realism standard and frame study
 
-![Studio dispersing all 42 pieces and returning to the assembled view](experiments/inspection/views/disperse.gif)
+![G01.1 historical capture: studio dispersing all 42 pieces and returning to assembled view](experiments/inspection/views/disperse.gif)
 
-Choose **Frame** from the menu, then scroll to zoom and drag to rotate. The revised exterior has continuous finger contours, a rounded guard, softer transitions at the rear and a fine polymer surface. The other 41 pieces retain their original definitions. This is a visual game prop with a solid display shell.
+Choose **Frame** from the menu, then scroll to zoom and drag to rotate. The [visual realism standard](quality/visual-realism.md) defines cumulative R0–R4 gates. This frame is preliminarily **R2 (crafted realism)**, targeting R3. The revised finish has filtered polymer grain, a darker tactile zone and controlled highlights. Other 41 part definitions and frame geometry are unchanged. [Assessment and before/after evidence](experiments/inspection/realism-assessment.md). The GIF above is the prior G01.1 animation; screenshots below show G01.2.
 
 ![Isolated frame](experiments/inspection/views/frame.png)
+
+![Oblique frame inspection](experiments/inspection/views/frame-oblique.png)
+
+[Previous finish](experiments/inspection/views/frame-before.png) · [Opposite side](experiments/inspection/views/frame-opposite.png) · [Closer view](experiments/inspection/views/frame-close.png)
 
 ![Glock visual study](experiments/inspection/views/assembled.png)
 ![42 individual pieces](experiments/inspection/views/spread.png)

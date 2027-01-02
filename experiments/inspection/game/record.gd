@@ -18,6 +18,15 @@ func record():
     studio.redraw()
     for i in 3: await RenderingServer.frame_post_draw
     root.get_texture().get_image().save_png(out+"/frame.png")
+    for view in [["frame-opposite",2.86,.13,1.81],["frame-oblique",.82,.31,1.48],["frame-close",.28,.07,1.95]]:
+        studio.yaw=view[1]
+        studio.pitch=view[2]
+        studio.zoom=view[3]
+        studio.redraw()
+        for i in 3: await RenderingServer.frame_post_draw
+        if root.get_texture().get_image().save_png(out+"/"+view[0]+".png")!=OK:
+            quit(1)
+            return
     studio.inspect(-1)
     for i in 31:
         if i==1 or i==16: studio.toggle.pressed.emit()

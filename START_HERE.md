@@ -1,6 +1,6 @@
 # Start here
 
-G01 · 2027-01-02 · experimental only. [Parts studio](experiments/inspection/CONTEXT.md) runs with `bash preview-glock.sh`. Character lab remains the default. Godot checks, studio F8 capture, X11 renders and Blood VM curve checks passed. Original GLB unavailable, simplified display internals, native Blood and hardware performance unverified. Next step is owner visual review.
+G01.2 · 2027-01-02 · experimental only. [Visual realism standard](quality/visual-realism.md) and [frame assessment](experiments/inspection/realism-assessment.md) define R0–R4; frame preliminarily R2, targeting R3. Run `bash preview-glock.sh`. Godot tests and four graphical views passed capture; R3 deficiencies, second lighting setup, owner acceptance and GPU performance remain open. Character lab remains default.
 
 **Experimental branch.** Use the [Blood zombie plan](experiments/blood-zombie/CONTEXT.md) and [branch turnover](turnover/current.md). Confirm the Git branch is experimental before any write or publish. Do not merge or push to main. The standard steps below still apply.
 1. Open [CONTEXT.md](CONTEXT.md). Route incoming transcripts, articles or research material directly to [research intake](research/CONTEXT.md) instead of default gameplay work in this session; independent game work continues; no special phrase is required. For game development, read the [project profile](project/profile.md).
