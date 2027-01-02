@@ -28,13 +28,12 @@ func build(scene):
                 var spoke = bay._mesh_box(self,Vector3(0,.022,-1.25).rotated(Vector3.UP,i*PI/4)+Vector3.BACK*2,Vector3(.04,.012,2.5),TEAL)
                 spoke.rotation.y = i*PI/4
             for i in 2:
-                var x := 3.0 if i else -3.0
+                var x := 7.5 if i else -7.5
                 var gap := .50 if i else 1.4
                 var tint := GOLD if i else TEAL
                 for side in [-1,1]:
                     solid(Vector3(x+side*(.5+gap/2),1,-1.5),Vector3(1,2,.4))
                 label("%.2f m"%gap,Vector3(x,2.3,-1.5),tint)
-                x = 7.5 if i else -7.5
                 var h := 1.2 if i else .18
                 solid(Vector3(x,h/2,-8),Vector3(3,h,2),tint)
                 if not i:

@@ -4,7 +4,7 @@
 
 **Purpose.** Use the range as a repeatable place to prove that movement, equipment, surroundings and infected behave consistently. A player should be able to predict what will happen, explain what happened and repeat it deliberately. Keep the setting, story, win conditions and final balance open.
 
-**Resume here.** [Field sheet and results](e02-range/foundation.md). Continue at F10. Keep F00–02 as controls. Owner accepted partial F01. Direct Z rises remain open for owner review.
+**Resume here.** [Field sheet and results](e02-range/foundation.md). F03–15 built. Next inspect compact prop presentation and collect player feedback. Keep F00–02 as controls. Owner accepted partial F01. Direct Z rises remain open for owner review.
 
 ## Choose the next playable change
 
@@ -39,12 +39,12 @@ The arrows show the normal order. Use the prerequisites below to run independent
 | F07 | Fit and operate a weapon in both views | F05, F06 | X02, X20 | [Automated subset, REVIEW](e02-range/foundation.md) |
 | F08 | Exercise weapon decisions and ammunition | F07 | X03, X04, X06, X21 | [Automated subset, REVIEW](e02-range/foundation.md) |
 | F09 | Reach, use and release a test object | F04, F08 | X22 | [Automated subset, REVIEW](e02-range/foundation.md) |
-| F10 | Isolate sight, hearing and memory | F04, F06 | X10, X11, X18 | NOT_TESTED |
-| F11 | Follow a remembered point around obstacles | F10 | X13, X19 | NOT_TESTED |
-| F12 | Receive, evade and block one strike | F06, F11 | X12, X13 | NOT_TESTED |
-| F13 | Interrupt an attack, retire and reset | F08, F12 | X01, X07–X09, X15 | NOT_TESTED |
-| F14 | Keep two infected independent | F13 | X01, X10–X13 | NOT_TESTED |
-| F15 | Repeat a combined course across views and timing | F09, F14 | X16, X27, X29 | NOT_TESTED |
+| F10 | Isolate sight, hearing and memory | F04, F06 | X10, X11, X18 | [Automated subset, REVIEW](e02-range/foundation.md) |
+| F11 | Follow a remembered point around obstacles | F10 | X13, X19 | [Automated subset, REVIEW](e02-range/foundation.md) |
+| F12 | Receive, evade and block one strike | F06, F11 | X12, X13 | [Automated subset, REVIEW](e02-range/foundation.md) |
+| F13 | Interrupt an attack, retire and reset | F08, F12 | X01, X07–X09, X15 | [Automated subset, REVIEW](e02-range/foundation.md) |
+| F14 | Keep two infected independent | F13 | X01, X10–X13 | [Automated subset, REVIEW](e02-range/foundation.md) |
+| F15 | Repeat a combined course across views and timing | F09, F14 | X16, X27, X29 | [Automated subset, REVIEW](e02-range/foundation.md) |
 
 ## Character and environment
 

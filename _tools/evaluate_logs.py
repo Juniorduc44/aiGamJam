@@ -160,6 +160,53 @@ def check_crawl(events, metrics, findings):
         findings.append("NOT_TESTED — F02 " + ", ".join(missing) if missing else "PASS — F02 recorded actions")
 
 
+def check_trials(events, lives, metrics):
+    """Reconcile only instrumented range versions. Partial runs are valid."""
+    threats, finished, carrying = {}, set(), {}
+    received = drops = transfers = evaded = 0
+    visited = set()
+    for e in events:
+        kind, d = e["type"], e["data"]
+        run = e.get("drill_id")
+        if kind == "life":
+            visited.add(e["drill"])
+        if kind == "windup":
+            require(d["target"] == lives[run] and d["strike"] not in threats,
+                    "Wrong life or duplicate windup")
+            threats[d["strike"]] = (run, d["source"])
+        if kind in ("evaded", "incoming"):
+            key = d["strike"]
+            require(threats.get(key) == (run, d["source"]) and key not in finished,
+                    "Unmatched or repeated strike")
+            finished.add(key)
+            if kind == "incoming":
+                require(d["victim"] == lives[run] and d["drill"] == run and d["region"]
+                        and 0 < d["damage"] == min(15, d["before"])
+                        and d["after"] == d["before"] - d["damage"], "Incoming HP mismatch")
+                received += 1
+            else:
+                evaded += 1
+        if kind == "object":
+            require(d["after"] - d["before"] == d["added"] and 0 <= d["added"] <= 6
+                    and 0 <= d["after"] <= 72, "Invalid pickup transfer")
+            if not d["accepted"]:
+                require(not d["added"], "Denied pickup added ammunition")
+            elif d["action"] == "drop":
+                require(carrying.pop(run, None) == d["id"] and not d["added"], "Invalid drop")
+                drops += 1
+            else:
+                require(d["action"] == "take" and run not in carrying and d["id"], "Duplicate pickup")
+                carrying[run] = d["id"]
+                transfers += d["added"]
+                require(transfers <= 6, "Pack refilled on reset")
+        if kind == "posture" and not d["allowed"]:
+            require(d["before"] == d["after"], "Blocked stance changed state")
+    metrics.update(drills=sorted(visited), windups=len(threats), evaded=evaded,
+                   landed=received, drops=drops, pack_rounds=transfers)
+    for tag in ("posture", "jump", "dash", "object", "route", "gate", "footfall"):
+        metrics[tag] = sum(e["type"] == tag for e in events)
+
+
 def check_range(events, state, archive, metrics, findings):
     actions = [e for e in events if e["type"] in ("shot", "rejected")]
     incoming = [e["data"] for e in events if e["type"] == "incoming"]
@@ -169,6 +216,7 @@ def check_range(events, state, archive, metrics, findings):
             "Incoming history differs from timeline")
     lives = {e["drill_id"]: e["data"]["id"] for e in events if e["type"] == "life"}
     if lives:
+        check_trials(events, lives, metrics)
         require(len(set(lives.values())) == len(lives) and lives[state["drill_id"]] == state["player"],
                 "Stale player life")
     drills = Counter()

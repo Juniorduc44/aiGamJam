@@ -87,6 +87,28 @@ class LogChecks(unittest.TestCase):
         with self.assertRaises(logs.Invalid):
             logs.check_crawl([start, dict(type="crawl_request", drill=5, data=bad)], {}, [])
 
+    def test_incoming_strike_requires_unique_matching_warning(self):
+        def event(kind, **data):
+            return dict(type=kind, drill_id="one", data=dict(source="a", strike="a-1", **data))
+        cue = event("windup", target="p")
+        wound = event("incoming", victim="p", drill="one", region="head", before=9, damage=9, after=0)
+        metrics = {}
+        logs.check_trials([cue, wound], {"one":"p"}, metrics)
+        self.assertEqual(metrics["landed"], 1)
+        for rows in ([wound], [cue, wound, wound], [cue, event("evaded"), wound]):
+            with self.assertRaises(logs.Invalid):
+                logs.check_trials(rows, {"one":"p"}, {})
+        wound["data"]["after"] = 1
+        with self.assertRaises(logs.Invalid):
+            logs.check_trials([cue, wound], {"one":"p"}, {})
+
+    def test_pack_cannot_refill_on_reset(self):
+        take = dict(type="object", drill_id="one",
+                    data=dict(id="tag", accepted=True, action="take", added=6, before=1, after=7))
+        for rows in ([take, take], [take, dict(take, drill_id="two")]):
+            with self.assertRaises(logs.Invalid):
+                logs.check_trials(rows, {}, {})
+
     def test_cli(self):
         def run(code):
             result = subprocess.run([sys.executable, logs.__file__, str(self.root), "--json"],

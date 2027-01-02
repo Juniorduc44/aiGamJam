@@ -6,13 +6,13 @@
 
 ## Range drills
 
-[Foundation field sheet](foundation.md) · 6 movement course · 7 cover and pickups · H diagnostic regions · C crouch · Z prone outside the guided clearance lesson.
+[Foundation field sheet](foundation.md) · 6 movement course · 7 cover and pickups · 8 solo · 9 pair · 0 circuit · Esc guide · H diagnostic regions · C crouch · Z prone outside the guided clearance lesson.
 
 **5 · Crawl.** [Prone movement and clearance](crawl.md). Tap Z to lie down or stand, C to crouch.
 
 **4 · Clearance.** [Playable crouch checklist and results](clearance.md). C toggles crouch.
 
-Run `bash play.sh` (or `bash play.sh --range`) from the repo or ZIP. These are independent of the [first extraction run](../e01-survival-loop/playtest.md). A new drill restores health and replaces targets. Rounds spent stay spent. T repeats the current drill. E restores reserve only.
+Run `bash play.sh` (or `bash play.sh --range`) from the repo or ZIP. These are independent of the [first extraction run](../e01-survival-loop/playtest.md). A new drill restores health and replaces targets. Rounds spent stay spent. T repeats the current drill. E restores reserve outside Bench and Circuit.
 
 1. **Anatomy.** Press 1. Fire at the chest, then at one shin. Check the victim ID, anatomical side, effective damage and remaining HP. Press F to compare magazines. A trainer can take damage without awarding a kill. At zero HP press T for a fresh target.
 2. **Crossing.** Press 2. Follow a hand or foot while the trainer walks. Try V to compare cameras. Track hits separately from shots, presses and kills.
@@ -29,9 +29,9 @@ The supplied *Zombie Survival | Mechanics, character builds and Competitive Dive
 | Scope | Running in this scene | Still to validate or build |
 | --- | --- | --- |
 | A · Character | Shared 19-region body, five pivots, side-specific legs. Head ×4, neck ×2, torso ×1, pelvis ×0.9, limbs ×0.65. Each leg independently reaches 25 applied damage before pursuit slows from 2.7 to 1.755 m/s. | A player movement capsule handles scenery. Target regions handle weapon and strike traces. Test stance changes, collision between actors, pose extremes and character art. |
-| B · Movement | Existing extraction controls, two views, first-person zoom and dash. Foot noise uses grounded displacement. | Orbit, crouch, prone, clearance, backward tuning and direction-by-gait accounting. |
+| B · Movement | Existing extraction controls, two views, first-person zoom and dash. Foot noise uses grounded displacement. | Orbit, backward tuning and direction-by-gait accounting. |
 | C · Items | One model digest and two instance digests. Fresh press, 12-round magazine, 0.23 s cooldown, 1.35 s reload. Swap cancels reload. Camera and avatar traces check cover. | Verify the real Glock grip and moving parts. Draw, spread, equipment pickup and drop, ownership, durable inventory and more weapons remain open. |
-| D–E · Awareness | Per-actor sight cone (120°, 18 m), suspicion, memory, search, short-range strike and recovery. Walk and sprint radii 7 and 14 m, pistol 34 m, cover multiplier 0.68. A missed shot still makes sound. | One sight sample, range-specific obstacle steering and swept rays approximate the reference. No shade sampling, full body visibility, crowd routing, detailed hand volume or audible effects yet. |
+| D–E · Awareness | Per-actor sight cone (120°, 18 m), suspicion, memory, search, short-range strike and recovery. Walk and sprint radii 7 and 14 m, pistol 34 m, cover multiplier 0.68. A missed shot still makes sound. | Region sampling, range-specific obstacle steering and swept rays approximate the reference. No shade sampling, full body visibility, crowd routing, detailed hand volume or audible effects yet. |
 | F · Evidence | Session-local player and opponent IDs, drill IDs, per-copy ammo, press history, attack and contact links, actual HP loss and lethal flag. Trainer kills excluded. | Incoming strikes have a separate in-memory list. Add unique strike IDs, durable deduplication, life records, movement bins and reconciled summaries before ranking. |
 | G–I · Competitive Diversity | Practice counters only. A zero-shot session has no accuracy rate. | Keep clean escapes separate from avoiding detection. Combine hits and shots before computing ratios. Defer rankings, progression, payouts and publication until separately approved. |
 

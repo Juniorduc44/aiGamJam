@@ -6,8 +6,8 @@ r="$PWD/.verification/graphics"
 game="$PWD/experiments/e01-survival-loop/game"
 mode=${1:-capture}
 case "$mode" in
-    capture|input|crawl|clearance|fight|evade|benchmark|vulkan) ;;
-    *) echo 'Usage: bash _tools/gpu_lab.sh [capture|input|crawl|clearance|fight|evade|benchmark|vulkan]' >&2; exit 2 ;;
+    capture|input|crawl|clearance|fight|evade|benchmark|circuit|vulkan) ;;
+    *) echo 'Usage: bash _tools/gpu_lab.sh [capture|input|crawl|clearance|fight|evade|benchmark|circuit|vulkan]' >&2; exit 2 ;;
 esac
 if [[ ! -x "$r/x11/Xvfb" || ! -x "$r/vgl/opt/VirtualGL/bin/vglrun" || ! -f "$r/nvidia/nvidia_icd.json" ]]; then
     echo 'Missing private runtime. See setup/graphics.md.' >&2
@@ -117,6 +117,32 @@ print('PASS: X11 mouse, keyboard, F00 shot sequence, camera and movement')
 PY
         fi
         ;;
+    circuit)
+        for cap in 30 60 120; do
+            timeout 130 "${cmd[@]}" --max-fps "$cap" --script res://range/circuit.gd 2>&1 | tee -a "$log"
+        done
+        python3 - "$log" <<'PY'
+import math, re, sys
+from pathlib import Path
+
+lines = Path(sys.argv[1]).read_text().splitlines()
+if sum(line.startswith('Circuit checks: ') and line.endswith('failures: 0') for line in lines) != 3:
+    sys.exit('Missing successful circuit suite')
+routes = [line for line in lines if line.startswith('ROUTE ')]
+for armed in ('true', 'false'):
+    trials = [line for line in routes if line.startswith('ROUTE armed=' + armed + ' ')]
+    if len(trials) != 9:
+        sys.exit('Missing circuit repeats')
+    positions = []
+    for line in trials:
+        point = re.search(r'"end": \((.*?)\)', line).group(1)
+        positions.append(tuple(map(float, point.split(','))))
+    if (len({line.split('"tick": ')[1] for line in trials}) != 1
+            or any(math.dist(p, positions[0]) > .10 for p in positions)):
+        sys.exit('Circuit outcome changed with render cap')
+print('PASS: 18 matched circuit trials')
+PY
+        python3 _tools/evaluate_logs.py "$out" ;;
     benchmark)
         timeout 260 "${cmd[@]}" --script "$PWD/_tools/range_benchmark.gd" 2>&1 | tee "$log"
         grep -q '^TRIAL 3 ' "$log" ;;

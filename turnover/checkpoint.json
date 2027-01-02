@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Add measured movement, cover, region and pickup trials with regression checks",
-  "snapshot_sha256": "fd710e3162acf9465203334dd2130af85c20da129407b0c18a17093a01403c3e",
-  "turnover_sha256": "c59d92534cad64a3e240174c3ebac5cf04e30f5c747c65010d7cff7d2077e1e6"
+  "reason": "Add observer and combined range trials with life, strike and pacing verification",
+  "snapshot_sha256": "4f9cdf06442c65538270f284bec5a1bc7e6948841ab646b54333ab0aca8358b7",
+  "turnover_sha256": "aeb0357b2659d6fd017b8e7889a7f3786ff128cc68fe2a0050e9c95526428e12"
 }

@@ -6,10 +6,12 @@ var drill_id := ""
 var metres := 0.0
 var previous := Vector3.ZERO
 var impacts := []
+var resolved := {}
 var clock := 0.0
 var info_panel: Label
 var result_panel: Label
 var prompt: Label
+var help_panel := ColorRect.new()
 var drill_name := ["CIRCUIT","ANATOMY","CROSSING","LISTENERS","CLEARANCE","CRAWL","COURSE","BENCH","SOLO","PAIR"]
 var course
 var pack_left := 6
@@ -35,10 +37,33 @@ func _ready():
     info_panel = caption(layer,12,22,Color("#ffc477"))
     result_panel = caption(layer,53,18,Color.WHITE)
     prompt = caption(layer,639,18,Color("#ffe1a9"))
-    caption(layer,676,17,Color("#a1c1d5")).text = "WASD   Shift sprint   Q dash   RMB zoom   LMB fire   R reload   F swap   V view   Esc pause      F8 ZIP   F9 logs"
+    caption(layer,676,17,Color("#a1c1d5")).text = "WASD   Shift sprint   Q dash   RMB zoom   LMB fire   R reload   F swap   V view   Esc guide      F8 ZIP   F9 logs"
     var cross := caption(layer,343,22,Color.WHITE)
     cross.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     cross.text = "+"
+    layer.add_child(help_panel)
+    help_panel.color = Color("#0b141bf5")
+    help_panel.position = Vector2(110,117)
+    help_panel.size = Vector2(1060,486)
+    help_panel.hide()
+    var guide := Label.new()
+    help_panel.add_child(guide)
+    guide.position = Vector2(34,27)
+    _font(guide,20,Color("#ffe1a9"))
+    guide.text = """FIELD GUIDE     /     ESC  resume        T  reset        F8  save        F9  open logs
+
+1   Anatomy      2   Crossing      3   Listeners       H   show hit regions
+4   Clearance    Follow the prompts with C and V
+5   Crawl           Try Z and C under the roof, then Z in the open
+6   Course         Left lane passes, right lane stops. Try each stance.
+7   Bench          V to see over cover. Sidestep and aim again. E take, G drop.
+8   Solo             B gate, N call. Watch the last cue and dodge on WINDUP.
+9   Pair              Break sight, compare reactions, then try one loud shot.
+0   Circuit         Crawl under gold. Rise, take the tag, switch view, evade.
+
+C crouch    Z prone / stand    Space jump    Shift sprint    Q dash    V camera
+RMB aim    LMB fire    R reload    F swap pistol    E refill outside Bench and Circuit
+H regions     Blue = anatomical left     Orange = right     Green = centre"""
     attach_report()
     reset_drill(1)
 
@@ -69,6 +94,7 @@ func reset_drill(number: int, retry := false):
         player.apply_pose(false)
     report.record("reset",{"next":number,"reload_cancelled":player.reload_left>0})
     report.actors.clear()
+    resolved.clear()
     for old in subjects:
         old.free()
     subjects.clear()
@@ -146,10 +172,17 @@ func noise(at: Vector3, radius: float, reason: String):
             report.record("heard",{"id":actor.actor_id,"reason":reason,"position":report.point(at)})
 
 func wound(actor, region: String):
+    if not player.active or actor.hp<=0 or actor.state!="swing" or actor.strike_id.is_empty():
+        return
+    if actor.strike_id in resolved:
+        return
+    resolved[actor.strike_id] = true
     var before: int = player.health
+    player.last_hit = 0 # Per-strike deduplication instead of global invulnerability.
     player.damage(15)
     var lost: int = before-player.health
-    impacts.append({"drill":drill_id,"source":actor.actor_id,"victim":player.body.actor_id,"region":region,"damage":lost})
+    impacts.append({"drill":drill_id,"strike":actor.strike_id,"source":actor.actor_id,"victim":player.body.actor_id,
+        "region":region,"damage":lost,"before":before,"after":player.health})
     report.record("incoming",impacts.back())
     player.last = "%s struck your %s   /   -%d HP" % [actor.actor_id.left(4),region,lost]
 
@@ -192,13 +225,17 @@ func _process(_dt):
     if drill in [3,8,9]:
         prompt.text = "B gate   N sound   C/Z low   Q evade   T reset" if drill!=3 else "Q evade   T reset"
         for a in subjects:
-            prompt.text += "     %s / %s" % [a.state,a.cue]
+            prompt.text += "    %s %s / %s" % [a.actor_id.left(4),a.state.to_upper(),a.cue]
+    for actor in subjects:
+        if actor.state=="windup":
+            result_panel.text = "WINDUP   /   "+actor.actor_id.left(4)+"    %.2f s   /   Move sideways or dash now"%actor.phase
     if lane:
         info_panel.text = "F01    /    CLEARANCE       %s       %s PERSON       %02d / 19" % ["CROUCHED" if player.crouched else "STANDING","THIRD" if player.third_person else "FIRST",lane.step]
         result_panel.text = "%s     |     Height %.2f m     Eye %.2f m     Shot %.2f m" % [lane.notice,player.movement_shape.shape.height,player.pivot.position.y,player.shot_height()]
         prompt.text = lane.STEPS[lane.step]+"      /      4   Restart test"
     if crawl:
         crawl.show_progress()
+    help_panel.visible = status=="paused"
     if status != "running":
         prompt.text = "DOWN    /    T to retry" if status=="down" else "PAUSED    /    Esc to resume"
 

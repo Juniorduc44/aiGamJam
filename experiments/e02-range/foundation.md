@@ -20,3 +20,29 @@
 ## Run record
 
 **F03–09, working tree from 72827f0.** [Automated cases](../e01-survival-loop/game/range/foundation_test.gd) via `bash play.sh --range-test` use fixed 60 Hz physics. 342 checks passed with proxy and compact GLB. Standing, crouched and prone steady speeds, reverse, brake, jumps, dash, gate, step and slope controls, wall push, rig queries, shoulder lip, ammo and token checks reproduced. A small vertical seam stopped prone travel. Lengthening the bevel fixed it. Reloading prone previously replaced the standing collider. Added a regression case. Four earlier F8 archives still pass. Human timing and presentation pending. F07 detailed presentation follows the combined course.
+
+## Player pass
+
+Run `bash play.sh`. Esc shows the field guide. Resume with Esc before choosing a number. T repeats the drill. F8 once at the end is enough for one session. F9 opens the private folder.
+
+1. On **5**, tap Z and crawl under orange. Stop halfway. Try Z, then C. Exit and tap Z while still prone. These two direct rises are the only missing actions from the earlier owner run.
+2. On **6**, follow the outer left and right lanes, testing C, Z, Shift, Space and Q. Try H and V. Check for a stuck camera, hands or feet.
+3. On **7**, try the shoulder shot over the lip, then walk around it and re-aim. Collect and drop both tokens with E and G. Swap during reload with F.
+4. On **8**, close the gate with B and make a sound with N. Reopen it. Take a hit, then retry and dash sideways with Q when WINDUP appears. Repeat on **9**, compare both IDs and shoot one during the warning.
+5. On **0**, crawl through, stand with Z, take the tag with E and switch with V. Aim over cover, fire and step right. Dash sideways at WINDUP. Retry without firing. Predict the cue before each dodge. Save with F8. Describe any unexpected behavior, especially the warning, camera and feel.
+
+## Observer evidence
+
+Working tree from 839c561. The [suite](../e01-survival-loop/game/range/foundation_test.gd) now passes 484 checks. Added reverse and diagonal doorway crossings, landings, a held trigger and airborne region checks. Moving the course to the outer lanes removed a divider overlap in the original backward start. F10–14 cover near/far, an exposed limb, both legs, expiry, gate retry, blocked and missed strikes, simultaneous contacts, interrupted attacks, retirement and fresh lives. Moving sideways from a cramped booth was insufficient to dodge. In open space an 18-tick sidestep evades the warning. A standing hit landed on the left upper arm. Crouching took a head hit. **REVIEW** going prone avoids the high swing indefinitely. There is no low swing in this experiment. Route planning uses measured hall corners, with no general navigation or crowd solver. Contact and fall state are checked independently.
+
+Use `bash _tools/gpu_lab.sh circuit` on the [private display](../../setup/graphics.md) to reproduce the [matched route](../e01-survival-loop/game/range/circuit.gd). Wall time from script initialization to first frame excludes engine startup. Per-run timing uses rendered frame intervals. These include virtual display overhead. The unfired route still produces footsteps. Neither route asserts a stealth win.
+
+**F15 · NVIDIA RTX 4090 Laptop, OpenGL Compatibility, 1280×720, compact prop.** Six runs per cap, about 52 seconds per cap. All 18 outcomes matched within each branch. Armed spent one round against cover, 122 ticks to warning from the end of the sidestep. Unfired spent zero, 131 ticks. Both finished with 100 HP in recovery. All three F8 reports passed with six evades each. Initial wrapper expected 37 assertions, exit 1 despite 38/38 passing including ZIP save per cap. Replaced the brittle total with comparisons of results and positions across caps. Rechecked saved output.
+
+| Cap | First frame ms | Measured FPS range | Median ms range | p95 ms range |
+|---|---|---|---|---|
+| 30 | 467 | 30.03–30.11 | 33.22–33.34 | 36.06–38.12 |
+| 60 | 465 | 60.06–60.13 | 16.59–16.74 | 18.45–20.25 |
+| 120 | 618 | 119.97–120.17 | 8.26–8.32 | 10.62–11.11 |
+
+Human review is pending for all new drills. Machine coverage does not exhaust every approach angle, frame, pose combination, limb silhouette or manual visual judgment. Restore the previous checkpoint for comparison in a separate checkout. No save format changed.

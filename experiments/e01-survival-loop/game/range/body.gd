@@ -18,6 +18,12 @@ var last_part: MeshInstance3D
 var badge: Label3D
 var stride := 0.0
 var detour := Vector3.ZERO
+var retry := 0.0
+var plans := 0
+var strike_id := ""
+var swings := 0
+var fall := 0.0
+var seen_part := ""
 
 func joint(key: String, pos: Vector3):
     var pivot := Node3D.new()
@@ -167,7 +173,8 @@ func impact(zone: StaticBody3D) -> Dictionary:
     var lethal := hp == 0 and applied > 0 and kind == "infected"
     if lethal:
         state = "down"
-        visible = false
+        phase = 0
+        fall = 0
         for p in parts.values():
             p.collision_layer = 0
     return {"region":region,"victim":actor_id,"scaled":raw,"damage":applied,"remaining":hp,"kill":lethal}
@@ -192,15 +199,78 @@ func remember(at: Vector3, reason: String):
     if state not in ["windup","swing","recovery"]:
         state = "alert"
 
+func visible_part(player) -> String:
+    var eye := position+Vector3.UP*1.7
+    for key in player.body.parts:
+        if not blocked(eye,player.body.parts[key].global_position):
+            return key
+    return ""
+
+# Three rays reserve lateral clearance along the route, including the doorway.
+func clear_path(a: Vector3, b: Vector3) -> bool:
+    var side := (b-a).normalized().cross(Vector3.UP)*.36
+    for offset in [Vector3.ZERO,side,-side]:
+        if blocked(a+Vector3.UP+offset,b+Vector3.UP+offset):
+            return false
+    return true
+
+func plan():
+    plans += 1
+    retry = .26
+    detour = Vector3.ZERO
+    if clear_path(position,memory):
+        detour = memory
+    else:
+        var best := INF
+        var corners := []
+        if get_parent().drill in [8,9] and (position.z-1)*(memory.z-1)<0:
+            if get_parent().course.gate.position.y>3:
+                corners.append(Vector3(0,0,1.85 if position.z<1 else .15))
+                corners.append(Vector3(0,0,.15 if position.z<1 else 1.85))
+        else:
+            for x in [-6.25,-1.75,1.75,6.25]:
+                corners.append(Vector3(x,0,-4.95 if position.z < -4.3 else -3.05))
+            if get_parent().drill==0:
+                for x in [-1.35,1.35]:
+                    corners.append(Vector3(x,0,-1.3 if position.z<-.45 else .4))
+        for corner in corners:
+            var cost: float = position.distance_to(corner)+corner.distance_to(memory)
+            if position.distance_to(corner)>.2 and cost<best and clear_path(position,corner):
+                best = cost
+                detour = corner
+    var logbook = get_parent().report
+    logbook.record("route",{"id":actor_id,"goal":logbook.point(memory),"at":logbook.point(position),
+        "via":null if detour==Vector3.ZERO else logbook.point(detour),"plan":plans})
+
+func pursue(dt: float):
+    if retry<=0:
+        plan()
+    if detour==Vector3.ZERO or position.distance_to(detour)<.05:
+        return
+    var direction := (detour-position).normalized()
+    rotation.y = atan2(direction.x,direction.z)
+    var next := position.move_toward(detour,dt*minf(speed(),1.5 if state=="search" else 3.0))
+    for other in get_parent().subjects:
+        if other!=self and other.hp>0 and next.distance_to(other.position)<.69 and next.distance_to(other.position)<position.distance_to(other.position):
+            return
+    if clear_path(position,next+direction*.36):
+        position = next
+
 func step(player, dt: float):
     if hp <= 0:
+        fall = minf(fall+dt/.55,1)
+        rotation.x = -PI/2*smoothstep(0,1,fall)
+        position.y = .19*fall
+        badge.visible = false
         return
+    retry -= dt
     var start := position
     var delta_pos: Vector3 = player.position-position
     delta_pos.y = 0
     var dist := delta_pos.length()
     var sees := dist <= 18 and (dist < 1.25 or basis.z.dot(delta_pos.normalized()) >= .5)
-    if sees and not blocked(position+Vector3.UP*1.7,player.position+Vector3.UP*1.38):
+    seen_part = visible_part(player) if sees else ""
+    if not seen_part.is_empty():
         evidence = minf(1,evidence+dt*2.3)
         if evidence >= 1 or state not in ["quiet","suspicious"]:
             remember(player.position,"sight")
@@ -226,6 +296,7 @@ func step(player, dt: float):
             state = "recovery"
             phase = 1.5
         elif phase <= 0:
+            get_parent().report.record("evaded",{"strike":strike_id,"source":actor_id})
             state = "recovery"
             phase = 1.5
     elif state == "recovery":
@@ -248,29 +319,15 @@ func step(player, dt: float):
             rotate_y(dt*1.8)
         else:
             rotation.y = atan2(gap.x,gap.z)
-            if state == "alert" and gap.length() < 1.22 and cue == "sight":
+            if state == "alert" and gap.length() < 1.22 and cue == "sight" and not seen_part.is_empty():
+                swings += 1
+                strike_id = actor_id+"-"+str(swings)
+                get_parent().report.record("windup",{"strike":strike_id,"source":actor_id,"target":player.body.actor_id})
+                get_parent().report.audio.cue("warning")
                 state = "windup"
                 phase = .65
             else:
-                # Navigate around either of the two range dividers. Discard old
-                # waypoints as soon as the last known position has a clear ray.
-                if not blocked(position+Vector3.UP,memory+Vector3.UP):
-                    detour = Vector3.ZERO
-                elif detour == Vector3.ZERO or position.distance_to(detour)<.2:
-                    var best := INF
-                    for x in [-6.1,-1.9,1.9,6.1]:
-                        var corner := Vector3(x,0,-4.8 if position.z < -4.3 else -3.2)
-                        var cost := position.distance_to(corner)+corner.distance_to(memory)
-                        if position.distance_to(corner)>.25 and cost < best and not blocked(position+Vector3.UP,corner+Vector3.UP):
-                            best = cost
-                            detour = corner
-                var direction := gap.normalized() if detour==Vector3.ZERO else (detour-position).normalized()
-                rotation.y = atan2(direction.x,direction.z)
-                for offset in [0.0,.75,-.75,1.55,-1.55]:
-                    var travel := direction.rotated(Vector3.UP,offset)
-                    if not blocked(position+Vector3.UP,position+Vector3.UP+travel*.46):
-                        position += travel*dt*minf(speed(),1.5 if state == "search" else 3)
-                        break
+                pursue(dt)
     animate(position.distance_to(start),dt)
 
 # Fold the two leg segments while keeping the feet at the floor.

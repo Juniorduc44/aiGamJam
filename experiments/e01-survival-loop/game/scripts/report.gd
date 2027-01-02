@@ -64,7 +64,7 @@ func observe(force := false):
             var detail := [a.state,a.cue,a.hp,a.speed()]
             if actors.get(a.actor_id)!=detail:
                 actors[a.actor_id] = detail
-                record("actor",{"id":a.actor_id,"kind":a.kind,"state":a.state,"cue":a.cue,"hp":a.hp,"speed":a.speed(),"at":point(a.position),"memory":point(a.memory)})
+                record("actor",{"id":a.actor_id,"kind":a.kind,"state":a.state,"cue":a.cue,"hp":a.hp,"speed":a.speed(),"at":point(a.position),"memory":point(a.memory),"part":a.seen_part,"strike":a.strike_id})
             if sample:
                 positions[a.actor_id] = point(a.position)
     elif sample:
