@@ -14,7 +14,9 @@ for(const [name,kills,wave,time] of [['Fixture Alpha',9,2,80],['Fixture Beta',4,
  for(let i=0;i<kills;i++){run.on({type:'attack',weapon:0});run.on({type:'hit',weapon:0,kill:true,crit:true,value:96})}
  for(let i=1;i<wave;i++)for(let j=0;j<3;j++)run.on({type:'extract'})
  const entry=await scoreFor(name,run.read({wave,kills,time,steps:30}),'2027-01-02T00:00:00.000Z')
- sql.prepare('INSERT INTO scores(hash,payload,waves,kills,seconds,created,player_key,game_version) VALUES (?,?,?,?,?,?,?,?)').run(entry.integrityHash,JSON.stringify(entry),wave,kills,time,1,name.toLowerCase(),'5')
+ sql.prepare('INSERT INTO players(player_key,user_id,credential,public_key,counter) VALUES (?,?,?,?,0)').run(name,name,'fixture-'+name,'fixture')
+ sql.prepare('INSERT INTO arcade_aliases(alias_id,name,user_id) VALUES (?,?,?)').run(name,name,name)
+ sql.prepare('INSERT INTO scores(hash,payload,waves,kills,seconds,created,player_key,game_version,alias_id) VALUES (?,?,?,?,?,?,?,?,?)').run(entry.integrityHash,JSON.stringify(entry),wave,kills,time,1,name,'5',name)
 }
 const DB={prepare(query){const s=sql.prepare(query),bind=(...args)=>({bind,async first(){return s.get(...args)},async all(){return {results:s.all(...args)}},async run(){return {success:true,meta:{changes:s.run(...args).changes}}}});return bind()}}
 const flag=process.argv.indexOf('--port'),port=flag>=0?Number(process.argv[flag+1]):3000

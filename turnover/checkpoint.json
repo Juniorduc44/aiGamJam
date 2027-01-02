@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "partial",
-  "reason": "Managed read-only browser checks and 80-infected simulation stress evidence; preserve live v4 until remaining release gates.",
-  "snapshot_sha256": "1d32baf9f87d5785145ea5ca8ffa075bf242caaa58e1badfe5501851a3876022",
-  "turnover_sha256": "99cd42ad82a32dc706e80752ec791318507ad89012fb3fb0fb16806f4a8e5004"
+  "reason": "Exact Unicode aliases and many aliases per passkey verified in source; production release gates pending",
+  "snapshot_sha256": "fefb2dd56c8a19ee1ce5a8e9b40d02ae280f972fe9323b5d9657801ed9faff1c",
+  "turnover_sha256": "5d140ac475c09ce78de22588556ec224c4783fd507b261ada5fabaaa3e01bf38"
 }

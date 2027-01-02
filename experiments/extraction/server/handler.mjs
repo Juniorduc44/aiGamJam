@@ -1,5 +1,5 @@
 import {admin} from './admin.mjs'
-import {authorize,options,expectedOrigin,playerKey,nameHash} from './passkeys.mjs'
+import {authorize,options,expectedOrigin,playerKey,nameHash,findAlias} from './passkeys.mjs'
 import {categoryBoard,personalRanks} from './categories.mjs'
 import {categories} from '../src/categories.mjs'
 import {validate} from '../src/validate_score.mjs'
@@ -32,6 +32,12 @@ return async function handle(request,env,ctx){
    if(!metric||!Object.hasOwn(categories,metric))return json({error:'Invalid category'},400)
    return json(await categoryBoard(env.DB,metric))
   }
+  if(pathname==='/data/run-status.json'&&request.method==='GET'){
+   const name=searchParams.get('name')||''
+   try{playerKey(name)}catch{return json({error:'Invalid name'},400)}
+   const {results}=await env.DB.prepare('SELECT s.hash FROM scores s JOIN arcade_aliases a ON a.alias_id=s.alias_id WHERE a.name=? COLLATE BINARY ORDER BY s.created DESC,s.hash LIMIT 250').bind(name).all()
+   return json(results.map(r=>r.hash))
+  }
   if(pathname==='/data/ranks.json'&&request.method==='GET'){
    const name=searchParams.get('name')||''
    let key
@@ -41,8 +47,8 @@ return async function handle(request,env,ctx){
   if(pathname==='/data/leaderboard.json'&&request.method==='GET'){
    const {results}=await env.DB.prepare( `WITH best AS (
     SELECT hash, waves, kills, seconds, created,
-      ROW_NUMBER() OVER (PARTITION BY player_key ORDER BY waves DESC, kills DESC, seconds, created, hash) AS pos
-    FROM scores WHERE player_key IS NOT NULL
+      ROW_NUMBER() OVER (PARTITION BY alias_id ORDER BY waves DESC, kills DESC, seconds, created, hash) AS pos
+    FROM scores WHERE alias_id IS NOT NULL
    )
    SELECT s.payload FROM best b JOIN scores s ON s.hash=b.hash WHERE b.pos=1
    ORDER BY b.waves DESC, b.kills DESC, b.seconds, b.created, b.hash LIMIT 1000`).all()
@@ -54,7 +60,7 @@ return async function handle(request,env,ctx){
   if(request.headers.get('Content-Type')?.split(';')[0].toLowerCase()!=='application/json')return json({error:'JSON required'},415)
   if(limited(request.headers.get('CF-Connecting-IP')))return json({error:'Try again later'},429)
   if(Number(request.headers.get('Content-Length'))>8192||!request.body)return json({error:'Invalid size'},413)
-  let score,proof
+  let score,proof,ownerName
   const account=pathname.startsWith('/account/')
   const version=request.headers.get('X-Extraction-Version')
   if(!account&&version!==null&&version!=='5')return json({error:'Unsupported game version'},400)
@@ -70,32 +76,39 @@ return async function handle(request,env,ctx){
    const body=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(buf.subarray(0,n)))
    if(account){
     const name=body.name
-    if(typeof name!=='string'||!name||[...name].length>48||name!==name.trim().normalize('NFC')||/[\p{Cc}\p{Cs}\u2028-\u202e\u2066-\u2069]/u.test(name))throw Error()
+    playerKey(name)
     // Domain-separated challenge binding: account proof can never authorize a run.
     score={name,integrityHash:'account:'+playerKey(name)}
     proof=body.proof
+    ownerName=body.ownerName
    }else{
-    score=pathname==='/challenge'?body:body.score
+    score=pathname==='/challenge'?(body.score??body):body.score
+    ownerName=body.ownerName
     if(pathname==='/submit')proof=body.proof
     await validate(score,version==='5'?'5':'legacy')
     playerKey(score.name)
    }
   }catch{return json({error:'Invalid run'},400)}
   const bound=!account&&version==='5'?{...score,integrityHash:'v5:'+score.integrityHash}:score
-  if(pathname.endsWith('/challenge'))return json(await options(env.DB,bound))
+  if(pathname.endsWith('/challenge')){
+   try{return json(await options(env.DB,bound,ownerName))}
+   catch{return json({error:'Name unavailable or existing name not found'},409)}
+  }
   const key=playerKey(score.name)
   const epochs=account?null:await env.DB.prepare("SELECT COALESCE((SELECT revision FROM reset_epochs WHERE scope='all'),0) AS global_revision, COALESCE((SELECT revision FROM reset_epochs WHERE scope=?),0) AS player_revision").bind('player:'+key).first()
   try{
    if(!await verify(env.DB,bound,proof))throw Error()
   }catch{return json({error:'Passkey required for that name'},403)}
+  const alias=await findAlias(env.DB,key)
+  if(!alias)return json({error:'Name not confirmed'},409)
   if(account)return json({name:score.name,confirmed:true})
   const {integrityHash:hash,kills,wavesLasted,totalTimeSeconds}=score
-  const result=await env.DB.prepare("INSERT INTO scores (hash,payload,waves,kills,seconds,created,player_key,game_version) SELECT ?,?,?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM reserved_names WHERE name_hash=?) AND COALESCE((SELECT revision FROM reset_epochs WHERE scope='all'),0)=? AND COALESCE((SELECT revision FROM reset_epochs WHERE scope=?),0)=? ON CONFLICT(hash) DO NOTHING")
-   .bind(hash,JSON.stringify(score),wavesLasted,kills,totalTimeSeconds,Date.now(),key,version,await nameHash(key),epochs.global_revision,'player:'+key,epochs.player_revision).run()
+  const result=await env.DB.prepare("INSERT INTO scores (hash,payload,waves,kills,seconds,created,player_key,game_version,alias_id) SELECT ?,?,?,?,?,?,?,?,? WHERE EXISTS (SELECT 1 FROM arcade_aliases WHERE alias_id=? AND user_id=?) AND NOT EXISTS (SELECT 1 FROM reserved_names WHERE name_hash=?) AND COALESCE((SELECT revision FROM reset_epochs WHERE scope='all'),0)=? AND COALESCE((SELECT revision FROM reset_epochs WHERE scope=?),0)=? ON CONFLICT(hash) DO NOTHING")
+   .bind(hash,JSON.stringify(score),wavesLasted,kills,totalTimeSeconds,Date.now(),alias.player_key,version,alias.alias_id,alias.alias_id,alias.user_id,await nameHash(key),epochs.global_revision,'player:'+key,epochs.player_revision).run()
   if(result.success===false)throw Error('Write failed')
   if(!result.meta?.changes){
-   const prev=await env.DB.prepare('SELECT player_key FROM scores WHERE hash=?').bind(hash).first()
-   if(prev?.player_key!==playerKey(score.name))return json({error:'Score not eligible; start a new submission'},409)
+   const prev=await env.DB.prepare('SELECT alias_id FROM scores WHERE hash=?').bind(hash).first()
+   if(prev?.alias_id!==alias.alias_id)return json({error:'Score not eligible; start a new submission'},409)
   }
   if(ctx&&env.GITHUB_TOKEN&&result.meta?.changes)ctx.waitUntil(mirror(score,env))
   return json({stored:hash})

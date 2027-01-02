@@ -5,16 +5,16 @@ export function categoryQuery(metric,single=false){
  const value="CAST(json_extract(payload,'$.stats."+path+"') AS REAL)"
  const eligibility=minShots?" AND json_extract(payload,'$.stats.shotsFired') >= "+minShots:''
  return `WITH eligible AS (
-  SELECT hash, player_key, payload, created, ${value} AS value
-  FROM scores WHERE player_key IS NOT NULL${eligibility}
+  SELECT hash, alias_id, payload, created, ${value} AS value
+  FROM scores WHERE alias_id IS NOT NULL${eligibility}
  ), personal AS (
-  SELECT *, ROW_NUMBER() OVER(PARTITION BY player_key ORDER BY value DESC, created, hash) AS pick
+  SELECT *, ROW_NUMBER() OVER(PARTITION BY alias_id ORDER BY value DESC, created, hash) AS pick
   FROM eligible WHERE value IS NOT NULL
  ), ranked AS (
-  SELECT player_key,payload,value,ROW_NUMBER() OVER(ORDER BY value DESC,created,hash) AS rank
+  SELECT alias_id,payload,value,ROW_NUMBER() OVER(ORDER BY value DESC,created,hash) AS rank
   FROM personal WHERE pick=1
  )
- SELECT payload,value,rank FROM ranked ${single?'WHERE player_key=?':'ORDER BY rank LIMIT 1000'}`
+ SELECT payload,value,rank FROM ranked ${single?'WHERE alias_id=(SELECT alias_id FROM arcade_aliases WHERE name=? COLLATE BINARY)':'ORDER BY rank LIMIT 1000'}`
 }
 export async function categoryBoard(db,metric){
  const {results}=await db.prepare(categoryQuery(metric)).all()

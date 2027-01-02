@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {canonical, integrityHash, validate, appendScore} from './validate_score.mjs'
+import {canonical, integrityHash, validate, appendScore, validName} from './validate_score.mjs'
 import proxy from '../workers/leaderboard-proxy.js'
 import {expectedOrigin} from '../experiments/extraction/server/passkeys.mjs'
 
@@ -26,10 +26,13 @@ test('recursive canonical JSON hashes as UTF-8, independent of key insertion ord
   await assert.rejects(validate({...row, integrityHash: row.integrityHash.toUpperCase()}), /hash/)
 })
 
-test('NFC international names accept 48 code points, reject placeholders and malformed text', async () => {
-  assert.equal(await validate(await score('🥇'.repeat(48))), true)
-  for (const name of ['', ' Alice', 'Alice ', 'e\u0301', 'a\nb', 'a\u202eb', 'a\ud800b', '🥇'.repeat(49)])
-    await assert.rejects(validate(await score(name)), /name/)
+test('exact Unicode names accept 48 scalar values and reject controls and blank-only new names', async () => {
+ for(const name of ['🥇'.repeat(48),' Alice','Alice ','e\u0301','é','漢字','لَيْلَى','<script>','👩🏽‍🚀']) {
+  assert.equal(validName(name),true)
+  assert.equal(await validate(await score(name)),true)
+ }
+ for (const name of ['', '  ', '\u200b', 'a\nb', 'a\u202eb', 'a\ud800b', '🥇'.repeat(49)]) assert.equal(validName(name),false)
+ for (const name of ['', 'a\nb', 'a\u202eb', 'a\ud800b', '🥇'.repeat(49)]) await assert.rejects(validate(await score(name)),/name/)
 })
 
 test('structural and numeric checks reject self-hashed invalid results', async () => {

@@ -30,11 +30,20 @@ function count(n) {
   check(Number.isSafeInteger(n) && n >= 0 && n <= 1_000_000_000, 'counter')
 }
 
+// Exact Unicode scalar sequence, not a case-folded or normalized identifier.
+// Joiners, combining marks, emoji modifiers and variation selectors are valid.
+// Controls, lone surrogates, explicit bidi overrides and blank-only names are not.
+export function validName(name) {
+  return typeof name==='string' && [...name].length<=48 &&
+    /[\p{L}\p{N}\p{S}\p{P}]/u.test(name.replace(/[\p{Default_Ignorable_Code_Point}\u2800]/gu,'')) &&
+    !/[\p{Cc}\p{Cs}\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/u.test(name)
+}
 export async function validate(entry, rules='5') {
   fields(entry, [...summary, 'name', 'stats', 'timestamp', 'integrityHash'])
   const {name, stats: s, timestamp} = entry
-  check(typeof name === 'string' && name.length > 0 && [...name].length <= 48 &&
-    name === name.trim().normalize('NFC') && !/[\p{Cc}\p{Cs}\u2028-\u202e\u2066-\u2069]/u.test(name), 'name')
+  const legacyName=typeof name==='string' && name.length>0 && [...name].length<=48 &&
+    name===name.trim().normalize('NFC') && !/[\p{Cc}\p{Cs}\u2028-\u202e\u2066-\u2069]/u.test(name)
+  check(rules==='legacy'?legacyName:validName(name)||legacyName,'name')
   check(typeof timestamp === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(timestamp) &&
     Number.isFinite(Date.parse(timestamp)) && new Date(timestamp).toISOString() === timestamp, 'timestamp')
   fields(s, [...counters, 'accuracyPct', 'weaponUsage'])

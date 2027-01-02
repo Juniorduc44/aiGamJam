@@ -1,4 +1,4 @@
-import {playerKey,nameHash,expectedOrigin} from './passkeys.mjs'
+import {playerKey,nameHash,expectedOrigin,findAlias} from './passkeys.mjs'
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}})
 async function authorized(request,env){
  const secret=env.EXTRACTION_ADMIN_TOKEN
@@ -26,7 +26,7 @@ export async function admin(request,env){
   }
   const {action,name,confirm}=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(buffer.subarray(0,n)))
   if(!['reset_all_scores','reset_player_scores','delete_account'].includes(action))return json({error:'Invalid action'},400)
-  let key=null,target=null
+  let key=null,target=null,alias=null
   if(action==='reset_all_scores'){
    if(confirm!=='RESET ALL SCORES')return json({error:'Confirmation required'},400)
   }else{
@@ -34,17 +34,19 @@ export async function admin(request,env){
    key=playerKey(name);target=await nameHash(key)
    const phrase=(action==='delete_account'?'DELETE ACCOUNT ':'RESET SCORES ')+key
    if(confirm!==phrase)return json({error:'Confirmation required',confirmation:phrase},400)
-   if(!await env.DB.prepare('SELECT player_key FROM players WHERE player_key=?').bind(key).first())return json({error:'No such account'},404)
+   alias=await findAlias(env.DB,key)
+   if(!alias)return json({error:'No such alias'},404)
   }
   const db=env.DB,statements=[]
   if(action==='reset_all_scores'){
    statements.push(db.prepare('DELETE FROM scores'),db.prepare("DELETE FROM challenges WHERE score_hash NOT LIKE 'account:%'"))
   }else{
-   statements.push(db.prepare('DELETE FROM scores WHERE player_key=?').bind(key))
+   statements.push(db.prepare('DELETE FROM scores WHERE alias_id=?').bind(alias.alias_id))
    statements.push(action==='delete_account'?db.prepare('DELETE FROM challenges WHERE player_key=?').bind(key):db.prepare("DELETE FROM challenges WHERE player_key=? AND score_hash NOT LIKE 'account:%'").bind(key))
    if(action==='delete_account'){
     statements.push(db.prepare('INSERT INTO reserved_names(name_hash) VALUES (?) ON CONFLICT(name_hash) DO NOTHING').bind(target))
-    statements.push(db.prepare('DELETE FROM players WHERE player_key=?').bind(key))
+    statements.push(db.prepare('DELETE FROM arcade_aliases WHERE alias_id=?').bind(alias.alias_id))
+    statements.push(db.prepare('DELETE FROM players WHERE user_id=? AND NOT EXISTS (SELECT 1 FROM arcade_aliases WHERE user_id=?)').bind(alias.user_id,alias.user_id))
    }
   }
   statements.push(db.prepare('INSERT INTO reset_epochs(scope,revision) VALUES (?,1) ON CONFLICT(scope) DO UPDATE SET revision=revision+1').bind(key===null?'all':'player:'+key))

@@ -15,3 +15,6 @@ The public v4 state above is unchanged. The branch adds the [candidate implement
 
 ## Latest candidate verification
 [Iteration 06](../experiments/extraction/iteration-06.md) records the managed browser checks and 80-infected CPU/collision stress fixture. 61/63 automated game/service tests passed (zero failures, two virtual-authenticator cases unavailable); seven root validator/relay tests passed. UI visually verified with synthetic disposable read-only data. PNG download observed. No production migration, reset, registration or deployment; preview stopped. Release decision and remaining gates are documented in the newest handoff.
+
+## Latest candidate: exact arcade identities
+[Iteration 07](../experiments/extraction/iteration-07.md) implements exact Unicode aliases, separate ranks and multiple aliases under one authenticated account; preserves old credential and records with migration 0003. Reproduced all three authenticated live-v4 scores in migration tests. 65/67 game/service tests passed, two virtual-browser cases skipped, seven root validators passed; client and Worker compiled. User accepted old-client refresh. Public v4 remains unchanged; physical passkey, current UI, native sharing, GPU timing, and verified backup/migration remain release gates. Do not deploy old Worker after alias migration.

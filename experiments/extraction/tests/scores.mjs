@@ -8,10 +8,17 @@ import {integrityHash} from '../src/validate_score.mjs'
 import {createHandler,handle as protectedHandler} from '../server/handler.mjs'
 
 // The persistence suite isolates the write path. Production verification has separate integration tests.
-const handle=createHandler(async()=>true)
+const testVerify=async(db,score)=>{
+ if(db.raw.prepare('SELECT 1 FROM arcade_aliases WHERE name=?').get(score.name))return true
+ const {nameHash}=await import('../server/passkeys.mjs')
+ if(db.raw.prepare('SELECT 1 FROM reserved_names WHERE name_hash=?').get(await nameHash(score.name)))return true
+ fixturePlayer(db,score.name)
+ return true
+}
+const handle=createHandler(testVerify)
 const origin='https://extraction-london.goofypond65536.chatgpt.site'
 const timestamp='2027-01-02T11:28:00.000Z'
-const migration=['0000_scores','0001_handles','0002_version_admin'].map(n=>readFileSync(new URL('../drizzle/'+n+'.sql',import.meta.url),'utf8')).join('\n')
+const migration=['0000_scores','0001_handles','0002_version_admin','0003_exact_aliases'].map(n=>readFileSync(new URL('../drizzle/'+n+'.sql',import.meta.url),'utf8')).join('\n')
 
 // Use the actual migration and SQLite statements. Adapt only the D1 result shape.
 function database(t,initial=migration){
@@ -83,7 +90,7 @@ test('global saves survive independent browsers, deduplicate exact retries and r
  site(t)
  const a=await client()
  const first=await a.scoreFor("  雨☔ 東京 한글 Алиса ليلى O'Neil e\u0301  ",stats(2,3,70),timestamp)
- assert.equal(first.name,"雨☔ 東京 한글 Алиса ليلى O'Neil é")
+ assert.equal(first.name,"  雨☔ 東京 한글 Алиса ليلى O'Neil e\u0301  ")
  assert.equal(await a.submit(first,true),'Global')
  assert.equal(await a.submit(first,true),'Global')
  assert.deepEqual(await list(),[first])
@@ -98,17 +105,18 @@ test('global saves survive independent browsers, deduplicate exact retries and r
  assert.deepEqual((await b.standings()).entries,sorted.map(score=>({score,source:'Global'})))
 })
 
-test('one global position per owner even with case variants, worse runs and stale local history',async t=>{
+test('one global position per exact alias; case and width variants are separate, published weaker runs are not local',async t=>{
  site(t)
  const a=await client()
  const first=await a.scoreFor('Player One',stats(1,3,70),timestamp)
- const lower=await a.scoreFor('PLAYER   ONE',stats(1,2,60),timestamp)
+ const lower=await a.scoreFor('Player One',stats(1,2,60),timestamp)
+ const variant=await a.scoreFor('PLAYER   ONE',stats(1,1,60),timestamp)
  const best=await a.scoreFor('Ｐlayer one',stats(2,0,75),timestamp)
- for(const score of [first,lower,best,first])assert.equal(await a.submit(score,true),'Global')
- assert.deepEqual(await list(),[best])
- assert.deepEqual((await a.standings()).entries.map(e=>e.source),['Global','Local','Local'])
+ for(const score of [first,lower,variant,best,first])assert.equal(await a.submit(score,true),'Global')
+ assert.deepEqual(await list(),[best,first,variant])
+ assert.deepEqual((await a.standings()).entries.map(e=>e.source),['Global','Global','Published','Global'])
  const visitor=await client()
- assert.deepEqual((await visitor.standings()).entries,[{score:best,source:'Global'}])
+ assert.deepEqual((await visitor.standings()).entries,[best,first,variant].map(score=>({score,source:'Global'})))
 })
 
 test('changed payloads, invalid counters with recomputed digests and inconsistent totals are rejected without writes',async t=>{
@@ -203,15 +211,15 @@ test('independent categories use each player’s best eligible run, stable ties,
  site(t)
  const a=await client()
  const highWave=await a.scoreFor('Alpha',stats(4,1,200),timestamp)
- const highKills=await a.scoreFor('ALPHA',stats(2,9,80),timestamp)
+ const highKills=await a.scoreFor('Alpha',stats(2,9,80),timestamp)
  const competitor=await a.scoreFor('Beta',stats(2,4,100),timestamp)
  for(const entry of [highWave,highKills,competitor])assert.equal(await a.submit(entry,true),'Global')
  const read=async path=>(await fetch(origin+path)).json()
  const kills=await read('/data/category.json?metric=kills')
- assert.deepEqual(kills.map(r=>[r.score.name,r.value,r.rank]),[['ALPHA',9,1],['Beta',4,2]])
+ assert.deepEqual(kills.map(r=>[r.score.name,r.value,r.rank]),[['Alpha',9,1],['Beta',4,2]])
  const waves=await read('/data/category.json?metric=wavesLasted')
  assert.equal(waves[0].score.integrityHash,highWave.integrityHash)
- const personal=await read('/data/ranks.json?name=alpha')
+ const personal=await read('/data/ranks.json?name=Alpha')
  assert.deepEqual(personal.kills,{value:9,rank:1})
  assert.deepEqual(personal.wavesLasted,{value:4,rank:1})
  assert.equal(personal.accuracyPct,null) // fewer than ten firearm shots
@@ -228,7 +236,7 @@ test('account challenge does not create a score or reserve a name, account confi
  assert.equal(kind,'register')
  assert.equal(await env.DB.prepare('SELECT COUNT(*) AS n FROM players').first('n'),0)
  const record=await env.DB.prepare('SELECT score_hash FROM challenges WHERE nonce=?').bind(options.challenge).first()
- assert.equal(record.score_hash,'account:unclaimed')
+ assert.equal(record.score_hash,'account:Unclaimed')
  assert.equal((await ask('/account/confirm',{name:'Unclaimed',proof:{challenge:options.challenge,response:{}}})).status,403)
  assert.equal((await ask('/account/challenge',{name:'\ninvalid'})).status,400)
  const verified=await ask('/account/confirm',{name:'Name',proof:{}},handle)
@@ -242,6 +250,7 @@ function adminCall(env,body,token=ownerToken){
 }
 function fixturePlayer(db,name){
  db.raw.prepare('INSERT INTO players(player_key,user_id,credential,public_key,counter) VALUES (?,?,?,?,?)').run(name,'id-'+name,'key-'+name,'fixture',0)
+ if(db.raw.prepare("SELECT 1 FROM sqlite_master WHERE name='arcade_aliases'").get())db.raw.prepare('INSERT INTO arcade_aliases(alias_id,name,user_id) VALUES (?,?,?)').run('alias-'+name,name,'id-'+name)
 }
 function directSubmit(env,score,version,handler=handle){
  const headers={'Origin':origin,'Content-Type':'application/json'}
@@ -256,7 +265,7 @@ test('additive migration preserves historical bytes and credentials; old writes 
  fixturePlayer(db,'legacy')
  db.raw.prepare('INSERT INTO scores(hash,payload,waves,kills,seconds,created,player_key) VALUES (?,?,?,?,?,?,?)').run(before.integrityHash,JSON.stringify(before),1,1,90,1,'legacy')
  const player=db.raw.prepare('SELECT * FROM players').get()
- db.raw.exec(readFileSync(new URL('../drizzle/0002_version_admin.sql',import.meta.url),'utf8'))
+ for(const file of ['0002_version_admin','0003_exact_aliases'])db.raw.exec(readFileSync(new URL('../drizzle/'+file+'.sql',import.meta.url),'utf8'))
  assert.deepEqual(db.raw.prepare('SELECT * FROM players').get(),player)
  assert.equal(db.raw.prepare('SELECT payload FROM scores').get().payload,JSON.stringify(before))
  assert.equal(db.raw.prepare('SELECT game_version FROM scores').get().game_version,null)
@@ -272,8 +281,10 @@ test('additive migration preserves historical bytes and credentials; old writes 
  const entries=await feed.json()
  assert.equal(entries.length,3);assert.equal(entries[0].integrityHash,newScore.integrityHash)
  // A prior worker's original INSERT and SELECT shapes still work after migration.
- db.raw.prepare('INSERT INTO scores(hash,payload,waves,kills,seconds,created,player_key) VALUES (?,?,?,?,?,?,?)').run('rollback-fixture','{}',1,0,1,1,'rollback')
- assert.equal(db.raw.prepare('SELECT game_version FROM scores WHERE hash=?').get('rollback-fixture').game_version,null)
+ const rollback=await scoreFor(before.name,stats(1,0,1),timestamp)
+ db.raw.prepare('INSERT INTO scores(hash,payload,waves,kills,seconds,created,player_key) VALUES (?,?,?,?,?,?,?)').run(rollback.integrityHash,JSON.stringify(rollback),1,0,1,1,'legacy')
+ assert.ok(db.raw.prepare('SELECT alias_id FROM scores WHERE hash=?').get(rollback.integrityHash).alias_id)
+ assert.equal(db.raw.prepare('SELECT game_version FROM scores WHERE hash=?').get(rollback.integrityHash).game_version,null)
 })
 
 test('owner-only reset and delete require exact confirmation and leave auditable, atomic state',async t=>{
@@ -285,17 +296,17 @@ test('owner-only reset and delete require exact confirmation and leave auditable
  assert.equal((await adminCall({DB:db},{action:'reset_all_scores',confirm:'RESET ALL SCORES'})).status,403)
  assert.equal((await adminCall(env,{action:'reset_all_scores',confirm:'yes'})).status,400)
  assert.equal(n('scores'),2);assert.equal(n('admin_audit'),0)
- const reset=await adminCall(env,{action:'reset_player_scores',name:'Alpha',confirm:'RESET SCORES alpha'})
+ const reset=await adminCall(env,{action:'reset_player_scores',name:'alpha',confirm:'RESET SCORES alpha'})
  assert.equal(reset.status,200);assert.equal((await reset.json()).scoresRemoved,1)
  assert.equal(n('players'),2);assert.equal(n('scores'),1);assert.equal(n('admin_audit'),1)
  const all=await adminCall(env,{action:'reset_all_scores',confirm:'RESET ALL SCORES'})
  assert.equal(all.status,200);assert.equal(n('scores'),0);assert.equal(n('players'),2)
  assert.equal((await directSubmit(env,await scoreFor('alpha',stats(1,2,100),timestamp),'5')).status,200)
- const del=await adminCall(env,{action:'delete_account',name:'ALPHA',confirm:'DELETE ACCOUNT alpha'})
+ const del=await adminCall(env,{action:'delete_account',name:'alpha',confirm:'DELETE ACCOUNT alpha'})
  assert.equal(del.status,200);assert.equal(n('players'),1);assert.equal(n('scores'),0);assert.equal(n('reserved_names'),1);assert.equal(n('admin_audit'),3)
  assert.equal(db.raw.prepare('SELECT player_key FROM players').get().player_key,'beta')
  assert.equal((await directSubmit(env,await scoreFor('alpha',stats(1,3),timestamp),'5')).status,409)
- const challenge=new Request(origin+'/account/challenge',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({name:'Alpha'})})
+ const challenge=new Request(origin+'/account/challenge',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({name:'alpha'})})
  assert.notEqual((await protectedHandler(challenge,env)).status,200)
 })
 
@@ -312,4 +323,47 @@ test('admin audit failure rolls back deletions, reset epochs prevent previously 
  const raced=createHandler(async()=>{assert.equal((await adminCall(env,reset)).status,200);return true})
  assert.equal((await directSubmit(env,await scoreFor('alpha',stats(1,3),timestamp),'5',raced)).status,409)
  assert.equal(db.raw.prepare('SELECT COUNT(*) AS n FROM scores').get().n,0)
+})
+
+test('migration splits an actual legacy pattern without losing hashes, scores, or account ownership; stale worker writes are fenced',async t=>{
+ const db=database(t,['0000_scores','0001_handles','0002_version_admin'].map(n=>readFileSync(new URL('../drizzle/'+n+'.sql',import.meta.url),'utf8')).join('\n')),env={DB:db}
+ fixturePlayer(db,'duukasmash')
+ const entries=[
+  await scoreFor('DuukaSmash',stats(3,37,1024),timestamp),
+  await scoreFor('DuukaSmash',stats(1,2,11),timestamp),
+  await scoreFor('Duukasmash',stats(1,4,12),timestamp)
+ ]
+ const legacyInsert=db.raw.prepare('INSERT INTO scores(hash,payload,waves,kills,seconds,created,player_key) VALUES (?,?,?,?,?,?,?)')
+ for(const [i,s] of entries.entries())legacyInsert.run(s.integrityHash,JSON.stringify(s),s.wavesLasted,s.kills,s.totalTimeSeconds,i,'duukasmash')
+ const before=db.raw.prepare('SELECT * FROM players').get()
+ db.raw.exec('BEGIN');db.raw.exec(readFileSync(new URL('../drizzle/0003_exact_aliases.sql',import.meta.url),'utf8'));db.raw.exec('COMMIT')
+ assert.deepEqual(db.raw.prepare('SELECT * FROM players').get(),before)
+ const get=async path=>(await protectedHandler(new Request(origin+path),env)).json()
+ assert.deepEqual(await get('/data/leaderboard.json'),[entries[0],entries[2]])
+ const ranks=await get('/data/category.json?metric=kills')
+ assert.deepEqual(ranks.map(r=>[r.score.name,r.rank,r.value]),[['DuukaSmash',1,37],['Duukasmash',2,4]])
+ assert.deepEqual((await get('/data/run-status.json?name=DuukaSmash')).sort(),entries.slice(0,2).map(e=>e.integrityHash).sort())
+ assert.equal((await get('/data/ranks.json?name=Duukasmash')).kills.value,4)
+ assert.equal((await get('/data/ranks.json?name=DUUKASMASH')).kills,null)
+ const stale=await scoreFor('DuukaSmash',stats(1,1,15),timestamp)
+ legacyInsert.run(stale.integrityHash,JSON.stringify(stale),1,1,15,9,'duukasmash')
+ assert.ok(db.raw.prepare('SELECT alias_id FROM scores WHERE hash=?').get(stale.integrityHash).alias_id)
+ fixturePlayer(db,'other')
+ const conflict=await scoreFor('DuukaSmash',stats(1,1,16),timestamp)
+ assert.throws(()=>legacyInsert.run(conflict.integrityHash,JSON.stringify(conflict),1,1,16,10,'other'),/no matching exact-name owner/)
+ assert.equal(db.raw.prepare('SELECT COUNT(*) AS n FROM scores').get().n,4)
+})
+
+test('owner deletion targets one exact alias, preserves siblings sharing the account, and does not coalesce case variants',async t=>{
+ const db=database(t),env={DB:db,EXTRACTION_ADMIN_TOKEN:ownerToken}
+ fixturePlayer(db,'Exact')
+ db.raw.prepare('INSERT INTO arcade_aliases(alias_id,name,user_id) VALUES (?,?,?)').run('sibling','exact','id-Exact')
+ for(const name of ['Exact','exact'])assert.equal((await directSubmit(env,await scoreFor(name,stats(1,2),timestamp),'5')).status,200)
+ assert.equal((await adminCall(env,{action:'delete_account',name:'EXACT',confirm:'DELETE ACCOUNT EXACT'})).status,404)
+ assert.equal((await adminCall(env,{action:'delete_account',name:'Exact',confirm:'DELETE ACCOUNT Exact'})).status,200)
+ assert.equal(db.raw.prepare('SELECT COUNT(*) AS n FROM players').get().n,1)
+ assert.equal(db.raw.prepare('SELECT name FROM arcade_aliases').get().name,'exact')
+ assert.equal(db.raw.prepare('SELECT COUNT(*) AS n FROM scores').get().n,1)
+ assert.equal((await directSubmit(env,await scoreFor('exact',stats(1,3),timestamp),'5')).status,200)
+ assert.equal((await directSubmit(env,await scoreFor('Exact',stats(1,3),timestamp),'5')).status,409)
 })

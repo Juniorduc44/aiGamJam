@@ -87,3 +87,6 @@
 .arc-category-share,.arc-share button{font-size:13px;padding:6px 9px;letter-spacing:0}
 .arc-share{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
 .arc-share-status{font:500 11px/1.3 var(--mono);color:#b8ccdc;max-width:180px}
+
+.arc-name{white-space:pre-wrap;overflow-wrap:anywhere}
+.arc-published{color:var(--aqua);border-color:#76efda66}

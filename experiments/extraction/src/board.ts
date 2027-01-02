@@ -1,10 +1,10 @@
 import './board.css'
-import type {Score} from './scores.ts'
+import type {Score,Source} from './scores.ts'
 import {categories} from './categories.mjs'
 import {validate} from './validate_score.mjs'
 import {clock} from './stats.ts'
 
-type Entry={score:Score,source:'Local'|'Global'|'Session'}
+type Entry={score:Score,source:Source}
 
 function node<K extends keyof HTMLElementTagNameMap>(tag:K,style='',text?:string|number){
  const el=document.createElement(tag)
@@ -28,6 +28,7 @@ function panel(title:string,goBack:()=>void){
 function label(name:string){
  const text=node('bdi','arc-name',name)
  text.dir='auto'
+ text.title=[...name].map(c=>'U+'+c.codePointAt(0)!.toString(16).toUpperCase().padStart(4,'0')).join(' ')
  return text
 }
 
@@ -162,9 +163,9 @@ function inspect(entry:Entry,rank:string,back:()=>void,open:(metric:string)=>voi
  const hash=node('span','', 'SHA-256 · '+score.integrityHash.slice(0,16)+'…')
  hash.title=score.integrityHash
  meta.append(stamp,hash)
- const note=node('p','arc-rank-note',source==='Global'?'Stats shown from this run; badges show your all-time best rank in each category.':'Local run · no global rank')
+ const note=node('p','arc-rank-note',source==='Global'||source==='Published'?'Stats shown from this run; badges show this alias’s best rank in each category.':'Local run · no global rank')
  scroll.append(player,note,cols,weapons,meta)
- if(source==='Global')void fetch('/data/ranks.json?name='+encodeURIComponent(score.name),{signal:AbortSignal.timeout(8000)})
+ if(source==='Global'||source==='Published')void fetch('/data/ranks.json?name='+encodeURIComponent(score.name),{signal:AbortSignal.timeout(8000)})
   .then(async r=>{if(!r.ok)throw Error();return await r.json() as Record<string,Rank|null>})
   .then(ranks=>{
    for(const badge of scroll.querySelectorAll<HTMLElement>('[data-metric]')){
@@ -179,7 +180,7 @@ function inspect(entry:Entry,rank:string,back:()=>void,open:(metric:string)=>voi
  return {root,heading}
 }
 
-export function showBoard(host:HTMLElement,entries:Entry[],close:()=>void,status:string):()=>void{
+export function showBoard(host:HTMLElement,entries:Entry[],close:()=>void,status:string,manage?:()=>void):()=>void{
  const {root,heading}=panel('Leaderboard',close)
  const info=node('div','arc-info')
  info.append(node('span','',status))
@@ -191,6 +192,7 @@ export function showBoard(host:HTMLElement,entries:Entry[],close:()=>void,status
  }
  select.setAttribute('aria-label','Choose leaderboard category')
  info.append(select)
+ if(manage){const aliases=node('button','arc-back','Manage aliases');aliases.onclick=manage;info.append(aliases)}
  const scroll=node('div','arc-scroll')
  const ranks=table('Arcade standings',['Rank','Name','Kills','Waves lasted','Total time'])
  ranks.className='arc-ranks'
@@ -200,15 +202,16 @@ export function showBoard(host:HTMLElement,entries:Entry[],close:()=>void,status
   if(restore)restore()
   else close()
  }
- let globalRank=0,privateRank=0
- const ordered=[...entries.filter(e=>e.source==='Global'),...entries.filter(e=>e.source!=='Global')]
+ let globalRank=0,privateRank=0,publishedRank=0
+ const ordered=[...entries.filter(e=>e.source==='Global'),...entries.filter(e=>e.source==='Published'),...entries.filter(e=>e.source!=='Global'&&e.source!=='Published')]
  ordered.forEach(entry=>{
-  const place=entry.source==='Global'?'#'+(++globalRank):'L'+(++privateRank)
+  if(entry.source==='Published')publishedRank++
+  const place=entry.source==='Global'?'#'+(++globalRank):entry.source==='Published'?'—':'L'+(++privateRank)
   const {score,source}=entry,row=ranks.tBodies[0].insertRow()
-  if(privateRank===1&&source!=='Global'){
+  if(source==='Published'&&publishedRank===1||privateRank===1&&source!=='Global'&&source!=='Published'){
    const divider=ranks.tBodies[0].insertRow(row.sectionRowIndex).insertCell()
    divider.colSpan=5;divider.className='arc-divider'
-   divider.textContent='This browser · Unranked runs'
+   divider.textContent=source==='Published'?'Published runs · not overall personal best':'This browser · Unranked runs'
   }
   const open=node('button','arc-open')
   open.type='button'
