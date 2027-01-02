@@ -1,5 +1,5 @@
-# Turnover 034
-Date: 2027-01-02 UTC · main · previous checkpoint 2136ed0.
+# Turnover 035
+Date: 2027-01-02 UTC · main · previous checkpoint a7b2fc5.
 
 **[Awareness and navigation](../experiments/awareness-navigation.md)** — The range now uses inflated grid detours, physical hull sweeps and bounded stall recovery. The former 12-second Solo failure reached a valid warning in 179 ticks. NVIDIA verified the gate stall and recovery, 18 matched Circuit trials, controls, sweep, perception, F00–02, mix, prop and both extraction routes. Replay audio teardown fixed and rechecked. Extraction keeps its own steering.
 
@@ -20,3 +20,7 @@ The range now covers F00–15. Run bash play.sh and press Esc for the guide. [Co
 **Open.** Solo and Pair now test a low follow-up after a high miss. Listeners remains the high-only control. The glove and bodies remain proxies. No authored off-hand motion. The hall routing is specific to these fixtures. Desktop listening and player review remain open. Owner accepted partial F01. Owner F02 12/14, direct Z rises open. Local binaries and logs remain private. Human feel, physical audio and competition eligibility pending. OpenGL via the [graphics lab](../setup/graphics.md) works. Vulkan presentation remains blocked on this virtual display. No release or extraction design decision.
 
 [Start](../START_HERE.md) · [Current state](../project/current-state.md) · [Foundation plan](../experiments/foundation-plan.md) · [Playtest evaluation](../analysis/CONTEXT.md) · [Freshness gate](CONTEXT.md)
+
+**Asset refinement.** [R009](../research/sources/R009.md) integrates R008 into the [asset workflow](../quality/asset-refinement.md). Use the [iteration record](../_templates/asset-iteration.md) on the next asset task. Native Blender baking was smoke-tested. A real prop comparison and runtime acceptance remain pending.
+
+Reusable branch promotion verified at ad08b88 on origin/skeleton.

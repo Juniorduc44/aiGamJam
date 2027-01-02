@@ -7,6 +7,7 @@ Form: an umbrella over a research/QA shelf, a repeatable experiment process and 
 | Plan or resume character, environment and infected tests | [Foundation iterations](experiments/foundation-plan.md) |
 | Trace zombie awareness, routes or crowd tests | [Awareness and navigation](experiments/awareness-navigation.md) |
 | Review compact pistol sound, sights or moving parts | [Compact prop plan](experiments/compact-prop-plan.md) |
+| Create, revise, visually review or export a 2D or 3D asset | [Asset refinement](quality/asset-refinement.md) · [iteration record](_templates/asset-iteration.md) |
 | Discover gameplay; prototype and test | [experiments/CONTEXT.md](experiments/CONTEXT.md) |
 | Evaluate F8 ZIPs or compare playtests | [Playtest log evaluation](analysis/CONTEXT.md) |
 | Project state and decisions | [project/CONTEXT.md](project/CONTEXT.md) |

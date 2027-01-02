@@ -86,6 +86,29 @@
       "redistribution": "not-established",
       "record": "research/sources/R007.md",
       "status": "proposed"
+    },
+    {
+      "id": "R008",
+      "title": "High-Poly Modeling Techniques in Blender",
+      "publisher": "Tosmo",
+      "url": "https://www.youtube.com/watch?v=kBgYwSDC3wI",
+      "youtube_video_id": "kBgYwSDC3wI",
+      "sha256": "45f34900230a9a5739d4df774099963fc4424470ca4199a09d47a29fa22a93eb",
+      "access": "user-provided-transcript",
+      "redistribution": "not-established",
+      "record": "research/sources/R008.md",
+      "status": "adopted"
+    },
+    {
+      "id": "R009",
+      "title": "aiGamJam Asset Refinement SOP v0.1",
+      "publisher": "Owner-supplied methodology adapted from Project AVIGORA",
+      "url": null,
+      "sha256": "42d786bc93805aab9ca223d90b6e555a44b50121a622b2277272cec12943428b",
+      "access": "owner-supplied-local-markdown",
+      "redistribution": "derived-method-only",
+      "record": "research/sources/R009.md",
+      "status": "adopted"
     }
   ]
 }

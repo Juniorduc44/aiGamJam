@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Route infected around obstacles, verify stall recovery and compare native crowd navigation",
-  "snapshot_sha256": "1f3550ffbb72d06a3e0049b7df7a4428829d098b757453dabffc96a36f9ab8f3",
-  "turnover_sha256": "6bf6981371ff7e391f2df5159d3803226e63fa90ee7fe2a322a62d9bd0a4336c"
+  "reason": "Integrate reviewed asset methodology and verify skeleton publication; exclude exact local intake and unrelated untracked paths",
+  "snapshot_sha256": "4fc9983948adbb6b872f0ec41c7822ee51da23e0ea385ff00988298290b41468",
+  "turnover_sha256": "73d250f0fc6d5bbe2dfd7f0f1ca4d8c0d9eeb37f1a9ef73572a48e5d96b7064d"
 }

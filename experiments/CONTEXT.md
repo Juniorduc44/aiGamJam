@@ -1,6 +1,8 @@
 # Experiments — discover fun
 For mechanics work, select the next [foundation iteration](foundation-plan.md) and use the [diagnostic procedure](foundation-testing.md).
 
+For an asset created or revised within an experiment, follow [asset refinement](../quality/asset-refinement.md).
+
 ## Inputs
 - Reference: `../project/profile.md`
 - Reference: `../_templates/experiment.md`

@@ -1,4 +1,6 @@
 # QA integrity assessment
+For an asset acceptance review, use [asset refinement](asset-refinement.md) and its [iteration record](../_templates/asset-iteration.md).
+
 ## Inputs
 - Reference: `register/CONTEXT.md`
 - Reference: `../_templates/assessment.json`
