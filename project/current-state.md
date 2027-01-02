@@ -1,5 +1,7 @@
 # Current state
 
+**2027-01-02 · Graphical retest passed.** [Verified 88 captures and test report](../experiments/inspection/parts02.md). Virtual X11 is working via GitHub Actions. The swap and tall views now fit. Keep the default intact until art quality improves. No local run needed to repeat basic coverage. Hardware performance remains device-specific.
+
 **Graphics retest · experimental.** The [88-image run](https://github.com/Juniorduc44/aiGamJam/actions/runs/53276835682) passed. Visual inspection caught swap clipping and overly large alternate captures. Retest the corrected framing before promotion.
 
 **2027-01-02 · Inspection validation 03.** GitHub job 53276687045 failed to fetch the 64-character ref via checkout v4. The retry uses native Git branch negotiation and verifies HEAD before testing. [Test results and display limits](../experiments/inspection/parts02.md). Godot event routing exposed a lost F8 message, fixed and retested. Run `bash preview-glock.sh --graphics` on a desktop or verify the graphics CI result. Keep review art isolated. Prior experimental head 7a3d787a6cd7ca6d720b319f1598fb78bc8897726683e4573a10f6679322b37c.

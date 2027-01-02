@@ -101,3 +101,11 @@ The virtual Linux worker exposed Godot 4.8 and Blender 4.3.2. Xorg failed to cre
 ### Graphical run 53276835682
 
 [CI evidence](https://github.com/Juniorduc44/aiGamJam/actions/runs/53276835682) · Godot 4.8, virtual X11, Mesa llvmpipe, VSync unavailable. All 88 checksums matched the downloaded artifact. Two-angle review exposed framing failures despite the automated pass. The swap left the bottom of the viewport and tall alternate views crowded the UI. A new camera margin assertion reproduced the swap defect and failed the first adjustment. The second adjustment passed headless testing. The capture runner now draws on request. The simulation still advances at fixed 60 Hz. Check the next graphical run before closing framing. Hardware frame times and owner acceptance are separate.
+
+### Graphical retest · 2027-01-02 · PASS for tested interactions and framing
+
+[Run 53277800773](https://github.com/Juniorduc44/aiGamJam/actions/runs/53277800773) tested commit 1516324f0dc03af4c9d9c34a47fc65704cbec7ba29fb57b8331da5ffc46fffd2. Godot 4.8, 1280×720, X11, Mesa llvmpipe. The archive digest and [88 image checksums](views/parts02/runtime.sha256) were verified after download. The swap now fits the default viewport and the tall alternate views clear the UI. The headless suite and 23 workspace unit tests passed. This supersedes the earlier display limitation for virtual X11. No physical GPU performance or VSync verdict.
+
+![Assembly, kick, swap and grid](views/parts02/runtime.jpg)
+
+[All 42 selections, both light setups](views/parts02/runtime-parts.jpg). The independent visual milestone stays below the frame standard. The slide goes dark in alternate lighting, the grip panel seam remains apparent and several small pieces still use block silhouettes. Do not promote on the strength of test counts.

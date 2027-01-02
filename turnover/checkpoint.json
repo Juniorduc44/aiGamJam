@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Keep the swap and tall review views inside the inspection canvas",
-  "snapshot_sha256": "49030f7a124ceabb0f04aa446fa6e8d8d95b839a0410ab707aef876097620507",
-  "turnover_sha256": "ddea69c1f37dd10aa65b2ae0abd53525aad9ba2e376701b9f80d848a285691fa"
+  "reason": "Record verified Godot graphics retest and retain two lighting contact sheets",
+  "snapshot_sha256": "c85f100a6018b354886f04a4d26ef4c56a497ddcb595c2732bfa343cff479a5e",
+  "turnover_sha256": "33b7abc34b6f3e554a75358ce066d7fbfd7f0c82eb88bf879586aaf3428280eb"
 }
