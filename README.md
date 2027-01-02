@@ -68,3 +68,6 @@ Blood 0.0.30 is pinned. The existing idle pose generator type-checks and passed 
 ## Next iteration
 
 Owner visual evaluation of the editor and local save/load, native Blood toolchain verification, a continuous skinned mesh and more organic movement. Later phases explore Blood state invariants and comparison with GDScript. No integration into main is authorized.
+
+## F8 experimental snapshots
+Press F8 at any time in the running character lab to immediately write a new timestamped JSON snapshot into the experimental worktree root `logs/` directory. Includes current appearance (even unsaved), character record when valid, identity, pose, camera, FPS and all 19 region transforms and local box sizes. Each press creates a separate file; holding the key does not repeat. No continuous recording or upload. Generated JSON is ignored by Git. The directory is relative to the Godot source project, not the shell working directory. This is a source-only checkpoint; runtime acceptance is pending. In observation mode the terminal prints the full path.

@@ -459,3 +459,44 @@ func _unhandled_input(event):
                 seconds=0
                 focus_head=false
             KEY_ESCAPE: character_editor.request_quit()
+
+# F8 captures the current experimental state without changing the character.
+func _input(event):
+    if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F8:
+        get_viewport().set_input_as_handled()
+        capture_experiment_log()
+
+func capture_experiment_log():
+    var directory := ProjectSettings.globalize_path("res://../../../logs").simplify_path()
+    var err := DirAccess.make_dir_recursive_absolute(directory)
+    if err != OK:
+        character_editor.save_status.text = "F8 log failed: " + error_string(err)
+        push_error(character_editor.save_status.text)
+        return
+    var record: Dictionary = character_editor.current_record()
+    var anatomy := {}
+    for key in regions:
+        var node: Node3D = regions[key]
+        var area: Area3D = node.get_node("HitRegion")
+        var p := node.global_position
+        var rot := node.global_rotation
+        var shape: BoxShape3D = area.get_node("CollisionShape3D").shape
+        anatomy[key] = {"region_id": area.get_meta("region_id", ""), "position_m": [p.x,p.y,p.z], "rotation_rad": [rot.x,rot.y,rot.z], "box_size_m_local": [shape.size.x,shape.size.y,shape.size.z]}
+    var stamp := Time.get_datetime_string_from_system(true).replace(":", "-")
+    var path := directory.path_join("bz01d_" + stamp + "_" + Record.new_nonce().left(16) + ".json")
+    var payload := {"schema": 1, "event": "f8_snapshot", "utc": Time.get_datetime_string_from_system(true), "unix_seconds": Time.get_unix_time_from_system(), "character": record, "appearance": appearance, "identity": root_rig.get_meta("character_id", ""), "unsaved": character_editor.is_dirty(), "pose_source": source, "animation_seconds": seconds, "paused": freeze, "camera_yaw_rad": yaw, "camera_zoom": zoom, "face_closeup": focus_head, "anatomy_overlay": overlay, "regions": anatomy, "fps": Engine.get_frames_per_second(), "godot": Engine.get_version_info()}
+    var file := FileAccess.open(path, FileAccess.WRITE)
+    if file == null:
+        character_editor.save_status.text = "F8 log failed: " + error_string(FileAccess.get_open_error())
+        push_error(character_editor.save_status.text)
+        return
+    file.store_string(JSON.stringify(payload, "  ", true) + "\n")
+    file.flush()
+    err = file.get_error()
+    file.close()
+    if err != OK:
+        character_editor.save_status.text = "F8 log write failed: " + error_string(err)
+        push_error(character_editor.save_status.text)
+        return
+    character_editor.save_status.text = "F8 snapshot written to logs/"
+    print("F8 snapshot: ", path)
