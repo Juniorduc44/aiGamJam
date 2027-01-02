@@ -74,6 +74,18 @@
       "redistribution": "not-established",
       "record": "research/sources/R006.md",
       "status": "proposed"
+    },
+    {
+      "id": "R007",
+      "title": "Zombie Survival — Navigation & Collision Development Resources",
+      "publisher": "User-supplied resource list",
+      "url": null,
+      "sha256": null,
+      "fingerprint_unavailable_reason": "Pasted resource list without original file bytes or retained exact copy",
+      "access": "user-pasted-links",
+      "redistribution": "not-established",
+      "record": "research/sources/R007.md",
+      "status": "proposed"
     }
   ]
 }

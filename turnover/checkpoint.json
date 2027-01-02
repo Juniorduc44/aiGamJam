@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "material",
-  "reason": "Plan zombie navigation trials and document the reproduced Solo routing failure",
-  "snapshot_sha256": "94fb5a11ae5b3d35bbec4268ae6f8e54a27c5ed5dce8c87231a6698413e66273",
-  "turnover_sha256": "b59580b7d75e6ef341c4756eca51975d41d970680468464feefc1ae68d158e73"
+  "reason": "Route infected around obstacles, verify stall recovery and compare native crowd navigation",
+  "snapshot_sha256": "1f3550ffbb72d06a3e0049b7df7a4428829d098b757453dabffc96a36f9ab8f3",
+  "turnover_sha256": "6bf6981371ff7e391f2df5159d3803226e63fa90ee7fe2a322a62d9bd0a4336c"
 }

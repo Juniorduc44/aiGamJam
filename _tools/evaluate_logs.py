@@ -172,6 +172,9 @@ def check_trials(events, lives, metrics):
     """Reconcile only instrumented range versions. Partial runs are valid."""
     threats, finished, carrying = {}, set(), {}
     senses = Counter()
+    navigation = Counter()
+    latest_plan = {}
+    stalls = set()
     received = drops = transfers = evaded = 0
     visited = set()
     for e in events:
@@ -179,6 +182,26 @@ def check_trials(events, lives, metrics):
         run = e.get("drill_id")
         if kind == "life":
             visited.add(e["drill"])
+        if kind == "route" and "mode" in d:
+            actor = (run, d["id"])
+            mode = d["mode"]
+            require(mode in ("grid", "direct", "unreachable") and
+                    (d["via"] is None) == (mode == "unreachable"), "Invalid navigation waypoint")
+            require(d["plan"] > latest_plan.get(actor, 0), "Repeated navigation plan")
+            latest_plan[actor] = d["plan"]
+            navigation[mode] += 1
+        if kind == "navigation":
+            actor = (run, d["id"])
+            require(actor in latest_plan and latest_plan[actor] == d["plan"] and d["attempt"] > 0,
+                    "Navigation event without matching plan")
+            outcome = d["outcome"]
+            require(outcome in ("stalled", "resumed"), "Unexpected navigation outcome")
+            if outcome == "stalled":
+                stalls.add(actor)
+            else:
+                require(actor in stalls, "Movement resumed without a recorded stall")
+                stalls.remove(actor)
+            navigation[outcome] += 1
         if kind == "actor" and d.get("kind") == "infected" and "perception" in d:
             require(0 <= d["awareness"] <= 1, "Invalid awareness")
             if d["part"]:
@@ -250,6 +273,8 @@ def check_trials(events, lives, metrics):
                        interrupted_reloads=sum(e["type"] == "reload_cancelled" or
                            (e["type"] == "reset" and e["data"].get("reload_cancelled", False)) for e in events),
                        mechanical_audio={key: sounds[key] for key in ("cycle","catch","mag","seat","lock")})
+    if navigation:
+        metrics["navigation"] = dict(navigation)
     if senses:
         metrics["perception"] = dict(senses)
     metrics.update(drills=sorted(visited), windups=len(threats), evaded=evaded,

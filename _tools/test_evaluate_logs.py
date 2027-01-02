@@ -102,6 +102,22 @@ class LogChecks(unittest.TestCase):
         with self.assertRaises(logs.Invalid):
             logs.check_trials([cue, wound], {"one":"p"}, {})
 
+    def test_navigation_correlates_observer_and_attempt(self):
+        def event(kind, **data):
+            return dict(type=kind, drill_id="trial", data=dict(id="observer", plan=1, **data))
+        plan = event("route", mode="unreachable", via=None)
+        stall = event("navigation", attempt=1, outcome="stalled")
+        resumed = event("navigation", attempt=2, outcome="resumed")
+        detour = dict(type="route", drill_id="trial", data=dict(id="observer", plan=2,
+                       mode="grid", via=[1,0,1]))
+        for bad in ([plan, resumed], [stall], [plan, plan], [plan, stall, detour, resumed]):
+            with self.assertRaises(logs.Invalid):
+                logs.check_trials(bad, {}, {})
+        resumed["data"]["plan"] = 2
+        metrics = {}
+        logs.check_trials([plan, stall, detour, resumed], {}, metrics)
+        self.assertEqual(metrics["navigation"], dict(grid=1, unreachable=1, stalled=1, resumed=1))
+
     def test_detection_evidence(self):
         def check(kind, **details):
             metrics = {}

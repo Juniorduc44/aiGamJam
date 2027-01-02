@@ -4,7 +4,7 @@
     {
       "id": "gpu-lab",
       "path": "_tools/gpu_lab.sh",
-      "capability": "Isolated graphical replay, F00–02 input, multi-drill controls, circuit comparisons, prop checks, audio bus capture, low sweep replay, rendered frames and frame intervals",
+      "capability": "Isolated graphical replay, F00–02 input, multi-drill controls, circuit comparisons, prop checks, audio bus capture, low sweep replay, rendered frames and frame intervals, awareness and navigation recovery",
       "source": "Local scripts, Debian trixie Xvfb, VirtualGL 3.1.5 and NVIDIA 620.85.02. See setup/graphics.md.",
       "license": "Separate upstream terms. Local use only. No vendor packages in Git.",
       "requirements": "Debian 13 amd64, matching NVIDIA device, Godot 4.8 and private runtime",
@@ -17,7 +17,7 @@
     {
       "id": "evaluate-logs",
       "path": "_tools/evaluate_logs.py",
-      "capability": "E02.03 F8 session consistency, evidence and cumulative player checklist",
+      "capability": "E02.03 F8 session consistency, evidence and cumulative player checklist, per-observer route and stall checks",
       "source": "this repository",
       "license": "review repository terms before redistribution",
       "requirements": "Python 3 standard library",
@@ -104,6 +104,19 @@
       "level": "V3",
       "evidence": "fresh clone and stale/material/partial/handoff synthetic tests; local check",
       "limitations": "semantic judgment, authorization and abrupt termination cannot be proven; Git index content must be staged"
+    },
+    {
+      "id": "navigation-lab",
+      "path": "_tools/navigation_lab.gd",
+      "capability": "Baked ramp and unreachable island, physical agent arrival and matched RVO trials for 1, 4 and 12 actors",
+      "source": "Local test, Godot 4.8.stable.official.6b1d9928d",
+      "license": "Godot MIT. Local experiment, check project terms before redistribution.",
+      "requirements": "Godot 4.8 Standard on Linux x86-64. Synthetic geometry. No add-on.",
+      "cost": "Local CPU only",
+      "execution": "godot --headless --fixed-fps 60 --path experiments/e01-survival-loop/game --script \"$PWD/_tools/navigation_lab.gd\"",
+      "level": "V3",
+      "evidence": "experiments/awareness-navigation.md records five repeats and observed time and contacts. See research/sources/R007.md for the optional tool matrix.",
+      "limitations": "Isolated synthetic ramp and offset opposing traffic. Repeat on engine, geometry, physics, navigation or actor changes. No production crowd or export claim."
     }
   ]
 }

@@ -6,6 +6,8 @@
 
 ## Range drills
 
+[Zombie navigation trials](../awareness-navigation.md) connect perception to physical movement. Solo, Pair, Listeners and Circuit use a direct body check and a flat grid detour. Try the closed-gate comparison in Solo and save F8.
+
 Keys below are defaults. [Esc → Keyboard controls](../e01-survival-loop/game/README.md#keyboard-controls) changes the layout in both modes. Use the in-game prompts for your assigned keys.
 
 [Compact prop plan](../compact-prop-plan.md) · [Foundation field sheet](foundation.md) · 6 movement course · 7 cover and pickups · 8 solo · 9 pair · 0 circuit · Esc guide · H diagnostic regions · C crouch · Z prone outside the guided clearance lesson.

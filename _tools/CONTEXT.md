@@ -1,5 +1,6 @@
 # Deterministic tools and workstream state
 Inputs: current Git worktree, declared task and acceptance criteria. Registry: [registry.json](registry.json). Select tools through [execution routing](../_shared/execution-routing.md); verify unfamiliar tools using [verification](../_shared/tool-verification.md).
+- [Navigation comparison](../experiments/awareness-navigation.md) uses the [native lab](navigation_lab.gd). For optional GUT, GdUnit4, Beehave and LimboAI trials see [private setup and limitations](verification/navigation-addons.md).
 - Graphical testing: [private GPU lab](../setup/graphics.md). Check the renderer, recorded actions and rendered evidence.
 - Playtest evidence: [evaluation route](../analysis/CONTEXT.md), `python3 _tools/evaluate_logs.py`. Private inputs are optional and separate from structure checks.
 - Structure: `python3 _tools/workspace_check.py`.

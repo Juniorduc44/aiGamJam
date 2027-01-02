@@ -93,3 +93,7 @@ Use the same private lab and Godot 4.8. Run these separately from root. Each ope
 | circuit | 18 routes over three render caps with 60 Hz physics, two variants per cap, matched positions and outcomes, three F8 reports. Allow about three minutes. |
 
 [Field sheet and pacing](../experiments/e02-range/foundation.md) · [Compact prop evidence](../experiments/compact-prop-plan.md) · [Player review](../experiments/e02-range/foundation.md#player-pass). Physical audio, relative motion through a remote viewer and player judgment remain separate.
+
+## Navigation and awareness · 2027-01-02
+
+Run `bash _tools/gpu_lab.sh perception` for the sense controls or `bash _tools/gpu_lab.sh navigation` for the obstructed Solo comparison and F8 analysis. [Experiment record](../experiments/awareness-navigation.md) separates these graphical runs from the isolated headless crowd and vertical trials.

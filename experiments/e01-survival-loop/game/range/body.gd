@@ -1,4 +1,4 @@
-extends Node3D
+extends CharacterBody3D
 var lane := ""
 # +Z faces the firing line. Positive local X is the subject's left.
 var parts := {}
@@ -20,10 +20,9 @@ var blink := 0.0
 var last_part: MeshInstance3D
 var badge: Label3D
 var stride := 0.0
-var detour := Vector3.ZERO
-var has_route := false
-var retry := 0.0
-var plans := 0
+var route
+var plans: int:
+    get: return route.plans if route else 0
 var strike_id := ""
 var warning_position := Vector3.ZERO
 var expects_low := false
@@ -100,6 +99,17 @@ func part(key: String, parent: String, pos: Vector3, size: Vector3, factor: floa
 
 func build(role: String):
     kind = role
+    collision_layer = 0
+    collision_mask = 1
+    if role == "infected":
+        route = preload("res://scripts/flat_route.gd").new()
+        var shape := CollisionShape3D.new()
+        var hull := CylinderShape3D.new()
+        hull.radius = .36
+        hull.height = 1.77
+        shape.shape = hull
+        shape.position.y = .905
+        add_child(shape)
     var suit := Color("#d9b98c") if role == "trainer" else Color("#e36c47") if role == "infected" else Color("#518ac2")
     var trim := suit.darkened(0.22)
     joint("core",Vector3.ZERO)
@@ -216,67 +226,6 @@ func sync_state():
     if state not in ["windup","swing","recovery","down"]:
         state = senses.state
 
-# Three rays reserve lateral clearance along the route, including the doorway.
-func clear_path(a: Vector3, b: Vector3) -> bool:
-    var side := (b-a).normalized().cross(Vector3.UP)*.36
-    for offset in [Vector3.ZERO,side,-side]:
-        if blocked(a+Vector3.UP+offset,b+Vector3.UP+offset):
-            return false
-    return true
-
-func plan():
-    plans += 1
-    retry = .26
-    has_route = false
-    if get_parent().drill in [8,9] and (position.z-1)*(memory.z-1)<0 and absf(position.x)>.55 and get_parent().course.gate.position.y>3:
-        detour = Vector3(0,0,.15 if position.z < 1 else 1.85)
-        has_route = clear_path(position,detour)
-    elif clear_path(position,memory):
-        detour = memory
-        has_route = true
-    else:
-        var best := INF
-        var corners := []
-        if get_parent().drill in [8,9] and (position.z-1)*(memory.z-1)<0:
-            if get_parent().course.gate.position.y>3:
-                corners.append(Vector3(0,0,1.85 if position.z<1 else .15))
-                corners.append(Vector3(0,0,.15 if position.z<1 else 1.85))
-        else:
-            for x in [-6.25,-1.75,1.75,6.25]:
-                corners.append(Vector3(x,0,-4.95 if position.z < -4.3 else -3.05))
-            if get_parent().drill==0:
-                for x in [-1.35,1.35]:
-                    corners.append(Vector3(x,0,-1.3 if position.z<-.45 else .4))
-        for corner in corners:
-            var cost: float = position.distance_to(corner)+corner.distance_to(memory)
-            if position.distance_to(corner)>.2 and cost<best and clear_path(position,corner):
-                best = cost
-                detour = corner
-                has_route = true
-    var logbook = get_parent().report
-    logbook.record("route",{"id":actor_id,"goal":logbook.point(memory),"at":logbook.point(position),
-        "via":logbook.point(detour) if has_route else null,"plan":plans})
-
-func pursue(dt: float):
-    if retry<=0:
-        plan()
-    if not has_route or position.distance_to(detour)<.05:
-        return
-    var direction := (detour-position).normalized()
-    rotation.y = atan2(direction.x,direction.z)
-    var next := position.move_toward(detour,dt*senses.speed()*speed()/2.7)
-    for other in get_parent().subjects:
-        if other!=self and other.hp>0 and next.distance_to(other.position)<.69 and next.distance_to(other.position)<position.distance_to(other.position):
-            if position.distance_to(memory)>1.5:
-                return
-            # Slide around a partner instead of deadlocking just outside reach.
-            var away: Vector3 = (next-other.position).normalized()
-            next = other.position+away*.69
-            if next.distance_to(position)>dt*speed() or next.distance_to(memory)>=position.distance_to(memory):
-                return
-    if clear_path(position,next+direction*.36):
-        position = next
-
 func recover():
     if low_swing:
         set_low(false)
@@ -292,7 +241,7 @@ func step(player, dt: float):
         position.y = .19*fall
         badge.visible = false
         return
-    retry -= dt
+    var travelling := false
     var start := position
     var delta_pos: Vector3 = player.position-position
     delta_pos.y = 0
@@ -343,7 +292,10 @@ func step(player, dt: float):
                 state = "windup"
                 phase = LOW_WARNING if low_swing else .65
             elif seen_part.is_empty() or dist > .82:
-                pursue(dt)
+                travelling = true
+                route.advance(self,dt,senses.speed()*speed()/2.7)
+    if not travelling:
+        route.stop()
     animate(position.distance_to(start),dt)
 
 # Fold the two leg segments while keeping the feet at the floor.

@@ -100,4 +100,13 @@ func replay() -> void:
     var ok: bool = arena.status == "won" and arena.recovered == 3 and arena.shot_count == expected_shots and player.kills == expected_kills
     if not ok:
         printerr("Unexpected E01 result. Review before publishing.")
+    # Fixed-step replays can finish before the audio thread releases a shot.
+    for speaker in arena.report.audio.voices:
+        speaker.stop()
+        speaker.stream = null
+    arena.queue_free()
+    await process_frame
+    var deadline := Time.get_ticks_msec()+200
+    while Time.get_ticks_msec()<deadline:
+        await process_frame
     quit(0 if ok and not failed else 1)
