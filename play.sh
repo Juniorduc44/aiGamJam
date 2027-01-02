@@ -14,6 +14,7 @@ if [[ -z "$engine" || "$("$engine" --version)" != 4.8* ]]; then
 fi
 project="$PWD/experiments/blood-zombie/game"
 case "${1:-}" in
+    --worker) exec "$engine" --path "$project" res://worker.tscn ;;
     --glock) exec "$engine" --path "$PWD/experiments/inspection/game" ;;
     "") exec "$engine" --path "$project" ;;
     --test)
@@ -22,8 +23,9 @@ case "${1:-}" in
         export BZ_TEST_PROFILE=1 XDG_DATA_HOME="$profile/data" XDG_CONFIG_HOME="$profile/config" XDG_CACHE_HOME="$profile/cache"
         "$engine" --headless --path "$PWD/experiments/inspection/game" --script res://check.gd
         "$engine" --headless --path "$project" --script res://tests/check.gd
+        "$engine" --headless --path "$project" --script res://tests/worker.gd
         "$engine" --headless --path "$project" --script res://tests/character_check.gd
         "$engine" --headless --path "$project" --script res://tests/persistence_check.gd -- write
         "$engine" --headless --path "$project" --script res://tests/persistence_check.gd -- read ;;
-    *) echo "Usage: bash play.sh [--glock|--test]" >&2; exit 2 ;;
+    *) echo "Usage: bash play.sh [--worker|--glock|--test]" >&2; exit 2 ;;
 esac

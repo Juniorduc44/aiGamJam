@@ -485,6 +485,10 @@ func capture_experiment_log():
     var stamp := Time.get_datetime_string_from_system(true).replace(":", "-")
     var path := directory.path_join("bz01d_" + stamp + "_" + Record.new_nonce().left(16) + ".json")
     var payload := {"schema": 1, "event": "f8_snapshot", "utc": Time.get_datetime_string_from_system(true), "unix_seconds": Time.get_unix_time_from_system(), "character": record, "appearance": appearance, "identity": root_rig.get_meta("character_id", ""), "unsaved": character_editor.is_dirty(), "pose_source": source, "animation_seconds": seconds, "paused": freeze, "camera_yaw_rad": yaw, "camera_zoom": zoom, "face_closeup": focus_head, "anatomy_overlay": overlay, "regions": anatomy, "fps": Engine.get_frames_per_second(), "godot": Engine.get_version_info()}
+    if has_method("worker_snapshot"):
+        payload["worker"]=call("worker_snapshot")
+        payload["appearance"]={"preset":"worker_01"}
+        payload["character"]=null
     var file := FileAccess.open(path, FileAccess.WRITE)
     if file == null:
         character_editor.save_status.text = "F8 log failed: " + error_string(FileAccess.get_open_error())

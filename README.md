@@ -4,7 +4,21 @@ An isolated Godot 4.8 observation range for developing our own characters and zo
 
 [Start here](START_HERE.md) · [Experiment plan](experiments/blood-zombie/CONTEXT.md) · [Identity contract](experiments/blood-zombie/character-records.md) · [Turnover](turnover/current.md)
 
+## BZ02 · Infected worker
+
+Run `bash play.sh --worker`. Click to trigger a hit reaction, W switches between walking in place and idle, H shows the 19 regions, F8 saves a local snapshot. The default `bash play.sh` still opens the editor.
+
+![Walk cycle and reaction](experiments/blood-zombie/screenshots/walk.gif)
+
+Previous mesh on the left, Blender worker on the right, both using the same lab pose.
+
+![Matched captures](experiments/blood-zombie/screenshots/comparison.jpg)
+
+[Overlay](experiments/blood-zombie/screenshots/overlay.png) · [Worker evidence](experiments/blood-zombie/worker.md) · [VR 0.3 build sheet](quality/asset-build.md) · [AI disclosure](ai-disclosures.md)
+
 ## G01 — Glock parts studio
+
+[Lighting trial](experiments/inspection/views/frame-light.png) uses a gray background, lower ambient light, rebalanced key and rim, and 4× MSAA. Geometry is unchanged. This is a presentation comparison only. Earlier captures below retain the previous lighting.
 
 Run `bash preview-glock.sh` to inspect the new procedural display model. Click **Disperse all**, select any of the 42 cells, then drag and zoom to inspect it. **All pieces** and **Reassemble** restore the full model. Press **F8** for a local snapshot. The [studio notes](experiments/inspection/CONTEXT.md) cover the Blood animation tests, model scope and controls.
 

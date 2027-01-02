@@ -1,5 +1,5 @@
 # Progressive visual comparison · VC 0.1
-Companion to [VR 0.2](visual-realism.md). An iteration earns visual credit only when evidence demonstrates a meaningful improvement or verifies a specified defect correction. R2 is the default priority for the inspection experiment: a convincing game asset at normal inspection distance before expanding the close-up target.
+Companion to [VR 0.3](visual-realism.md). An iteration earns visual credit only when evidence demonstrates a meaningful improvement or verifies a specified defect correction. R2 is the default priority for the inspection experiment: a convincing game asset at normal inspection distance before expanding the close-up target.
 
 ## 1. Select evidence and freeze the baseline
 - Identify asset, intended distance, target tier, scope, revision, specific visual defect and acceptance criterion before editing.

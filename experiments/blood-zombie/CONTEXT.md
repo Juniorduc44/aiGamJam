@@ -57,3 +57,5 @@ Owner reported liking BZ01 and requested character customization and saved uniqu
 - Automated acceptance: dimensions and collision region size follow approved inputs; every appearance field changes its hash; key order unchanged; exact save and read-back, old revisions retained, corrupt input refused; region IDs stable across edits and distinct on duplication; separate Godot process restores saved build. Test runner uses disposable profile.
 - Visual acceptance: [deep ash](screenshots/character_ash.png), [pallid](screenshots/character_pallid.png), [shape and gear](screenshots/character_shape.png), [saved library](screenshots/character_library.png) from actual X11 frames. New editor human evaluation pending.
 - Blood status unchanged: VM-verified reference idle, native compiler unavailable. Existing original procedural rig remains stylized; true continuous skinned mesh and native Blood validation remain next phases. No merging into main.
+
+[BZ02 worker](worker.md) is a separate GLB trial. Start with `bash play.sh --worker`.

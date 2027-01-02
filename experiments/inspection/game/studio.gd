@@ -33,15 +33,15 @@ func lamp(angle:Vector3,tint:Color,energy:float):
 func _ready():
     var env:=Environment.new()
     env.background_mode=Environment.BG_COLOR
-    env.background_color=Color("182126")
+    env.background_color=Color("686b6e")
     env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
     env.ambient_light_color=Color("cedae4")
-    env.ambient_light_energy=.65
+    env.ambient_light_energy=.32
     var world:=WorldEnvironment.new()
     world.environment=env
     add_child(world)
-    lamp(Vector3(-48,-38,0),Color("fff0d5"),1.3)
-    lamp(Vector3(-24,138,0),Color("add8ff"),2.15)
+    lamp(Vector3(-48,-38,0),Color("fff0d5"),1.65)
+    lamp(Vector3(-24,138,0),Color("add8ff"),1.82)
     lamp(Vector3(23,47,0),Color("d6f1ff"),.43)
     add_child(camera)
     camera.projection=Camera3D.PROJECTION_ORTHOGONAL
@@ -96,7 +96,7 @@ func build_ui():
     label("VISUAL STUDY     •     "+str(model.pieces.size())+" PIECES     •     "+str(model.tri)+" TRIANGLES",24,44,13,Color("adbdc5"))
     toggle=button("Disperse all",434,15,164,43,flip)
     toggle.add_theme_stylebox_override("normal",box_style(amber,amber))
-    toggle.add_theme_color_override("font_color",Color("182126"))
+    toggle.add_theme_color_override("font_color",Color("686b6e"))
     choice=OptionButton.new()
     hud.add_child(choice)
     choice.position=Vector2(612,15)

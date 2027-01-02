@@ -1,4 +1,6 @@
-# Visual realism standard · VR 0.2
+# Visual realism standard · VR 0.3
+[Build sheet, style guide and short checklist](asset-build.md) · [Worker trial](../experiments/blood-zombie/worker.md)
+
 Reusable experimental asset QA for characters, props and environments. This is a visual art standard, not an engineering or functional-accuracy standard. Select a target for the intended camera and use before work begins. Record actual earned tier separately from target; more triangles are not proof of realism.
 
 | Tier | Meaning | Required additional gate | Typical use |

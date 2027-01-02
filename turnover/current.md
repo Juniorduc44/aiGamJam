@@ -1,8 +1,8 @@
-# Experimental turnover 007
+# Experimental turnover 008
 
-G01.3 plan · 2027-01-02 · experimental only. Owner feedback: last two frame iterations lack visible progress. [R2 comparison plan](../experiments/inspection/realism-progress-plan.md) and [VR 0.2](../quality/visual-realism.md) require meaningful, locked before/after evidence and reference appearance review. R2 target not accepted; current G01.2 build unchanged. Next: freeze baseline and build comparison evidence, with separate Blood art-data experiment. Run `bash preview-glock.sh`; character lab stays default.
+BZ02 · 2027-01-02 · experimental only. [Infected worker](../experiments/blood-zombie/worker.md) runs with `bash play.sh --worker`. Blender GLB, 19 regions, walk in place, chest hit and recovery, F8 snapshot and X11 captures checked. [VR 0.3 build sheet](../quality/asset-build.md) sets trial budgets. Studio lighting updated. Next review shoulder seams and foot contact, then test gameplay camera and crowd performance when authorized. R2 acceptance remains open. Main unchanged.
 
-Date — 2027-01-02. Branch experimental. Prior published checkpoint a7fe817c7b0932a5b2d4b65eb86f00bb67fcd26732b35d4a709d9f788d8d7a70. Skeleton baseline 3622d5e23c65f0eb2c65b60b7c7a53e24c8dd03753371b0b2c7aac4195d1f0ec.
+Date — 2027-01-02. Branch experimental. Prior published checkpoint 5c5367e76e006c40427ab6ed9d8cc380adfcce76ea6e0c1f721d207c75400e8d. Skeleton baseline 3622d5e23c65f0eb2c65b60b7c7a53e24c8dd03753371b0b2c7aac4195d1f0ec.
 
 Read [START_HERE](../START_HERE.md). [Plan](../experiments/blood-zombie/CONTEXT.md) · [Identity contract](../experiments/blood-zombie/character-records.md) · [state](../project/current-state.md) · [README](../README.md).
 
