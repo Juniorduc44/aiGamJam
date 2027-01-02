@@ -49,6 +49,39 @@
       "redistribution": "derived-method-only",
       "record": "research/sources/R009.md",
       "status": "adopted"
+    },
+    {
+      "id": "R010",
+      "title": "Game Programming Patterns",
+      "publisher": "Robert Nystrom",
+      "url": "https://github.com/munificent/game-programming-patterns",
+      "sha256": "44b968c76ad91e1f26edcdf0436d59852e1dfee4567f8cf08df44ff8e7ac7cee",
+      "access": "author GitHub archive",
+      "redistribution": "CC BY-NC-ND 4.0 for text and website, MIT for code per LICENSE",
+      "record": "research/sources/R010.md",
+      "status": "extracted"
+    },
+    {
+      "id": "R011",
+      "title": "Game AI Pro, volume 1",
+      "publisher": "Steve Rabin, editor",
+      "url": "https://www.gameaipro.com/",
+      "sha256": "660d05b604665b81947ecb91500f821b9e88fe2c4dc0c31510cf112043166300",
+      "access": "51 editor-hosted PDFs, private ZIP",
+      "redistribution": "personal download only, no redistribution",
+      "record": "research/sources/R011.md",
+      "status": "extracted"
+    },
+    {
+      "id": "R012",
+      "title": "Learn Three.js, fourth edition, companion examples",
+      "publisher": "Packt Publishing",
+      "url": "https://github.com/PacktPublishing/Learn-Three.js-Fourth-edition",
+      "sha256": "91755b699293feeab49bd7fe781299b51a38ea0c753c3e4b5739572b2ff231bf",
+      "access": "publisher GitHub archive, separate from book",
+      "redistribution": "MIT for code, no third-party assets imported",
+      "record": "research/sources/R012.md",
+      "status": "extracted"
     }
   ]
 }

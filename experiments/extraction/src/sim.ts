@@ -1,3 +1,4 @@
+import {Neighborhood} from './neighbors.ts'
 import {Field, inside, exit, cases, stop, slide, dist, clamp} from './layout.ts'
 import type {Point} from './layout.ts'
 export const weapons=[
@@ -10,6 +11,7 @@ export type Item=Point&{type:'ammo'|'heal'|'case',label:string}
 export type Event={type:string,x?:number,z?:number,y?:number,value?:number,weapon?:number,crit?:boolean,kill?:boolean,msg?:string}
 export type Mode='title'|'active'|'paused'|'countdown'|'dead'
 export class Game{
+ private grid=new Neighborhood<Enemy>()
  mode:Mode='title'
  p={x:0,z:15.7};yaw=0;pitch=-.04;hp=100;meds=2;stamina=100
  wave=1;secured=0;carry='';time=0;delay=0;clock=0;steps=0;walk=0;pace=0;hurt=0;inv=0
@@ -158,19 +160,20 @@ export class Game{
   if(this.tapped||(this.fire&&this.slot!==1))this.attack()
   this.tapped=false
   this.field.update(this.p)
+  this.grid.reset(this.enemies)
   for(const a of this.enemies){
    if(a.hp<=0){a.dead+=dt;continue}
    a.cool-=dt;a.pain=Math.max(0,a.pain-dt)
    const d=dist(a,this.p),goal=this.field.goal(a,this.p),angle=Math.atan2(goal.x-a.x,goal.z-a.z)
    a.dir+=Math.atan2(Math.sin(angle-a.dir),Math.cos(angle-a.dir))*dt*10
-   const speed=a.speed*(a.pain?.25:a.attack>0?.2:d<.86?0:1)
+   const speed=a.speed*(a.pain?.25:a.attack>0?.2:d<.86&&goal===this.p?0:1)
    let vx=Math.sin(angle)*speed,vz=Math.cos(angle)*speed
-   for(const b of this.enemies){
-    if(b===a||b.hp<=0)continue
+   for(const b of this.grid.near(a)){
     const l=dist(a,b)||.001
     if(l<.69){vx+=(a.x-b.x)*(.69-l)*5/l;vz+=(a.z-b.z)*(.69-l)*5/l}
    }
-   slide(a,vx*dt,vz*dt,.29);a.phase+=dt*(.88+speed*3.8)
+   const oldX=a.x,oldZ=a.z
+   slide(a,vx*dt,vz*dt,.29);this.grid.move(a,oldX,oldZ);a.phase+=dt*(.88+speed*3.8)
    const clear=()=>stop(a,this.p.x-a.x,this.p.z-a.z,1,.01)>=1
    if(a.attack>0){
     a.attack=Math.max(0,a.attack-dt)

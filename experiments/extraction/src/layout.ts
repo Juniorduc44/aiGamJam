@@ -38,8 +38,28 @@ export function stop(p:Point,dx:number,dz:number,len:number,pad=0,y=0,slope=0){
 const width=X*4+1, count=width*(Z*4+1)
 const cell=(i:number)=>({x:(i%width)/2-X,z:Math.floor(i/width)/2-Z})
 const coords=Array.from({length:count},(_,i)=>cell(i))
+// A narrow but passable lane can fall between half-metre samples. Try
+// quarter-cell offsets within the same grid cell, then validate every edge.
+for(const p of coords){
+ if(inside(p.x,p.z,.32))continue
+ for(const offset of [.125,-.125]){
+  if(inside(p.x+offset,p.z,.32)){p.x+=offset;break}
+ }
+}
+// Keep the last sample at each end of a passage aligned with the lane.
+// A diagonal straight from its center to a regular node can clip the end post.
+for(let i=width;i<count-width;i++){
+ const p=coords[i]
+ if(p.x!==cell(i).x||!inside(p.x,p.z,.32))continue
+ for(const q of [coords[i-width],coords[i+width]]){
+  if(p.x!==q.x && inside(q.x,p.z,.32)&&stop(p,q.x-p.x,q.z-p.z,1,.295)<1){
+   p.x=q.x
+   break
+  }
+ }
+}
 const open=coords.map(p=>inside(p.x,p.z,.32))
-const adj=coords.map((p,i)=>open[i]?[i-1,i+1,i-width,i+width].filter(j=>open[j]):[])
+const adj=coords.map((p,i)=>open[i]?[i-1,i+1,i-width,i+width].filter(j=>open[j]&&stop(p,coords[j].x-p.x,coords[j].z-p.z,1,.295)>=1):[])
 function nearest(p:Point){
  let i=Math.round((p.z+Z)*2)*width+Math.round((p.x+X)*2)
  if(open[i])return i

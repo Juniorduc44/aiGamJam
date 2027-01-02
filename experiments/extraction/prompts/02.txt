@@ -1,0 +1,32 @@
+Now upgrade EXTRACTION with combat feedback, the full Crosshair Studio & Controls menu, and comprehensive real-time telemetry tracking.
+### 1. Starship Troopers: Extermination–Style XP Feedback
+- Every bullet that lands on a zombie must trigger immediate visual and audio hit confirmation:
+  - Crisp hitmarker tick + subtle color flash on the hitmarker (white for body, red/gold for headshot/critical).
+  - World-space floating XP numbers (`+10 XP`, `+25 CRIT`, `+50 KILL`) popping off the zombie and rising/fading cleanly.
+  - A subtle cascading XP ticker near the reticle so automatic AR bursts feel deeply rewarding without blocking sightlines.
+### 2. Esc Menu: Crosshair Studio & Keybindings
+- Make the `Esc` menu clean, tactical, and accessible anytime (except during the 10-second wave countdown).
+- Include a **Crosshair Studio** with a live preview box allowing players to:
+  - Toggle crosshair visibility On/Off.
+  - Switch crosshair styles (Classic Cross, T-Shape, Circle, Dot Only).
+  - Toggle the center dot On/Off independently.
+  - Adjust opacity (`0%` to `100%`) with a slider.
+  - Pick any color for the crosshair AND independently for the center dot.
+- Display a clear, scrollable **Key Bindings** reference panel (`WASD`, `Shift` sprint, `Mouse` look/fire/ADS, `1/2/3` instant weapon swap, `R` reload, `E` interact/extract, `F` use heal, `Esc` pause/menu).
+- Include a **Leaderboard** button right inside the `Esc` menu so players can view standings at any time without dying first.
+### 3. Extensive Telemetry / Run Stats Engine
+Track every single metric accurately throughout the run:
+- `kills` (total + headshots)
+- `wavesLasted`
+- `totalTimeSeconds`
+- `briefcasesExtracted`
+- `stepsTaken` (based on actual grounded player movement distance)
+- `hitsTaken`
+- `damageDealt`
+- `healsUsed`
+- `ammoPickedUp`
+- `shotsFired` & `shotsHit` (auto-compute `accuracyPct`)
+- `xpEarned`
+- `weaponUsage` (kills/shots breakdown for M4, Glock, and Knife)
+### Deliverable for Round 2
+Implement the floating XP/hitmarker system, the Esc Menu with live Crosshair Studio + Key Bindings + Leaderboard access, and the full stats tracking module wired into gameplay events. Persist crosshair preferences in `localStorage`.

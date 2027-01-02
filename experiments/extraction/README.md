@@ -15,3 +15,15 @@ Deploy with Enter. WASD moves, Shift sprints, mouse or arrows look, left click f
 The original TypeScript prototype uses Three.js meshes, procedural textures, projected lighting effects and synthesized audio. The desktop path uses WebGL 2. A software rasterizer renders the same scene when WebGL 2 is missing. The latter prioritizes compatibility and uses lower resolution. The playfield is a fictional Westminster block. Neither the reference game's code nor its assets are included.
 
 Chrome showed the three markers at spawn (00:00 in the frame) and the pause menu. Its extension logged metadata errors. No game exceptions were observed. Five simulation tests cover deliveries, intermission, pause, swaps, supplies, pathfinding and death. Human playtime, subjective fun and hardware performance are unmeasured. The models are stylized. Compare later passes at spawn with the M4 before moving or firing. Keep creative revisions separate from functional fixes.
+
+## Navigation revision · 2 January 2027
+
+The [frozen Round One source](https://github.com/Juniorduc44/aiGamJam/tree/548cb447e96d7fed0bd302f050771d3e9faf0d4aec45bb799b4602c5e351d1b6/experiments/extraction) produced the screenshot above. The separate navigation revision keeps the visuals intact. The private Site carries the original export under `/round-1/index.html`. The root serves the tested navigation revision.
+
+| Check | Evidence |
+|---|---|
+| Local contact queries | [Spatial partition](../../research/sources/R010.md) · [implementation](src/neighbors.ts) · [comparison](tests/neighbors.mjs) |
+| Pursuit and collision | [Flow field review](../../research/sources/R011.md) · [geometry](src/layout.ts) · [pursuit tests](tests/crowd.mjs) |
+| Animation under pause | [Packt sample review](../../research/sources/R012.md) · [glTF test](tests/animations.mjs) |
+
+Run `npm test` before comparing against the baseline. All 12 tests passed here and the production build completed. Vite flagged a chunk over 500 kB. The tests demonstrate functional behavior and candidate counts. Measure frame time separately on hardware. The [next prompt](prompts/02.txt) is recorded for the subsequent combat and telemetry work.

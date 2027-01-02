@@ -2,6 +2,6 @@
   "schema_version": 1,
   "kind": "material",
   "reason": "Updated scoped evidence, routing, next action and handoff.",
-  "snapshot_sha256": "f7a07d7121ce15b09d426512bfea00f13026cad251ee5b954f8417bdc688539b",
-  "turnover_sha256": "4069103989c571b4c37ae8870b05033abbfdf7d625866b24219892b48d47592a"
+  "snapshot_sha256": "f744fd7a99f8fb6fa775098394480cd68f484c9d33c9455c9f1c02ed0cb419d6",
+  "turnover_sha256": "3d5fe9f99a1ffdcbb41892b8d0ae94f8b6ecbb14b0e33b60d40d08e4ef3f51c3"
 }
